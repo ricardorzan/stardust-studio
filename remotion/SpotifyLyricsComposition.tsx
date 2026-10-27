@@ -205,64 +205,69 @@ function computeLineActivation(
   return activation;
 }
 
-let measurementCanvas: HTMLCanvasElement | null = null;
+let measurementProbe: HTMLDivElement | null = null;
 
 /**
- * Mide con precisión sub-pixel el número exacto de líneas que ocupará el texto en el motor tipográfico del navegador.
- * Elimina cualquier desajuste o salto de línea fantasma generado por caracteres invisibles o aproximaciones.
+ * Mide con precisión exacta a nivel de motor DOM el número real de líneas y altura
+ * que ocupará el texto en el navegador, respetando idénticamente:
+ * - letter-spacing (-0.025em / -0.005em)
+ * - word-break: break-word
+ * - kerning y métricas tipográficas nativas
+ * Esto elimina por completo los cálculos anticipados falsos donde una línea casi llena
+ * se inflaba artificialmente como si fueran 2 líneas.
  */
-function measureTextLines(
+function measureTextInDom(
   text: string,
   fontSize: number,
   fontWeight: number,
   fontFamily: string,
+  letterSpacing: string,
+  lineHeight: number,
   availableWidth: number
-): number {
+): { height: number; lines: number } {
   const clean = text.replace(/\s+/g, ' ').trim();
-  if (!clean) return 0;
+  if (!clean) return { height: 0, lines: 0 };
 
-  if (typeof window === 'undefined') {
-    const avgWidth = fontSize * 0.45;
-    const charsPerLine = Math.max(10, Math.floor(availableWidth / avgWidth));
-    return Math.max(1, Math.ceil(clean.length / charsPerLine));
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    const avgCharWidth = fontSize * 0.48;
+    const charsPerLine = Math.max(10, Math.floor(availableWidth / avgCharWidth));
+    const lines = Math.max(1, Math.ceil(clean.length / charsPerLine));
+    return { height: lines * fontSize * lineHeight, lines };
   }
 
-  if (!measurementCanvas) {
-    measurementCanvas = document.createElement('canvas');
+  if (!measurementProbe) {
+    measurementProbe = document.createElement('div');
+    measurementProbe.setAttribute('aria-hidden', 'true');
+    measurementProbe.style.position = 'fixed';
+    measurementProbe.style.top = '-99999px';
+    measurementProbe.style.left = '-99999px';
+    measurementProbe.style.visibility = 'hidden';
+    measurementProbe.style.pointerEvents = 'none';
+    measurementProbe.style.boxSizing = 'border-box';
+    measurementProbe.style.margin = '0';
+    measurementProbe.style.padding = '0';
+    measurementProbe.style.border = 'none';
+    document.body.appendChild(measurementProbe);
   }
 
-  const ctx = measurementCanvas.getContext('2d');
-  if (!ctx) return 1;
+  measurementProbe.style.fontFamily = fontFamily;
+  measurementProbe.style.fontSize = `${fontSize}px`;
+  measurementProbe.style.fontWeight = `${fontWeight}`;
+  measurementProbe.style.letterSpacing = letterSpacing;
+  measurementProbe.style.lineHeight = `${lineHeight}`;
+  measurementProbe.style.width = `${Math.floor(availableWidth)}px`;
+  measurementProbe.style.maxWidth = `${Math.floor(availableWidth)}px`;
+  measurementProbe.style.wordBreak = 'break-word';
+  measurementProbe.textContent = clean;
 
-  ctx.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
-  const singleLineWidth = ctx.measureText(clean).width;
+  const measuredHeight = measurementProbe.offsetHeight;
+  const singleLineHeight = fontSize * lineHeight;
+  const lines = Math.max(1, Math.round(measuredHeight / singleLineHeight));
 
-  // Si cabe en una sola línea en el lienzo real, es 100% una sola línea
-  if (singleLineWidth <= availableWidth) {
-    return 1;
-  }
-
-  // Simulación fiel de salto de palabra por palabra idéntica al layout CSS
-  const words = clean.split(' ');
-  let lineCount = 1;
-  let currentLineWidth = 0;
-  const spaceWidth = ctx.measureText(' ').width;
-
-  for (let i = 0; i < words.length; i++) {
-    const wordWidth = ctx.measureText(words[i]).width;
-    if (i === 0) {
-      currentLineWidth = wordWidth;
-    } else {
-      if (currentLineWidth + spaceWidth + wordWidth <= availableWidth) {
-        currentLineWidth += spaceWidth + wordWidth;
-      } else {
-        lineCount++;
-        currentLineWidth = wordWidth;
-      }
-    }
-  }
-
-  return Math.max(1, lineCount);
+  return {
+    height: measuredHeight,
+    lines,
+  };
 }
 
 interface VerseLayout {
@@ -314,34 +319,47 @@ function computeVersesLayout(
     const hasSpanish = showSpanish && !!line.translated && line.translated.trim() !== '';
 
     if (isInstrumental) {
-      const primaryHeight = primaryPx * 1.15;
-      const secondaryHeight = (showSpanish && showEnglish)
-        ? (secondaryPx * 1.32 + (isVertical ? 10 : 7))
-        : 0;
+      const primaryHeight = Math.round(primaryPx * 1.15);
       const paddingTop = isBackdrop ? 16 : 0;
-      verseHeight = Math.round(primaryHeight + secondaryHeight + paddingBottom + paddingTop);
+      verseHeight = Math.round(primaryHeight + paddingBottom + paddingTop);
     } else {
-      const origFontSize = isEnglishPrimary ? primaryPx : secondaryPx;
-      const origWeight = isEnglishPrimary ? primaryWeight : secondaryWeight;
-      const origLineHeight = isEnglishPrimary ? 1.15 : 1.32;
-      const origLines = hasEnglish
-        ? measureTextLines(line.original, origFontSize, origWeight, fontFamily, textMaxWidth)
-        : 0;
-      const origHeight = origLines * origFontSize * origLineHeight;
+      const origStyle = isEnglishPrimary
+        ? { fontSize: primaryPx, weight: primaryWeight, lh: 1.15, ls: '-0.025em' }
+        : { fontSize: secondaryPx, weight: secondaryWeight, lh: 1.32, ls: '-0.005em' };
 
-      const transFontSize = !isEnglishPrimary ? primaryPx : secondaryPx;
-      const transWeight = !isEnglishPrimary ? primaryWeight : secondaryWeight;
-      const transLineHeight = !isEnglishPrimary ? 1.15 : 1.32;
-      const transLines = hasSpanish
-        ? measureTextLines(line.translated || '', transFontSize, transWeight, fontFamily, textMaxWidth)
-        : 0;
-      const transHeight = transLines * transFontSize * transLineHeight;
+      const transStyle = !isEnglishPrimary
+        ? { fontSize: primaryPx, weight: primaryWeight, lh: 1.15, ls: '-0.025em' }
+        : { fontSize: secondaryPx, weight: secondaryWeight, lh: 1.32, ls: '-0.005em' };
+
+      const origMeasurement = hasEnglish
+        ? measureTextInDom(
+            line.original,
+            origStyle.fontSize,
+            origStyle.weight,
+            fontFamily,
+            origStyle.ls,
+            origStyle.lh,
+            textMaxWidth
+          )
+        : { height: 0, lines: 0 };
+
+      const transMeasurement = hasSpanish
+        ? measureTextInDom(
+            line.translated || '',
+            transStyle.fontSize,
+            transStyle.weight,
+            fontFamily,
+            transStyle.ls,
+            transStyle.lh,
+            textMaxWidth
+          )
+        : { height: 0, lines: 0 };
 
       const hasBoth = hasEnglish && hasSpanish;
       const interMargin = hasBoth ? (isVertical ? 10 : 7) : 0;
       const paddingTop = isBackdrop ? 16 : 0;
 
-      verseHeight = Math.round(origHeight + transHeight + interMargin + paddingBottom + paddingTop);
+      verseHeight = Math.round(origMeasurement.height + transMeasurement.height + interMargin + paddingBottom + paddingTop);
     }
 
     heights.push(verseHeight);
@@ -509,24 +527,27 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
     transitionCurve
   );
 
-  // Línea de lectura focal (38% vertical para formato 9:16 / 36% para 16:9)
+  // Línea de lectura focal estable (38% vertical para formato 9:16 / 36% para 16:9)
   const anchorY = height * (isVertical ? 0.38 : 0.36);
 
-  // Posición focal exacta e interpolada continuamente según el progreso de scroll
-  let targetCenter = 0;
+  // Posición focal exacta e interpolada continuamente según el progreso de scroll:
+  // Anclamos la PARTE SUPERIOR (primera línea de lectura) del verso activo en anchorY.
+  // De este modo, independientemente de si el verso es corto, multilínea o instrumental,
+  // el inicio del verso activo siempre descansa exactamente a la misma altura en la pantalla.
+  let targetTop = 0;
   if (lyrics.length > 0) {
     const baseIdx = Math.floor(currentLyricProgress);
     const fraction = currentLyricProgress - baseIdx;
     const clampedBase = Math.max(0, Math.min(lyrics.length - 1, baseIdx));
     const nextIdx = Math.min(lyrics.length - 1, clampedBase + 1);
 
-    const centerA = layout.centerOffsets[clampedBase] ?? 0;
-    const centerB = layout.centerOffsets[nextIdx] ?? centerA;
+    const topA = layout.topOffsets[clampedBase] ?? 0;
+    const topB = layout.topOffsets[nextIdx] ?? topA;
 
-    targetCenter = centerA + (centerB - centerA) * fraction;
+    targetTop = topA + (topB - topA) * fraction;
   }
 
-  const currentScrollY = anchorY - targetCenter;
+  const currentScrollY = anchorY - targetTop;
 
   // Paleta de gradientes Spotify
   const gradientStyles: Record<string, string> = {
@@ -569,12 +590,15 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
     return base;
   };
 
-  // Parámetros de imagen de fondo
+  // Parámetros de imagen de fondo y transformaciones
   const bgScalePercent = theme.imageScale || 100;
   const bgPosX = theme.imagePositionX ?? 50;
   const bgPosY = theme.imagePositionY ?? 50;
   const bgBlurPx = theme.backgroundBlur || 0;
   const bgDimPercent = theme.backgroundDim ?? 50;
+
+  // Escala total combinada con pulso sutil reactivo al compás
+  const finalZoom = finalBgScale * (bgScalePercent / 100);
 
   // Atenuación de versos inactivos (configurable, default 38%)
   const inactiveOpacityRatio = (theme.dimInactiveOpacity ?? 38) / 100;
@@ -615,6 +639,8 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
             backgroundColor: '#0a0d0a',
             overflow: 'hidden',
             zIndex: 1,
+            transform: theme.imageMirror ? 'scaleX(-1)' : 'none',
+            transformOrigin: 'center center',
           }}
         >
           <Img
@@ -624,8 +650,8 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
               height: '100%',
               objectFit: 'cover',
               objectPosition: `${bgPosX}% ${bgPosY}%`,
-              transform: `scale(${finalBgScale * (bgScalePercent / 100)}) ${theme.imageMirror ? 'scaleX(-1)' : ''}`.trim(),
-              transformOrigin: 'center center',
+              transform: `scale(${finalZoom.toFixed(4)})`,
+              transformOrigin: `${bgPosX}% ${bgPosY}%`,
               filter: bgBlurPx > 0 ? `blur(${bgBlurPx}px)` : 'none',
             }}
           />
@@ -812,9 +838,9 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
         >
           {lyrics.map((line, idx) => {
           // Virtualización inteligente por distancia en píxeles para mantener 60 FPS
-          const verseCenter = layout.centerOffsets[idx] ?? 0;
-          const distFromFocusPixels = Math.abs(verseCenter - targetCenter);
-          if (distFromFocusPixels > height * 1.35) {
+          const verseTop = layout.topOffsets[idx] ?? 0;
+          const distFromFocusPixels = Math.abs(verseTop - targetTop);
+          if (distFromFocusPixels > height * 1.5) {
             return (
               <div
                 key={line.id || idx}
@@ -843,8 +869,14 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
           const apertureBlur = (1 - activation) * 0.55;
           const filterBlur = apertureBlur > 0.08 ? `blur(${apertureBlur.toFixed(2)}px)` : 'none';
 
-          // Colores de resaltado calibrados según la referencia visual de Spotify
-          const activeHighlight = theme.highlightColor || '#ffffff';
+          // Colores de resaltado calibrados según la referencia visual de Spotify (blanco puro o color de realce claro)
+          const activeHighlight =
+            !theme.highlightColor ||
+            theme.highlightColor === '#0D0D0F' ||
+            theme.highlightColor === '#000000' ||
+            theme.highlightColor === 'black'
+              ? '#ffffff'
+              : theme.highlightColor;
           const inactivePrimaryRgba = 'rgba(215, 226, 212, 0.65)';
           const inactiveSecondaryRgba = 'rgba(195, 210, 192, 0.48)';
 
@@ -949,6 +981,9 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
 
           const isInstrumental = line.isInstrumental || line.original.trim() === '♪';
 
+          const baseSpacing = theme.verseSpacing !== undefined ? theme.verseSpacing : (isVertical ? 40 : 30);
+          const versePaddingBottom = isBackdrop ? Math.max(16, Math.round(baseSpacing * 0.85)) : baseSpacing;
+
           if (isInstrumental) {
             const noteColor = interpolateColorRgba(
               inactivePrimaryRgba,
@@ -967,10 +1002,9 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
                   justifyContent: 'flex-start',
                   alignItems: isCenter ? 'center' : 'flex-start',
                   width: '100%',
+                  minHeight: `${layout.heights[idx]}px`,
                   paddingTop: isBackdrop ? `${Math.round(16 * activation)}px` : '0px',
-                  paddingBottom: isBackdrop
-                    ? `${Math.round((theme.verseSpacing ?? (isVertical ? 40 : 30)) * 0.75 + 8 * activation)}px`
-                    : `${theme.verseSpacing ?? (isVertical ? 40 : 30)}px`,
+                  paddingBottom: `${versePaddingBottom}px`,
                   paddingLeft: isBackdrop ? `${Math.round(24 * activation)}px` : '0px',
                   paddingRight: isBackdrop ? `${Math.round(24 * activation)}px` : '0px',
                   backgroundColor: isBackdrop
@@ -1009,17 +1043,6 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
                 >
                   ♪
                 </div>
-                {/* Espacio inferior reservado para mantener el ritmo visual y altura equivalente a la línea secundaria */}
-                {showSpanish && showEnglish && (
-                  <div
-                    style={{
-                      height: `${Math.round(secondaryPx * 1.32)}px`,
-                      marginTop: isVertical ? '10px' : '7px',
-                      width: '100%',
-                    }}
-                    aria-hidden="true"
-                  />
-                )}
               </div>
             );
           }
@@ -1034,10 +1057,9 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
                 flexDirection: 'column',
                 justifyContent: 'flex-start',
                 width: '100%',
+                minHeight: `${layout.heights[idx]}px`,
                 paddingTop: isBackdrop ? `${Math.round(16 * activation)}px` : '0px',
-                paddingBottom: isBackdrop
-                  ? `${Math.round((theme.verseSpacing ?? (isVertical ? 40 : 30)) * 0.75 + 8 * activation)}px`
-                  : `${theme.verseSpacing ?? (isVertical ? 40 : 30)}px`,
+                paddingBottom: `${versePaddingBottom}px`,
                 paddingLeft: isBackdrop ? `${Math.round(24 * activation)}px` : '0px',
                 paddingRight: isBackdrop ? `${Math.round(24 * activation)}px` : '0px',
                 backgroundColor: isBackdrop

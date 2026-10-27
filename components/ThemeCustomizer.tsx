@@ -1,28 +1,26 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
-import { VideoTheme, TextWeight, TextShadowStyle, FontPreset, TransitionCurve } from '@/types/lyrics';
+import React, { useRef, useState } from 'react';
+import { VideoTheme, TextWeight, TextShadowStyle, FontPreset } from '@/types/lyrics';
 import {
-  Sliders,
   Palette,
   Zap,
   Type,
   AlignLeft,
   AlignCenter,
-  Image as ImageIcon,
+  Upload,
+  Loader2,
+  Sparkles,
+  Sliders,
+  Layers,
+  Activity,
+  Maximize2,
+  Link2,
+  X,
+  FlipHorizontal,
   ZoomIn,
   Move,
-  Sun,
-  ShieldCheck,
-  AlertTriangle,
-  Sparkles,
-  Clock,
-  Activity,
-  Layers,
-  FlipHorizontal,
-  Upload,
-  X,
-  Loader2,
+  RotateCcw,
 } from 'lucide-react';
 
 interface ThemeCustomizerProps {
@@ -32,30 +30,29 @@ interface ThemeCustomizerProps {
 }
 
 const GRADIENT_PRESETS = [
-  { id: 'spotify-moss', name: 'Spotify Oliva', color: 'from-[#3a4736] to-[#181d16]' },
-  { id: 'spotify', name: 'Spotify Verde', color: 'from-emerald-800 to-zinc-950' },
-  { id: 'midnight', name: 'Midnight', color: 'from-slate-900 to-black' },
-  { id: 'sunset', name: 'Sunset Glow', color: 'from-rose-900 via-indigo-950 to-black' },
-  { id: 'cyberpunk', name: 'Cyberpunk', color: 'from-purple-900 via-sky-950 to-black' },
-  { id: 'emerald', name: 'Emerald Wave', color: 'from-teal-900 to-black' },
+  { id: 'spotify-moss', name: 'Spotify Oliva', hex: '#3a4736' },
+  { id: 'spotify', name: 'Spotify Verde', hex: '#065f46' },
+  { id: 'midnight', name: 'Midnight Dark', hex: '#0f172a' },
+  { id: 'sunset', name: 'Sunset Glow', hex: '#881337' },
+  { id: 'cyberpunk', name: 'Cyberpunk', hex: '#581c87' },
+  { id: 'emerald', name: 'Emerald Wave', hex: '#134e4a' },
+];
+
+const FONT_PRESETS: { id: FontPreset; name: string }[] = [
+  { id: 'spotify-sans', name: 'Spotify Sans' },
+  { id: 'modern-inter', name: 'Inter' },
+  { id: 'poppins', name: 'Poppins' },
+  { id: 'montserrat', name: 'Montserrat' },
+  { id: 'playfair-serif', name: 'Playfair Serif' },
+  { id: 'roboto-mono', name: 'Roboto Mono' },
 ];
 
 const HIGHLIGHT_COLORS = [
   { name: 'Blanco Puro', hex: '#ffffff' },
-  { name: 'Verde Spotify', hex: '#1db954' },
+  { name: 'Amarillo Spotify', hex: '#facc15' },
   { name: 'Cian Neón', hex: '#38bdf8' },
-  { name: 'Azul Eléctrico', hex: '#3b82f6' },
-  { name: 'Amarillo', hex: '#facc15' },
-  { name: 'Fucsia Neón', hex: '#f43f5e' },
-];
-
-const FONT_PRESETS: { id: FontPreset; name: string; styleName: string }[] = [
-  { id: 'spotify-sans', name: 'Spotify Sans', styleName: 'font-sans' },
-  { id: 'modern-inter', name: 'Inter (Moderna)', styleName: 'font-sans' },
-  { id: 'poppins', name: 'Poppins (Geométrica)', styleName: 'font-sans' },
-  { id: 'montserrat', name: 'Montserrat (Elegante)', styleName: 'font-sans' },
-  { id: 'playfair-serif', name: 'Playfair (Editorial)', styleName: 'font-serif' },
-  { id: 'roboto-mono', name: 'Roboto Mono (Lo-Fi)', styleName: 'font-mono' },
+  { name: 'Verde Neón', hex: '#1db954' },
+  { name: 'Rosa Vibrante', hex: '#f43f5e' },
 ];
 
 const FONT_WEIGHTS: { id: TextWeight; label: string }[] = [
@@ -63,15 +60,15 @@ const FONT_WEIGHTS: { id: TextWeight; label: string }[] = [
   { id: 'medium', label: 'Medio (500)' },
   { id: 'semibold', label: 'Semibold (600)' },
   { id: 'bold', label: 'Negrita (700)' },
-  { id: 'extrabold', label: 'Extra Negrita (800)' },
+  { id: 'extrabold', label: 'Extra (800)' },
 ];
 
-const SHADOW_STYLES: { id: TextShadowStyle; name: string; desc: string }[] = [
-  { id: 'subtle', name: 'Sombra Sutil', desc: 'Natural y cinemática' },
-  { id: 'glow', name: 'Resplandor Oscuro', desc: 'Aura difusa' },
-  { id: 'strong', name: 'Contorno Marcado', desc: 'Máxima separación' },
-  { id: 'backdrop', name: 'Cápsula Glass', desc: 'Fondo esmerilado' },
-  { id: 'none', name: 'Sin Sombra', desc: 'Texto plano' },
+const SHADOW_STYLES: { id: TextShadowStyle; name: string }[] = [
+  { id: 'subtle', name: 'Sombra Sutil' },
+  { id: 'glow', name: 'Aura Difusa' },
+  { id: 'strong', name: 'Contorno Alto' },
+  { id: 'backdrop', name: 'Cápsula Glass' },
+  { id: 'none', name: 'Plano' },
 ];
 
 export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
@@ -79,24 +76,11 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
   onChangeTheme,
   className = '',
 }) => {
-  const [activeTab, setActiveTab] = useState<'beat' | 'transition' | 'background' | 'typography' | 'layers'>('beat');
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const imageFileInputRef = useRef<HTMLInputElement | null>(null);
 
   const isImageBg = theme.backgroundType === 'image';
   const bgDim = theme.backgroundDim ?? 50;
-  const shadowStyle = theme.textShadowStyle || 'subtle';
-
-  // Validador de contraste inteligente
-  const isContrastAtRisk = isImageBg && bgDim < 35 && shadowStyle === 'none';
-
-  const applyOptimalContrast = () => {
-    onChangeTheme({
-      backgroundDim: 55,
-      textShadowStyle: 'subtle',
-      backgroundBlur: Math.max(theme.backgroundBlur || 0, 3),
-    });
-  };
 
   const handleImageFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -104,7 +88,6 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
 
     setIsUploadingImage(true);
 
-    // 1. Vista previa inmediata usando Base64 (compatible con navegador y renderizador)
     const reader = new FileReader();
     reader.onload = (ev) => {
       const dataUrl = ev.target?.result as string;
@@ -117,7 +100,6 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
     };
     reader.readAsDataURL(file);
 
-    // 2. Subida persistente al servidor en public/downloads/images
     try {
       const formData = new FormData();
       formData.append('image', file);
@@ -135,927 +117,609 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
         }
       }
     } catch (err) {
-      console.warn('Error subiendo imagen al servidor, conservando Data URL:', err);
+      console.warn('Error subiendo imagen al servidor:', err);
     } finally {
       setIsUploadingImage(false);
-      if (imageFileInputRef.current) {
-        imageFileInputRef.current.value = '';
-      }
+      if (imageFileInputRef.current) imageFileInputRef.current.value = '';
     }
   };
 
   return (
-    <div className={`bg-[#12141a] border border-zinc-800 rounded-2xl p-4 flex flex-col gap-3.5 text-zinc-100 shadow-xl ${className}`}>
-      {/* Barra Superior del Dock: Pestañas de Edición Horizontal */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 pb-2.5">
+    <div className={`space-y-4 font-mono text-ink ${className}`}>
+      {/* Encabezado Técnico de la Suite */}
+      <div className="flex items-center justify-between border-b border-hairline pb-2.5">
         <div className="flex items-center gap-2">
-          <Sliders className="w-4 h-4 text-emerald-400" />
-          <span className="text-xs font-bold uppercase tracking-wider text-zinc-200 font-display">
-            Propiedades & Efectos Visuales
+          <Sliders className="w-4 h-4 text-signal" />
+          <span className="font-display text-xs font-black uppercase tracking-wider text-ink">
+            PROPIEDADES DEL TEMA // BENTO STUDIO SUITE
           </span>
         </div>
-
-        {/* Pestañas de acceso inmediato */}
-        <div className="flex items-center bg-[#181a22] p-1 rounded-xl border border-zinc-800">
-          <button
-            type="button"
-            onClick={() => setActiveTab('beat')}
-            className={`flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold transition cursor-pointer ${
-              activeTab === 'beat'
-                ? 'bg-zinc-800 text-emerald-400 shadow-xs border border-zinc-700 font-bold'
-                : 'text-zinc-400 hover:text-zinc-200'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-            <span>Beat & Ritmo</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('transition')}
-            className={`flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold transition cursor-pointer ${
-              activeTab === 'transition'
-                ? 'bg-zinc-800 text-emerald-400 shadow-xs border border-zinc-700 font-bold'
-                : 'text-zinc-400 hover:text-zinc-200'
-            }`}
-          >
-            <Activity className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
-            <span>Transición & Fluidez</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('background')}
-            className={`flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold transition cursor-pointer ${
-              activeTab === 'background'
-                ? 'bg-zinc-800 text-emerald-400 shadow-xs border border-zinc-700 font-bold'
-                : 'text-zinc-400 hover:text-zinc-200'
-            }`}
-          >
-            <Palette className="w-3.5 h-3.5 text-sky-400 flex-shrink-0" />
-            <span>Fondo & Estilo</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('typography')}
-            className={`flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold transition cursor-pointer ${
-              activeTab === 'typography'
-                ? 'bg-zinc-800 text-emerald-400 shadow-xs border border-zinc-700 font-bold'
-                : 'text-zinc-400 hover:text-zinc-200'
-            }`}
-          >
-            <Type className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
-            <span>Tipografía</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('layers')}
-            className={`flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold transition cursor-pointer ${
-              activeTab === 'layers'
-                ? 'bg-zinc-800 text-emerald-400 shadow-xs border border-zinc-700 font-bold'
-                : 'text-zinc-400 hover:text-zinc-200'
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
-            <span>Idiomas & Capas</span>
-          </button>
-        </div>
+        <span className="font-mono-meta text-[10px] text-ink-muted hidden sm:inline">
+          REMOTION_DYNAMIC_INSPECTOR
+        </span>
       </div>
 
-      {/* CONTENIDO DE PESTAÑA 1: BEAT & RITMO */}
-      {activeTab === 'beat' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start pt-1">
-          {/* Col 1: Sensibilidad y Offset */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-zinc-200 flex items-center gap-1.5 cursor-pointer">
-                <Zap className="w-3.5 h-3.5 text-amber-400" />
-                Efectos Rítmicos en el Video
-              </label>
-              <input
-                type="checkbox"
-                checked={theme.enableBeatEffect}
-                onChange={(e) => onChangeTheme({ enableBeatEffect: e.target.checked })}
-                className="w-4 h-4 rounded text-emerald-500 accent-emerald-500 cursor-pointer"
-              />
-            </div>
-            <p className="text-[10px] text-zinc-400">
-              Afecta el entorno, bordes y partículas del video. Las letras se mantienen 100% limpias y legibles.
-            </p>
-
-            <div className="space-y-1">
-              <div className="flex justify-between text-[11px] text-zinc-400">
-                <span>Intensidad de Pulsación</span>
-                <span className="font-mono font-semibold text-emerald-400">{(theme.beatSensitivity * 100).toFixed(0)}%</span>
-              </div>
-              <input
-                type="range"
-                min="0.2"
-                max="1.5"
-                step="0.05"
-                value={theme.beatSensitivity}
-                onChange={(e) => onChangeTheme({ beatSensitivity: parseFloat(e.target.value) })}
-                className="w-full accent-emerald-500 h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer"
-              />
-            </div>
-
-            <div className="space-y-1">
-              <div className="flex justify-between text-[11px] text-zinc-400">
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-emerald-400" />
-                  Sincronización Rítmica (Offset)
-                </span>
-                <span className="font-mono font-semibold text-emerald-400">
-                  {(theme.beatOffsetMs ?? 0) > 0 ? `+${theme.beatOffsetMs}ms` : `${theme.beatOffsetMs ?? 0}ms`}
-                </span>
-              </div>
-              <input
-                type="range"
-                min="-150"
-                max="150"
-                step="5"
-                value={theme.beatOffsetMs ?? 0}
-                onChange={(e) => onChangeTheme({ beatOffsetMs: parseInt(e.target.value, 10) })}
-                className="w-full accent-emerald-500 h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer"
-              />
-              <p className="text-[10px] text-zinc-500">
-                Compensa si el golpe se ve antes o después del audio.
-              </p>
-            </div>
-          </div>
-
-          {/* Col 2: Estilo de Respuesta Física */}
-          <div className="space-y-2 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <span className="text-[11px] font-bold text-zinc-200 flex items-center gap-1">
-              <Activity className="w-3.5 h-3.5 text-emerald-400" />
-              Estilo de Respuesta Física (Curva ADSR)
-            </span>
-            <div className="grid grid-cols-1 gap-1.5">
-              {[
-                { id: 'punchy', label: 'Punchy (Seco e Instantáneo)', sub: 'Ataque cero y decaimiento rápido (Kicks, Trap, Pop).' },
-                { id: 'smooth', label: 'Smooth (Suave & Flotante)', sub: 'Decaimiento fluido (R&B, Lo-Fi, baladas).' },
-                { id: 'ambient', label: 'Ambient (Cinemático)', sub: 'Respiración prolongada para música atmosférica.' },
-              ].map((mode) => {
-                const isSelected = (theme.beatDecaySpeed || 'punchy') === mode.id;
-                return (
-                  <button
-                    key={mode.id}
-                    type="button"
-                    onClick={() => onChangeTheme({ beatDecaySpeed: mode.id as any })}
-                    className={`p-2 rounded-lg text-left transition-all border cursor-pointer ${
-                      isSelected
-                        ? 'bg-emerald-500/10 border-emerald-500/60 shadow-xs'
-                        : 'bg-zinc-800/40 border-zinc-800 hover:border-zinc-700'
-                    }`}
-                  >
-                    <div className={`text-xs font-bold leading-tight ${isSelected ? 'text-emerald-400' : 'text-zinc-200'}`}>
-                      {mode.label}
-                    </div>
-                    <div className="text-[10px] text-zinc-400 mt-0.5 leading-tight">
-                      {mode.sub}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Col 3: Capas Atmosféricas Sutiles */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <span className="text-xs font-bold text-zinc-200 block">
-              Efectos de Entorno & Instrumentos
-            </span>
-
-            <div className="flex items-center justify-between text-xs text-zinc-300">
-              <span className="flex items-center gap-1.5">
-                <Activity className="w-3.5 h-3.5 text-emerald-400" />
-                Pulso en bordes del video (Bajos)
+      {/* BENTO GRID DE 4 CELDAS */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        {/* ========================================================================= */}
+        {/* CELDA 1: LIENZO & FONDO                                                  */}
+        {/* ========================================================================= */}
+        <div className="bg-ground border border-hairline p-4 flex flex-col justify-between space-y-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between border-b border-hairline pb-2">
+              <span className="font-mono-meta text-[10px] text-signal font-bold flex items-center gap-1.5">
+                <Palette className="w-3.5 h-3.5 text-signal" />
+                <span>01 // LIENZO & FONDO</span>
               </span>
-              <input
-                type="checkbox"
-                checked={theme.enableEdgePulse !== false}
-                onChange={(e) => onChangeTheme({ enableEdgePulse: e.target.checked })}
-                className="w-4 h-4 accent-emerald-500 cursor-pointer rounded"
-              />
             </div>
-            <p className="text-[10px] text-zinc-500">
-              Una viñeta de sombra sutil en los bordes del video con cada golpe de bombo o bajo.
-            </p>
 
-            {theme.enableEdgePulse !== false && (
-              <div className="flex items-center justify-between pt-1">
-                <span className="text-[11px] text-zinc-400">Tono de la viñeta:</span>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => onChangeTheme({ edgePulseColor: '#000000' })}
-                    className={`px-2 py-0.5 text-[10px] font-medium rounded border cursor-pointer ${
-                      !theme.edgePulseColor || theme.edgePulseColor === '#000000'
-                        ? 'bg-zinc-700 text-white border-zinc-500'
-                        : 'bg-zinc-800/60 text-zinc-400 border-zinc-800 hover:text-zinc-200'
-                    }`}
-                  >
-                    Negro neutro
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onChangeTheme({ edgePulseColor: theme.accentColor || '#1db954' })}
-                    className={`px-2 py-0.5 text-[10px] font-medium rounded border cursor-pointer ${
-                      theme.edgePulseColor && theme.edgePulseColor !== '#000000'
-                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/50'
-                        : 'bg-zinc-800/60 text-zinc-400 border-zinc-800 hover:text-zinc-200'
-                    }`}
-                  >
-                    Color de acento
-                  </button>
+            <div className="space-y-2">
+              <label className="text-[10px] text-ink-secondary block font-semibold">TIPO DE FONDO</label>
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => onChangeTheme({ backgroundType: 'gradient' })}
+                  className={`pill-button h-7 text-[10px] ${
+                    theme.backgroundType === 'gradient' ? 'pill-primary' : 'pill-secondary'
+                  }`}
+                >
+                  Degradado
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeTheme({ backgroundType: 'image' })}
+                  className={`pill-button h-7 text-[10px] ${
+                    theme.backgroundType === 'image' ? 'pill-primary' : 'pill-secondary'
+                  }`}
+                >
+                  Carátula
+                </button>
+              </div>
+            </div>
+
+            {theme.backgroundType === 'gradient' && (
+              <div className="space-y-2">
+                <label className="text-[10px] text-ink-secondary block font-semibold">PRESET DE COLOR</label>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {GRADIENT_PRESETS.map((preset) => (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => onChangeTheme({ gradientPreset: preset.id as any })}
+                      className={`p-1.5 text-left border flex items-center gap-1.5 transition-colors ${
+                        theme.gradientPreset === preset.id
+                          ? 'border-signal bg-signal/10 text-signal font-bold'
+                          : 'border-hairline text-ink hover:bg-ground-dimmer'
+                      }`}
+                    >
+                      <span
+                        className="w-3 h-3 border border-black/20 shrink-0"
+                        style={{ backgroundColor: preset.hex }}
+                      />
+                      <span className="text-[10px] truncate">{preset.name}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
             )}
 
-            <div className="flex items-center justify-between text-xs text-zinc-300 pt-2 border-t border-zinc-800">
-              <span className="flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                Destello de platos en polvo estelar (Agudos)
-              </span>
-              <input
-                type="checkbox"
-                checked={theme.enableCymbalShimmer !== false}
-                onChange={(e) => onChangeTheme({ enableCymbalShimmer: e.target.checked })}
-                className="w-4 h-4 accent-emerald-500 cursor-pointer rounded"
-              />
-            </div>
-            <p className="text-[10px] text-zinc-500">
-              Los platillos de la batería y agudos provocan un destello fino en las partículas.
-            </p>
-
-            <div className="flex items-center justify-between text-xs text-zinc-300 pt-2 border-t border-zinc-800">
-              <span className="flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                Polvo estelar cinemático (Stardust)
-              </span>
-              <input
-                type="checkbox"
-                checked={theme.enableParticles !== false}
-                onChange={(e) => onChangeTheme({ enableParticles: e.target.checked })}
-                className="w-4 h-4 accent-emerald-500 cursor-pointer rounded"
-              />
-            </div>
-            <p className="text-[10px] text-zinc-500">
-              Micro-partículas atmosféricas de fondo que flotan suavemente.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* CONTENIDO DE PESTAÑA: TRANSICIÓN & FLUIDEZ */}
-      {activeTab === 'transition' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start pt-1">
-          {/* Col 1: Duración de Transición */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div className="space-y-1">
-              <div className="flex justify-between text-xs font-bold text-zinc-200">
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-cyan-400" /> Duración de Transición
-                </span>
-                <span className="font-mono text-emerald-400 font-bold">
-                  {(theme.transitionDuration ?? 0.8).toFixed(2)}s
-                </span>
-              </div>
-              <input
-                type="range"
-                min="0.35"
-                max="1.40"
-                step="0.05"
-                value={theme.transitionDuration ?? 0.8}
-                onChange={(e) =>
-                  onChangeTheme({ transitionDuration: parseFloat(e.target.value) })
-                }
-                className="w-full accent-emerald-500 h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer"
-              />
-              <p className="text-[10px] text-zinc-400 leading-relaxed pt-1">
-                Tiempo que dura el desplazamiento y desvanecimiento suave al cambiar entre versos. Un valor más alto hace la transición más pausada y continua.
-              </p>
-            </div>
-
-            {/* Presets de duración */}
-            <div className="space-y-1.5 pt-1 border-t border-zinc-800/60">
-              <span className="text-[11px] font-semibold text-zinc-300 block">
-                Presets de Duración:
-              </span>
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { label: 'Rápida', val: 0.5, sub: '0.50s' },
-                  { label: 'Spotify', val: 0.8, sub: '0.80s (Óptimo)' },
-                  { label: 'Balada', val: 1.15, sub: '1.15s (Lenta)' },
-                ].map((item) => {
-                  const isSel = Math.abs((theme.transitionDuration ?? 0.8) - item.val) < 0.04;
-                  return (
-                    <button
-                      type="button"
-                      key={item.label}
-                      onClick={() => onChangeTheme({ transitionDuration: item.val })}
-                      className={`p-1.5 rounded-lg text-center border transition text-xs flex flex-col items-center justify-center cursor-pointer ${
-                        isSel
-                          ? 'border-emerald-500 bg-emerald-500/10 font-bold text-emerald-300'
-                          : 'border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700'
-                      }`}
-                    >
-                      <span className="font-medium">{item.label}</span>
-                      <span className="text-[9px] text-zinc-500">{item.sub}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Col 2: Curva de Aceleración y Micro-escala */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div className="space-y-1.5">
-              <span className="text-xs font-bold text-zinc-200 block flex items-center gap-1.5">
-                <Activity className="w-3.5 h-3.5 text-emerald-400" /> Curva de Movimiento
-              </span>
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { id: 'smooth', name: 'Suave', desc: 'Orgánica Spotify' },
-                  { id: 'cinematic', name: 'Cinemática', desc: 'Apple Music' },
-                  { id: 'snappy', name: 'Dinámica', desc: 'Precisa' },
-                ].map((curve) => {
-                  const isSelected = (theme.transitionCurve || 'smooth') === curve.id;
-                  return (
-                    <button
-                      type="button"
-                      key={curve.id}
-                      onClick={() => onChangeTheme({ transitionCurve: curve.id as TransitionCurve })}
-                      className={`p-1.5 rounded-lg text-left border transition text-xs flex flex-col cursor-pointer ${
-                        isSelected
-                          ? 'border-emerald-500 bg-emerald-500/10 font-bold text-emerald-300'
-                          : 'border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700'
-                      }`}
-                    >
-                      <span className="truncate">{curve.name}</span>
-                      <span className="text-[9px] text-zinc-500 truncate">{curve.desc}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="pt-2 border-t border-zinc-800/60 space-y-1.5">
-              <div className="flex items-center justify-between text-xs text-zinc-200">
-                <span className="flex items-center gap-1.5 font-bold">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  Micro-Zoom táctil en verso activo
-                </span>
-                <input
-                  type="checkbox"
-                  checked={theme.enableMicroScale !== false}
-                  onChange={(e) => onChangeTheme({ enableMicroScale: e.target.checked })}
-                  className="w-4 h-4 accent-emerald-500 cursor-pointer rounded"
-                />
-              </div>
-              <p className="text-[10px] text-zinc-500 leading-relaxed">
-                El verso en reproducción se expande suavemente hacia el espectador (1.02x) para darle relieve y foco natural.
-              </p>
-            </div>
-          </div>
-
-          {/* Col 3: Atenuación y Contraste de Versos Inactivos */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div className="space-y-1">
-              <div className="flex justify-between text-xs font-bold text-zinc-200">
-                <span>Opacidad de Versos Inactivos</span>
-                <span className="font-mono text-emerald-400 font-bold">
-                  {theme.dimInactiveOpacity ?? 38}%
-                </span>
-              </div>
-              <input
-                type="range"
-                min="15"
-                max="65"
-                step="1"
-                value={theme.dimInactiveOpacity ?? 38}
-                onChange={(e) =>
-                  onChangeTheme({ dimInactiveOpacity: parseInt(e.target.value, 10) })
-                }
-                className="w-full accent-emerald-500 h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer"
-              />
-              <p className="text-[10px] text-zinc-500 leading-relaxed pt-1">
-                Controla cuánto se atenúan las estrofas anteriores y siguientes respecto al verso activo. Un valor entre 30% y 40% ofrece el equilibrio perfecto de legibilidad y contraste.
-              </p>
-            </div>
-
-            <div className="p-2.5 rounded-lg bg-zinc-900/80 border border-zinc-800 text-[11px] text-zinc-300 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-              <span>Transición matemática a 60 FPS garantizada sin tirones de fotogramas.</span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* CONTENIDO DE PESTAÑA 2: FONDO & ESTILO */}
-      {activeTab === 'background' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start pt-1">
-          {/* Col 1: Tipo y Presets de Fondo */}
-          <div className="space-y-2.5 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => onChangeTheme({ backgroundType: 'gradient' })}
-                className={`py-1.5 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer ${
-                  !isImageBg
-                    ? 'border-emerald-500/80 bg-emerald-500/10 text-emerald-400 font-bold'
-                    : 'border-zinc-800 bg-zinc-800/40 text-zinc-400'
-                }`}
-              >
-                Gradientes Spotify
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  onChangeTheme({
-                    backgroundType: 'image',
-                    backgroundDim: theme.backgroundDim ?? 50,
-                    imageScale: theme.imageScale ?? 100,
-                    imagePositionX: theme.imagePositionX ?? 50,
-                    imagePositionY: theme.imagePositionY ?? 50,
-                  })
-                }
-                className={`py-1.5 px-3 rounded-lg text-xs font-semibold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
-                  isImageBg
-                    ? 'border-emerald-500/80 bg-emerald-500/10 text-emerald-400 font-bold'
-                    : 'border-zinc-800 bg-zinc-800/40 text-zinc-400'
-                }`}
-              >
-                <ImageIcon className="w-3.5 h-3.5" /> Imagen Propia
-              </button>
-            </div>
-
-            {!isImageBg ? (
-              <div className="grid grid-cols-3 gap-1.5">
-                {GRADIENT_PRESETS.map((preset) => (
+            {theme.backgroundType === 'image' && (
+              <div className="space-y-2.5 p-2.5 bg-ground-dimmer border border-hairline">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-ink">ORIGEN DE IMAGEN</span>
+                  <input
+                    ref={imageFileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageFileSelect}
+                    className="hidden"
+                  />
                   <button
                     type="button"
-                    key={preset.id}
-                    onClick={() => onChangeTheme({ backgroundType: 'gradient', gradientPreset: preset.id })}
-                    className={`p-1.5 rounded-lg text-left text-xs border transition flex flex-col gap-1 cursor-pointer ${
-                      theme.backgroundType === 'gradient' && theme.gradientPreset === preset.id
-                        ? 'border-emerald-500/80 bg-emerald-500/10 font-bold text-emerald-400'
-                        : 'border-zinc-800 bg-zinc-800/40 text-zinc-400 hover:border-zinc-700'
-                    }`}
+                    onClick={() => imageFileInputRef.current?.click()}
+                    disabled={isUploadingImage}
+                    className="pill-button pill-secondary h-6 px-2 text-[9px] flex items-center gap-1"
+                    title="Subir archivo local de imagen"
                   >
-                    <div className={`w-full h-3 rounded bg-gradient-to-r ${preset.color}`} />
-                    <span className="truncate text-[10px]">{preset.name}</span>
+                    {isUploadingImage ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : <Upload className="w-2.5 h-2.5" />}
+                    <span>Subir Archivo</span>
                   </button>
-                ))}
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {/* Input de archivo oculto */}
-                <input
-                  type="file"
-                  ref={imageFileInputRef}
-                  accept="image/png,image/jpeg,image/webp,image/gif"
-                  onChange={handleImageFileSelect}
-                  className="hidden"
-                />
-
-                {/* Botón para subir imagen propia desde PC */}
-                <button
-                  type="button"
-                  onClick={() => imageFileInputRef.current?.click()}
-                  disabled={isUploadingImage}
-                  className="w-full py-2 px-3 bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600 text-zinc-100 rounded-xl text-xs font-semibold border border-zinc-700/80 transition flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
-                >
-                  {isUploadingImage ? (
-                    <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-400" />
-                      <span>Cargando imagen...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Upload className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Subir imagen desde tu PC</span>
-                    </>
-                  )}
-                </button>
-
-                {/* Campo para ingresar URL externa */}
-                <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-zinc-400 block">
-                    O pegar enlace / URL de imagen:
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="https://ejemplo.com/fondo.jpg"
-                    value={theme.backgroundUrl && !theme.backgroundUrl.startsWith('data:') ? theme.backgroundUrl : ''}
-                    onChange={(e) => onChangeTheme({ backgroundUrl: e.target.value })}
-                    className="w-full bg-black/60 border border-zinc-700 rounded-lg p-2 text-xs text-zinc-200 font-mono focus:border-emerald-500 outline-hidden"
-                  />
                 </div>
 
-                {/* Miniatura de la imagen cargada actualmente */}
+                {/* Input para Enlace / URL directa de imagen */}
+                <div className="space-y-1">
+                  <div className="flex items-center bg-ground border border-hairline px-2 py-1 gap-1.5 focus-within:border-signal">
+                    <Link2 className="w-3 h-3 text-ink-muted shrink-0" />
+                    <input
+                      type="text"
+                      placeholder="https://... enlace de imagen o carátula"
+                      value={theme.backgroundUrl || ''}
+                      onChange={(e) => onChangeTheme({ backgroundType: 'image', backgroundUrl: e.target.value })}
+                      className="w-full bg-transparent text-[10px] text-ink placeholder:text-ink-muted focus:outline-none"
+                    />
+                    {theme.backgroundUrl && (
+                      <button
+                        type="button"
+                        onClick={() => onChangeTheme({ backgroundUrl: '' })}
+                        className="text-ink-muted hover:text-ink p-0.5"
+                        title="Borrar enlace"
+                      >
+                        <X className="w-2.5 h-2.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Vista previa miniatura si hay imagen cargada */}
                 {theme.backgroundUrl && (
-                  <div className="flex items-center gap-2.5 p-2 bg-black/50 rounded-xl border border-zinc-800">
+                  <div className="flex items-center gap-2 p-1 bg-ground border border-hairline">
                     <img
                       src={theme.backgroundUrl}
-                      alt="Miniatura fondo"
-                      className="w-10 h-10 rounded-lg object-cover border border-zinc-700 flex-shrink-0"
+                      alt="Fondo"
+                      className="w-8 h-8 object-cover border border-hairline shrink-0"
                     />
-                    <div className="min-w-0 flex-1">
-                      <span className="text-xs font-bold text-zinc-200 block truncate">
-                        Imagen activa
-                      </span>
-                      <span className="text-[10px] text-zinc-400 font-mono block truncate">
-                        {theme.backgroundUrl.startsWith('data:')
-                          ? 'Archivo local de tu equipo'
-                          : theme.backgroundUrl.startsWith('/downloads/')
-                          ? 'Guardada en descargas'
-                          : theme.backgroundUrl}
-                      </span>
+                    <div className="text-[9px] text-ink-secondary truncate flex-1">
+                      {theme.backgroundUrl.startsWith('data:') ? 'Imagen local cargada' : theme.backgroundUrl}
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onChangeTheme({ backgroundUrl: '' })}
-                      className="text-zinc-500 hover:text-red-400 p-1.5 rounded-lg hover:bg-zinc-800 transition cursor-pointer"
-                      title="Quitar imagen"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
                   </div>
                 )}
+
+                {/* Controles de Dim y Blur */}
+                <div className="space-y-2 text-[10px] pt-1 border-t border-hairline">
+                  <div>
+                    <div className="flex justify-between font-mono-data text-[9px] mb-1">
+                      <span>Oscurecimiento (Dim)</span>
+                      <span>{bgDim}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="10"
+                      max="90"
+                      value={bgDim}
+                      onChange={(e) => onChangeTheme({ backgroundDim: parseInt(e.target.value) })}
+                      className="w-full accent-signal h-1 bg-ground"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between font-mono-data text-[9px] mb-1">
+                      <span>Desenfoque (Blur)</span>
+                      <span>{theme.backgroundBlur || 0}px</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="20"
+                      value={theme.backgroundBlur || 0}
+                      onChange={(e) => onChangeTheme({ backgroundBlur: parseInt(e.target.value) })}
+                      className="w-full accent-signal h-1 bg-ground"
+                    />
+                  </div>
+                </div>
+
+                {/* Controles de Encuadre, Zoom, Desplazamiento y Espejo */}
+                <div className="space-y-2.5 text-[10px] pt-2 border-t border-hairline">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-ink flex items-center gap-1.5 text-[10px]">
+                      <Move className="w-3 h-3 text-signal" />
+                      <span>ENCUADRE & TRANSFORMACIÓN</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onChangeTheme({
+                          imageScale: 100,
+                          imagePositionX: 50,
+                          imagePositionY: 50,
+                          imageMirror: false,
+                        })
+                      }
+                      className="text-[9px] text-ink-muted hover:text-signal flex items-center gap-1 transition-colors cursor-pointer"
+                      title="Restablecer posición y zoom al centro"
+                    >
+                      <RotateCcw className="w-2.5 h-2.5" />
+                      <span>Reiniciar</span>
+                    </button>
+                  </div>
+
+                  {/* 1. Zoom (Escala) */}
+                  <div>
+                    <div className="flex justify-between font-mono-data text-[9px] mb-1">
+                      <span className="flex items-center gap-1">
+                        <ZoomIn className="w-2.5 h-2.5 text-signal" />
+                        <span>Zoom / Escala</span>
+                      </span>
+                      <span className="text-signal font-bold">{theme.imageScale || 100}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="100"
+                      max="250"
+                      step="5"
+                      value={theme.imageScale || 100}
+                      onChange={(e) => onChangeTheme({ imageScale: parseInt(e.target.value) })}
+                      className="w-full accent-signal h-1 bg-ground cursor-pointer"
+                    />
+                  </div>
+
+                  {/* 2. Desplazamiento Horizontal (X) */}
+                  <div>
+                    <div className="flex justify-between font-mono-data text-[9px] mb-1">
+                      <span>Posición Horizontal (X)</span>
+                      <span>
+                        {(theme.imagePositionX ?? 50) === 50
+                          ? 'Centro (50%)'
+                          : `${theme.imagePositionX ?? 50}%`}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value={theme.imagePositionX ?? 50}
+                      onChange={(e) => onChangeTheme({ imagePositionX: parseInt(e.target.value) })}
+                      className="w-full accent-signal h-1 bg-ground cursor-pointer"
+                    />
+                  </div>
+
+                  {/* 3. Desplazamiento Vertical (Y) */}
+                  <div>
+                    <div className="flex justify-between font-mono-data text-[9px] mb-1">
+                      <span>Posición Vertical (Y)</span>
+                      <span>
+                        {(theme.imagePositionY ?? 50) === 50
+                          ? 'Centro (50%)'
+                          : `${theme.imagePositionY ?? 50}%`}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value={theme.imagePositionY ?? 50}
+                      onChange={(e) => onChangeTheme({ imagePositionY: parseInt(e.target.value) })}
+                      className="w-full accent-signal h-1 bg-ground cursor-pointer"
+                    />
+                  </div>
+
+                  {/* 4. Modo Espejo (Reflejo Horizontal) */}
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() => onChangeTheme({ imageMirror: !theme.imageMirror })}
+                      className={`pill-button w-full h-7 text-[10px] flex items-center justify-between px-2.5 transition-all cursor-pointer ${
+                        theme.imageMirror ? 'pill-primary font-bold' : 'pill-secondary'
+                      }`}
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <FlipHorizontal className="w-3 h-3" />
+                        <span>Modo Espejo (Reflejar)</span>
+                      </span>
+                      <span className="text-[9px] font-mono-meta px-1.5 py-0.5 border border-current">
+                        {theme.imageMirror ? 'ACTIVO' : 'NORMAL'}
+                      </span>
+                    </button>
+                  </div>
+                </div>
               </div>
-            )}
-          </div>
-
-          {/* Col 2: Zoom, Posición y Reflejar Imagen */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div className="space-y-1">
-              <div className="flex items-center justify-between text-xs font-semibold text-zinc-200">
-                <span className="flex items-center gap-1">
-                  <ZoomIn className="w-3.5 h-3.5 text-emerald-400" /> Escala / Zoom
-                </span>
-                <span className="font-mono text-emerald-400">{theme.imageScale || 100}%</span>
-              </div>
-              <input
-                type="range"
-                min="100"
-                max="250"
-                step="5"
-                value={theme.imageScale || 100}
-                onChange={(e) => onChangeTheme({ imageScale: parseInt(e.target.value, 10) })}
-                className="w-full accent-emerald-500 h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer"
-              />
-            </div>
-
-            <div className="space-y-1">
-              <div className="flex items-center justify-between text-xs font-semibold text-zinc-200">
-                <span className="flex items-center gap-1">
-                  <Move className="w-3.5 h-3.5 text-emerald-400" /> Posición Vertical
-                </span>
-                <span className="font-mono">{theme.imagePositionY ?? 50}%</span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                step="5"
-                value={theme.imagePositionY ?? 50}
-                onChange={(e) => onChangeTheme({ imagePositionY: parseInt(e.target.value, 10) })}
-                className="w-full accent-emerald-500 h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer"
-              />
-            </div>
-
-            {/* Checkbox para Reflejar / Invertir Imagen (Efecto Espejo) */}
-            <div className="pt-2 border-t border-zinc-800/80">
-              <label className="flex items-center justify-between text-xs font-semibold text-zinc-200 cursor-pointer select-none">
-                <span className="flex items-center gap-1.5">
-                  <FlipHorizontal className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Reflejar imagen (espejo)</span>
-                </span>
-                <input
-                  type="checkbox"
-                  checked={!!theme.imageMirror}
-                  onChange={(e) => onChangeTheme({ imageMirror: e.target.checked })}
-                  className="w-4 h-4 accent-emerald-500 rounded cursor-pointer"
-                />
-              </label>
-              <p className="text-[10px] text-zinc-500 mt-1 leading-tight">
-                Invierte la imagen horizontalmente para balancear la composición visual.
-              </p>
-            </div>
-          </div>
-
-          {/* Col 3: Oscurecimiento (Dimmer) y Bokeh Blur */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div className="space-y-1">
-              <div className="flex justify-between text-xs font-semibold text-zinc-200">
-                <span className="flex items-center gap-1">
-                  <Sun className="w-3.5 h-3.5 text-emerald-400" /> Oscurecer (Contraste)
-                </span>
-                <span className="font-mono text-emerald-400">{bgDim}%</span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="95"
-                step="5"
-                value={bgDim}
-                onChange={(e) => onChangeTheme({ backgroundDim: parseInt(e.target.value, 10) })}
-                className="w-full accent-emerald-500 h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer"
-              />
-            </div>
-
-            <div className="space-y-1">
-              <div className="flex justify-between text-xs font-semibold text-zinc-200">
-                <span>Desenfoque (Bokeh)</span>
-                <span className="font-mono">{theme.backgroundBlur || 0}px</span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="20"
-                step="1"
-                value={theme.backgroundBlur || 0}
-                onChange={(e) => onChangeTheme({ backgroundBlur: parseInt(e.target.value, 10) })}
-                className="w-full accent-emerald-500 h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer"
-              />
-            </div>
-
-            {isContrastAtRisk && (
-              <button
-                type="button"
-                onClick={applyOptimalContrast}
-                className="w-full py-1.5 px-2 bg-amber-500 text-black font-bold rounded-lg text-[10px] hover:bg-amber-400 transition flex items-center justify-center gap-1 cursor-pointer"
-              >
-                <Sparkles className="w-3 h-3" /> Aplicar Contraste Óptimo
-              </button>
             )}
           </div>
         </div>
-      )}
 
-      {/* CONTENIDO DE PESTAÑA 3: TIPOGRAFÍA */}
-      {activeTab === 'typography' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start pt-1">
-          {/* Col 1: Fuente y Tamaño */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div>
-              <label className="text-[11px] font-semibold text-zinc-400 block mb-1">
-                Familia Tipográfica:
-              </label>
-              <select
-                value={theme.fontPreset || 'spotify-sans'}
-                onChange={(e) => onChangeTheme({ fontPreset: e.target.value as FontPreset })}
-                className="w-full bg-black/60 border border-zinc-700 rounded-lg p-2 text-xs text-zinc-200 font-medium"
-              >
+        {/* ========================================================================= */}
+        {/* CELDA 2: TIPOGRAFÍA & JERARQUÍA                                          */}
+        {/* ========================================================================= */}
+        <div className="bg-ground border border-hairline p-4 flex flex-col justify-between space-y-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between border-b border-hairline pb-2">
+              <span className="font-mono-meta text-[10px] text-signal font-bold flex items-center gap-1.5">
+                <Type className="w-3.5 h-3.5 text-signal" />
+                <span>02 // TIPOGRAFÍA</span>
+              </span>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-[10px] text-ink-secondary block font-semibold">FAMILIA</label>
+              <div className="grid grid-cols-2 gap-1">
                 {FONT_PRESETS.map((f) => (
-                  <option key={f.id} value={f.id}>
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => onChangeTheme({ fontPreset: f.id })}
+                    className={`px-2 py-1 text-left border text-[10px] truncate ${
+                      theme.fontPreset === f.id
+                        ? 'border-signal bg-signal/10 text-signal font-bold'
+                        : 'border-hairline text-ink hover:bg-ground-dimmer'
+                    }`}
+                  >
                     {f.name}
-                  </option>
+                  </button>
                 ))}
-              </select>
-            </div>
-
-            {/* Separación entre Versos */}
-            <div className="space-y-1 pt-1 border-t border-zinc-800/70">
-              <div className="flex justify-between text-xs font-semibold text-zinc-200">
-                <span className="flex items-center gap-1">
-                  <Move className="w-3.5 h-3.5 text-cyan-400" /> Separación entre Versos
-                </span>
-                <span className="font-mono text-emerald-400 font-bold">
-                  {theme.verseSpacing ?? 32}px
-                </span>
               </div>
-              <input
-                type="range"
-                min="14"
-                max="70"
-                step="2"
-                value={theme.verseSpacing ?? 32}
-                onChange={(e) => onChangeTheme({ verseSpacing: parseInt(e.target.value, 10) })}
-                className="w-full accent-emerald-500 h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer"
-              />
-              <p className="text-[10px] text-zinc-400">
-                Ajusta el espacio vertical entre cada estrofa de la letra.
-              </p>
             </div>
 
-            <div className="space-y-1">
-              <div className="flex justify-between text-xs font-semibold text-zinc-200">
-                <span>Tamaño Letra Principal</span>
-                <span className="font-mono text-emerald-400 font-bold">{theme.fontSize || 56}px</span>
-              </div>
-              <input
-                type="range"
-                min="32"
-                max="72"
-                step="2"
-                value={theme.fontSize || 56}
-                onChange={(e) => onChangeTheme({ fontSize: parseInt(e.target.value, 10) })}
-                className="w-full accent-emerald-500 h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer"
-              />
-            </div>
-
-            <div className="space-y-1 pt-1 border-t border-zinc-800">
-              <div className="flex justify-between text-xs font-semibold text-zinc-200">
-                <span>Tamaño Letra Secundaria</span>
-                <span className="font-mono text-emerald-400 font-bold">
-                  {theme.secondaryFontSize || 38}px
-                </span>
-              </div>
-              <input
-                type="range"
-                min="20"
-                max="52"
-                step="1"
-                value={theme.secondaryFontSize || 38}
-                onChange={(e) => onChangeTheme({ secondaryFontSize: parseInt(e.target.value, 10) })}
-                className="w-full accent-emerald-500 h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer"
-              />
-              <p className="text-[10px] text-zinc-400">
-                Tamaño predeterminado: 38px (proporción óptima con principal 56px).
-              </p>
-            </div>
-          </div>
-
-          {/* Col 2: Negrilla Principal y Secundaria */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div>
-              <label className="text-[11px] font-semibold text-zinc-400 block mb-1">
-                Grosor Letra Principal:
-              </label>
-              <select
-                value={theme.primaryFontWeight || 'extrabold'}
-                onChange={(e) => onChangeTheme({ primaryFontWeight: e.target.value as TextWeight })}
-                className="w-full bg-black/60 border border-zinc-700 rounded-lg p-2 text-xs text-zinc-200 font-medium"
-              >
-                {FONT_WEIGHTS.map((w) => (
-                  <option key={w.id} value={w.id}>
-                    {w.label}
-                  </option>
+            <div className="space-y-1.5">
+              <label className="text-[10px] text-ink-secondary block font-semibold">PESO PRINCIPAL</label>
+              <div className="grid grid-cols-3 gap-1">
+                {FONT_WEIGHTS.slice(1, 4).map((w) => (
+                  <button
+                    key={w.id}
+                    type="button"
+                    onClick={() => onChangeTheme({ primaryFontWeight: w.id })}
+                    className={`px-1.5 py-1 text-center border text-[9px] truncate ${
+                      theme.primaryFontWeight === w.id
+                        ? 'border-signal bg-signal/10 text-signal font-bold'
+                        : 'border-hairline text-ink hover:bg-ground-dimmer'
+                    }`}
+                  >
+                    {w.label.split(' ')[0]}
+                  </button>
                 ))}
-              </select>
+              </div>
             </div>
 
-            <div>
-              <label className="text-[11px] font-semibold text-zinc-400 block mb-1">
-                Grosor Letra Secundaria:
-              </label>
-              <select
-                value={theme.secondaryFontWeight || 'medium'}
-                onChange={(e) => onChangeTheme({ secondaryFontWeight: e.target.value as TextWeight })}
-                className="w-full bg-black/60 border border-zinc-700 rounded-lg p-2 text-xs text-zinc-200 font-medium"
-              >
-                <option value="normal">Normal (400)</option>
-                <option value="medium">Medio (500)</option>
-                <option value="semibold">Semibold (600)</option>
-                <option value="bold">Negrita (700)</option>
-              </select>
-            </div>
-          </div>
+            <div className="space-y-2 pt-1 border-t border-hairline">
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="text-[9px] text-ink-secondary block font-semibold mb-1">ALINEACIÓN</label>
+                  <div className="flex gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onChangeTheme({ textAlign: 'left' })}
+                      className={`pill-button h-6 px-2 text-[9px] flex items-center gap-1 ${
+                        theme.textAlign === 'left' ? 'pill-primary' : 'pill-secondary'
+                      }`}
+                    >
+                      <AlignLeft className="w-2.5 h-2.5" />
+                      <span>Izq</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onChangeTheme({ textAlign: 'center' })}
+                      className={`pill-button h-6 px-2 text-[9px] flex items-center gap-1 ${
+                        theme.textAlign === 'center' ? 'pill-primary' : 'pill-secondary'
+                      }`}
+                    >
+                      <AlignCenter className="w-2.5 h-2.5" />
+                      <span>Cen</span>
+                    </button>
+                  </div>
+                </div>
 
-          {/* Col 3: Efecto de Sombra / Contraste */}
-          <div className="space-y-1.5 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <label className="text-[11px] font-semibold text-zinc-400 block mb-1">
-              Efecto de Legibilidad / Sombra:
-            </label>
-            <div className="grid grid-cols-2 gap-1.5">
-              {SHADOW_STYLES.map((st) => (
-                <button
-                  type="button"
-                  key={st.id}
-                  onClick={() => onChangeTheme({ textShadowStyle: st.id })}
-                  className={`p-1.5 rounded-lg text-left border transition text-xs flex flex-col cursor-pointer ${
-                    shadowStyle === st.id
-                      ? 'border-emerald-500/80 bg-emerald-500/10 font-bold text-emerald-400'
-                      : 'border-zinc-800 bg-zinc-800/40 text-zinc-400 hover:border-zinc-700'
-                  }`}
-                >
-                  <span className="truncate">{st.name}</span>
-                  <span className="text-[9px] opacity-75 truncate">{st.desc}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+                <div>
+                  <label className="text-[9px] text-ink-secondary block font-semibold mb-1">ORDEN IDIOMA</label>
+                  <div className="flex gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onChangeTheme({ languageOrder: 'spanish-top' })}
+                      className={`pill-button h-6 px-2 text-[9px] ${
+                        theme.languageOrder === 'spanish-top' ? 'pill-primary' : 'pill-secondary'
+                      }`}
+                    >
+                      ES Arriba
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onChangeTheme({ languageOrder: 'english-top' })}
+                      className={`pill-button h-6 px-2 text-[9px] ${
+                        theme.languageOrder === 'english-top' ? 'pill-primary' : 'pill-secondary'
+                      }`}
+                    >
+                      EN Arriba
+                    </button>
+                  </div>
+                </div>
+              </div>
 
-      {/* CONTENIDO DE PESTAÑA 4: IDIOMAS & JERARQUÍA */}
-      {activeTab === 'layers' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start pt-1">
-          {/* Col 1: Color del Verso Activo & Alineación */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div>
-              <label className="text-[11px] font-semibold text-zinc-400 mb-1 block">
-                Color de Resaltado Activo:
-              </label>
-              <div className="flex items-center gap-2">
-                {HIGHLIGHT_COLORS.map((col) => (
+              {/* Selector de Idioma Principal (Texto Grande en Remotion) */}
+              <div className="pt-2 border-t border-hairline">
+                <label className="text-[9px] text-ink-secondary block font-semibold mb-1">
+                  IDIOMA DESTACADO (LETRA GRANDE)
+                </label>
+                <div className="grid grid-cols-2 gap-1.5">
                   <button
                     type="button"
-                    key={col.hex}
-                    onClick={() => onChangeTheme({ highlightColor: col.hex })}
-                    style={{ backgroundColor: col.hex }}
-                    className={`w-6 h-6 rounded-full border border-black/40 transition transform hover:scale-110 flex items-center justify-center cursor-pointer shadow-sm ${
-                      theme.highlightColor === col.hex
-                        ? 'ring-2 ring-emerald-400 ring-offset-2 ring-offset-black scale-110'
-                        : ''
+                    onClick={() => onChangeTheme({ primaryText: 'translated' })}
+                    className={`pill-button h-6 text-[9px] font-mono ${
+                      theme.primaryText !== 'original' ? 'pill-primary font-bold' : 'pill-secondary'
                     }`}
-                    title={col.name}
-                  />
-                ))}
+                  >
+                    Español (Grande)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onChangeTheme({ primaryText: 'original' })}
+                    className={`pill-button h-6 text-[9px] font-mono ${
+                      theme.primaryText === 'original' ? 'pill-primary font-bold' : 'pill-secondary'
+                    }`}
+                  >
+                    Original / EN (Grande)
+                  </button>
+                </div>
               </div>
-            </div>
 
-            <div className="space-y-1">
-              <label className="text-[11px] font-semibold text-zinc-400 block mb-1">
-                Alineación del Texto:
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => onChangeTheme({ textAlign: 'left' })}
-                  className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold border transition cursor-pointer ${
-                    (theme.textAlign || 'left') === 'left'
-                      ? 'border-emerald-500/80 bg-emerald-500/10 text-emerald-400'
-                      : 'border-zinc-800 bg-zinc-800/40 text-zinc-400'
-                  }`}
-                >
-                  <AlignLeft className="w-3.5 h-3.5" /> Izquierda
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onChangeTheme({ textAlign: 'center' })}
-                  className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold border transition cursor-pointer ${
-                    theme.textAlign === 'center'
-                      ? 'border-emerald-500/80 bg-emerald-500/10 text-emerald-400'
-                      : 'border-zinc-800 bg-zinc-800/40 text-zinc-400'
-                  }`}
-                >
-                  <AlignCenter className="w-3.5 h-3.5" /> Centrado
-                </button>
+              <div className="pt-2 border-t border-hairline">
+                <label className="text-[9px] text-ink-secondary block font-semibold mb-1.5">COLOR TEXTO ACTIVO</label>
+                <div className="flex items-center gap-1.5">
+                  {HIGHLIGHT_COLORS.map((c) => {
+                    const current = theme.highlightColor || '#ffffff';
+                    const isSelected = current.toLowerCase() === c.hex.toLowerCase();
+                    return (
+                      <button
+                        key={c.hex}
+                        type="button"
+                        onClick={() => onChangeTheme({ highlightColor: c.hex, textColor: c.hex })}
+                        className={`w-5 h-5 border transition-all ${
+                          isSelected ? 'border-signal ring-1 ring-signal scale-110' : 'border-black/30 hover:scale-105'
+                        }`}
+                        style={{ backgroundColor: c.hex }}
+                        title={c.name}
+                      />
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          </div>
-
-          {/* Col 2: Jerarquía de Idiomas */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div>
-              <label className="text-[11px] font-semibold text-zinc-400 block mb-1">
-                Texto Principal (Letra Grande):
-              </label>
-              <select
-                value={theme.primaryText || 'translated'}
-                onChange={(e) => onChangeTheme({ primaryText: e.target.value as 'original' | 'translated' })}
-                className="w-full bg-black/60 border border-zinc-700 rounded-lg p-2 text-xs text-zinc-200 font-medium"
-              >
-                <option value="translated">Español (Traducción en Grande)</option>
-                <option value="original">Inglés (Original en Grande)</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="text-[11px] font-semibold text-zinc-400 block mb-1">
-                Orden Vertical de los Idiomas:
-              </label>
-              <select
-                value={theme.languageOrder || 'english-top'}
-                onChange={(e) => onChangeTheme({ languageOrder: e.target.value as 'english-top' | 'spanish-top' })}
-                className="w-full bg-black/60 border border-zinc-700 rounded-lg p-2 text-xs text-zinc-200 font-medium"
-              >
-                <option value="english-top">Inglés arriba / Español abajo</option>
-                <option value="spanish-top">Español arriba / Inglés abajo</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Col 3: Switches de Visualización */}
-          <div className="space-y-3 bg-[#161820] p-3.5 rounded-xl border border-zinc-800/80">
-            <div className="flex items-center justify-between text-xs text-zinc-200">
-              <span>Mostrar verso original</span>
-              <input
-                type="checkbox"
-                checked={theme.showOriginal}
-                onChange={(e) => onChangeTheme({ showOriginal: e.target.checked })}
-                className="w-4 h-4 accent-emerald-500 cursor-pointer rounded"
-              />
-            </div>
-
-            <div className="flex items-center justify-between text-xs text-zinc-200 pt-2 border-t border-zinc-800">
-              <span>Mostrar traducción</span>
-              <input
-                type="checkbox"
-                checked={theme.showTranslation}
-                onChange={(e) => onChangeTheme({ showTranslation: e.target.checked })}
-                className="w-4 h-4 accent-emerald-500 cursor-pointer rounded"
-              />
             </div>
           </div>
         </div>
-      )}
+
+        {/* ========================================================================= */}
+        {/* CELDA 3: BEAT ENGINE & RITMO                                             */}
+        {/* ========================================================================= */}
+        <div className="bg-ground border border-hairline p-4 flex flex-col justify-between space-y-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between border-b border-hairline pb-2">
+              <span className="font-mono-meta text-[10px] text-signal font-bold flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-signal" />
+                <span>03 // BEAT ENGINE</span>
+              </span>
+            </div>
+
+            <label className="flex items-center justify-between text-xs cursor-pointer bg-ground-dimmer p-2 border border-hairline">
+              <span className="font-bold text-ink text-[11px]">Pulsación de Graves</span>
+              <input
+                type="checkbox"
+                checked={theme.enableBeatEffect ?? true}
+                onChange={(e) => onChangeTheme({ enableBeatEffect: e.target.checked })}
+                className="accent-signal w-3.5 h-3.5"
+              />
+            </label>
+
+            <div className="space-y-2">
+              <div>
+                <div className="flex justify-between font-mono-data text-[9px] text-ink-secondary mb-1">
+                  <span>Sensibilidad a Transientes</span>
+                  <span>{((theme.beatSensitivity ?? 0.5) * 100).toFixed(0)}%</span>
+                </div>
+                <input
+                  type="range"
+                  min="0.1"
+                  max="1"
+                  step="0.05"
+                  value={theme.beatSensitivity ?? 0.5}
+                  onChange={(e) => onChangeTheme({ beatSensitivity: parseFloat(e.target.value) })}
+                  className="w-full accent-signal h-1 bg-ground-dimmer"
+                />
+              </div>
+
+              <div>
+                <div className="flex justify-between font-mono-data text-[9px] text-ink-secondary mb-1">
+                  <span>Escala de Graves (Bass)</span>
+                  <span>{(theme.bassScaleIntensity ?? 1).toFixed(1)}x</span>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="2"
+                  step="0.1"
+                  value={theme.bassScaleIntensity ?? 1}
+                  onChange={(e) => onChangeTheme({ bassScaleIntensity: parseFloat(e.target.value) })}
+                  className="w-full accent-signal h-1 bg-ground-dimmer"
+                />
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-hairline space-y-1.5">
+              <label className="flex items-center justify-between text-[10px] cursor-pointer">
+                <span className="text-ink">Pulso en Bordes (Edge Pulse)</span>
+                <input
+                  type="checkbox"
+                  checked={theme.enableEdgePulse ?? true}
+                  onChange={(e) => onChangeTheme({ enableEdgePulse: e.target.checked })}
+                  className="accent-signal w-3 h-3"
+                />
+              </label>
+
+              <label className="flex items-center justify-between text-[10px] cursor-pointer">
+                <span className="text-ink">Destellos de Platillos</span>
+                <input
+                  type="checkbox"
+                  checked={theme.enableCymbalShimmer ?? true}
+                  onChange={(e) => onChangeTheme({ enableCymbalShimmer: e.target.checked })}
+                  className="accent-signal w-3 h-3"
+                />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        {/* ========================================================================= */}
+        {/* CELDA 4: CAPAS, VISIBILIDAD & EFECTOS                                    */}
+        {/* ========================================================================= */}
+        <div className="bg-ground border border-hairline p-4 flex flex-col justify-between space-y-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between border-b border-hairline pb-2">
+              <span className="font-mono-meta text-[10px] text-signal font-bold flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 text-signal" />
+                <span>04 // CAPAS & EFECTOS</span>
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              <label className="flex items-center justify-between text-xs cursor-pointer bg-ground-dimmer p-2 border border-hairline">
+                <span className="font-bold text-ink text-[11px]">Partículas Ambientales</span>
+                <input
+                  type="checkbox"
+                  checked={theme.enableParticles ?? true}
+                  onChange={(e) => onChangeTheme({ enableParticles: e.target.checked })}
+                  className="accent-signal w-3.5 h-3.5"
+                />
+              </label>
+
+              <label className="flex items-center justify-between text-xs cursor-pointer bg-ground-dimmer p-2 border border-hairline">
+                <span className="font-bold text-ink text-[11px]">Brillo / Aura Vocal</span>
+                <input
+                  type="checkbox"
+                  checked={theme.enableVocalGlow ?? true}
+                  onChange={(e) => onChangeTheme({ enableVocalGlow: e.target.checked })}
+                  className="accent-signal w-3.5 h-3.5"
+                />
+              </label>
+            </div>
+
+            <div className="space-y-2 pt-2 border-t border-hairline">
+              <label className="text-[10px] text-ink-secondary block font-semibold">VISIBILIDAD DE VERSOS</label>
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => onChangeTheme({ showOriginal: !theme.showOriginal })}
+                  className={`pill-button h-6 text-[9px] ${
+                    theme.showOriginal ? 'pill-primary' : 'pill-secondary'
+                  }`}
+                >
+                  Original: {theme.showOriginal ? 'ON' : 'OFF'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeTheme({ showTranslation: !theme.showTranslation })}
+                  className={`pill-button h-6 text-[9px] ${
+                    theme.showTranslation ? 'pill-primary' : 'pill-secondary'
+                  }`}
+                >
+                  Traducción: {theme.showTranslation ? 'ON' : 'OFF'}
+                </button>
+              </div>
+
+              <div>
+                <label className="text-[9px] text-ink-secondary block font-semibold mb-1">SOMBRA DE TEXTO</label>
+                <select
+                  value={theme.textShadowStyle || 'subtle'}
+                  onChange={(e) => onChangeTheme({ textShadowStyle: e.target.value as any })}
+                  className="w-full bg-ground-dimmer border border-hairline px-2 py-1 text-[10px] text-ink focus:outline-none"
+                >
+                  {SHADOW_STYLES.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

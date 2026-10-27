@@ -15,7 +15,7 @@ const execFileAsync = promisify(execFile);
  */
 function cleanYouTubeUrl(urlStr: string): string {
   try {
-    const match = urlStr.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    const match = urlStr.match(/(?:v=|youtu\.be\/|embed\/|v\/|shorts\/)([a-zA-Z0-9_-]{11})/);
     if (match) {
       return `https://www.youtube.com/watch?v=${match[1]}`;
     }
@@ -29,7 +29,7 @@ function cleanYouTubeUrl(urlStr: string): string {
  * Limpia títulos de YouTube para separar Artista y Título de la canción
  */
 function parseArtistAndTitle(rawTitle: string, channelName?: string): { artist: string; title: string } {
-  let cleaned = rawTitle
+  const cleaned = rawTitle
     .replace(/\[.*?\]/g, '')
     .replace(/\(.*?\)/g, '')
     .replace(/official\s*(music\s*)?video/gi, '')
@@ -120,6 +120,7 @@ async function downloadAudioWithYtDlp(
   const nodeRuntimeArg = process.execPath ? `node:${process.execPath}` : 'node';
 
   const baseArgs = [
+    '--no-warnings',
     '--js-runtimes',
     nodeRuntimeArg,
     '--no-playlist',
@@ -135,7 +136,11 @@ async function downloadAudioWithYtDlp(
 
   try {
     const { stdout } = await execFileAsync(ytdlpPath, [...baseArgs, searchQueryOrUrl], { timeout: 70000 });
-    const lines = stdout.trim().split('\n').map((l) => l.trim()).filter((l) => l.length > 0);
+    const lines = stdout
+      .trim()
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0 && !l.startsWith('WARNING:') && !l.startsWith('ERROR:'));
     const downloadedFilePath = lines.pop();
     const downloadedTitle = lines.pop() || '';
 
@@ -147,13 +152,17 @@ async function downloadAudioWithYtDlp(
     const error = err as Error;
     console.warn('Primer intento de descarga con yt-dlp falló:', error?.message);
 
-    // Intento secundario con query alternativa
+    // Intento secundario con query alternativa ("official audio")
     try {
       const fallbackQuery = searchQueryOrUrl.startsWith('http')
         ? searchQueryOrUrl
         : `ytsearch1:${artistName} ${titleName} official audio`;
       const { stdout } = await execFileAsync(ytdlpPath, [...baseArgs, fallbackQuery], { timeout: 70000 });
-      const lines = stdout.trim().split('\n').map((l) => l.trim()).filter((l) => l.length > 0);
+      const lines = stdout
+        .trim()
+        .split('\n')
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0 && !l.startsWith('WARNING:') && !l.startsWith('ERROR:'));
       const downloadedFilePath = lines.pop();
       const downloadedTitle = lines.pop() || '';
 
@@ -162,8 +171,30 @@ async function downloadAudioWithYtDlp(
         return { audioUrl: `/downloads/audios/${fileName}`, downloadedTitle };
       }
     } catch (fallbackErr: unknown) {
+      // Intento terciario con búsqueda genérica si las etiquetas fallan
+      try {
+        const tertiaryQuery = searchQueryOrUrl.startsWith('http')
+          ? searchQueryOrUrl
+          : `ytsearch1:${artistName} ${titleName}`;
+        const { stdout } = await execFileAsync(ytdlpPath, [...baseArgs, tertiaryQuery], { timeout: 70000 });
+        const lines = stdout
+          .trim()
+          .split('\n')
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0 && !l.startsWith('WARNING:') && !l.startsWith('ERROR:'));
+        const downloadedFilePath = lines.pop();
+        const downloadedTitle = lines.pop() || '';
+
+        if (downloadedFilePath && fs.existsSync(downloadedFilePath)) {
+          const fileName = path.basename(downloadedFilePath);
+          return { audioUrl: `/downloads/audios/${fileName}`, downloadedTitle };
+        }
+      } catch (tertiaryErr: unknown) {
+        const tError = tertiaryErr as Error;
+        console.warn('Fallback terciario también falló:', tError?.message);
+      }
+
       const fError = fallbackErr as Error;
-      console.warn('Fallback de descarga también falló:', fError?.message);
       return { audioUrl: '', downloadedTitle: '', error: fError?.message || 'Fallo al descargar audio' };
     }
   }
@@ -181,6 +212,7 @@ export async function POST(req: Request) {
       artist: directArtist,
       coverUrl: directCover,
       geniusUrl: directGeniusUrl,
+      searchClean,
     } = body;
 
     const url = rawUrl ? rawUrl.trim() : '';
@@ -190,26 +222,36 @@ export async function POST(req: Request) {
       const targetUrl = url || '';
       const songTitle = directTitle || 'audio';
       const songArtist = directArtist || '';
+      const forceClean = Boolean(searchClean);
 
-      if (!targetUrl) {
-        return NextResponse.json({ error: 'Debes proporcionar un enlace de YouTube o Spotify.' }, { status: 400 });
+      if (!targetUrl && !forceClean && !directTitle) {
+        return NextResponse.json({ error: 'Debes proporcionar un enlace de YouTube o una canción para buscar el audio.' }, { status: 400 });
       }
 
       let query = targetUrl;
       let resolvedTitle = songTitle;
       let resolvedArtist = songArtist;
 
-      if (targetUrl.includes('youtube.com') || targetUrl.includes('youtu.be')) {
+      if (forceClean || (!targetUrl && songTitle)) {
+        // Priorizar pista limpia de estudio ("Topic" subida por discográficas, sin cortes ni diálogos)
+        query = songArtist
+          ? `ytsearch1:${songArtist} ${songTitle} "Topic"`
+          : `ytsearch1:${songTitle} "Topic"`;
+      } else if (targetUrl.includes('youtube.com') || targetUrl.includes('youtu.be')) {
         query = cleanYouTubeUrl(targetUrl);
       } else if (targetUrl.includes('spotify.com')) {
         try {
           const meta = await getSpotifyMetadata(targetUrl);
           resolvedTitle = meta.title || resolvedTitle;
           resolvedArtist = meta.artist || resolvedArtist;
-          query = resolvedArtist ? `ytsearch1:${resolvedArtist} - ${resolvedTitle}` : `ytsearch1:${resolvedTitle}`;
+          query = resolvedArtist
+            ? `ytsearch1:${resolvedArtist} ${resolvedTitle} "Topic"`
+            : `ytsearch1:${resolvedTitle} "Topic"`;
         } catch {
-          query = `ytsearch1:${songArtist} - ${songTitle}`;
+          query = `ytsearch1:${songArtist} ${songTitle} "Topic"`;
         }
+      } else if (targetUrl) {
+        query = cleanYouTubeUrl(targetUrl);
       }
 
       const audioResult = await downloadAudioWithYtDlp(query, resolvedArtist, resolvedTitle);
@@ -237,10 +279,8 @@ export async function POST(req: Request) {
     let geniusUrl = directGeniusUrl || '';
     let searchQuery = '';
 
-    // Si viene por búsqueda directa 1-Click
-    if (searchTitle) {
-      searchQuery = artist ? `ytsearch1:${artist} - ${searchTitle}` : `ytsearch1:${searchTitle}`;
-    } else if (url) {
+    // 1. Si el usuario ingresó una URL (YouTube, Spotify, Genius, etc.), tiene máxima prioridad para el audio
+    if (url) {
       const isSpotify = url.includes('spotify.com');
       const isYouTube = url.includes('youtube.com') || url.includes('youtu.be');
       const isGenius = url.includes('genius.com');
@@ -249,20 +289,22 @@ export async function POST(req: Request) {
         const cleanUrl = cleanYouTubeUrl(url);
         searchQuery = cleanUrl;
 
-        // Extraer título, artista y miniatura del video de YouTube antes de buscar letras
-        const ytMeta = await getYouTubeMetadata(cleanUrl);
-        if (ytMeta) {
-          searchTitle = ytMeta.title;
-          artist = ytMeta.artist;
-          coverUrl = ytMeta.thumbnailUrl;
+        // Extraer título, artista y miniatura del video si no vinieron especificados previamente
+        if (!searchTitle || !artist) {
+          const ytMeta = await getYouTubeMetadata(cleanUrl);
+          if (ytMeta) {
+            searchTitle = searchTitle || ytMeta.title;
+            artist = artist || ytMeta.artist;
+            coverUrl = coverUrl || ytMeta.thumbnailUrl;
+          }
         }
       } else if (isGenius) {
         geniusUrl = url;
         const meta = await getGeniusMetadataFromUrl(url);
         if (meta) {
-          searchTitle = meta.title;
-          artist = meta.artist;
-          coverUrl = meta.coverUrl || '';
+          searchTitle = searchTitle || meta.title;
+          artist = artist || meta.artist;
+          coverUrl = coverUrl || meta.coverUrl || '';
           searchQuery = artist ? `ytsearch1:${artist} - ${searchTitle}` : `ytsearch1:${searchTitle}`;
         } else {
           return NextResponse.json({ error: 'No se pudo leer la información de la URL de Genius.' }, { status: 400 });
@@ -270,17 +312,22 @@ export async function POST(req: Request) {
       } else if (isSpotify) {
         try {
           const meta = await getSpotifyMetadata(url);
-          searchTitle = meta.title;
-          artist = meta.artist;
-          coverUrl = meta.thumbnailUrl || '';
+          searchTitle = searchTitle || meta.title;
+          artist = artist || meta.artist;
+          coverUrl = coverUrl || meta.thumbnailUrl || '';
           searchQuery = meta.artist ? `ytsearch1:${meta.artist} - ${meta.title}` : `ytsearch1:${meta.title}`;
         } catch (err: unknown) {
           console.warn('Error resolviendo Spotify oEmbed:', err);
           return NextResponse.json({ error: 'No se pudo leer la información de Spotify. Verifica el enlace.' }, { status: 400 });
         }
       } else {
-        searchQuery = `ytsearch1:${url}`;
+        searchQuery = cleanYouTubeUrl(url);
       }
+    } else if (searchTitle) {
+      // 2. Si no hay URL pero sí título, buscar versión limpia Topic de estudio
+      searchQuery = artist
+        ? `ytsearch1:${artist} ${searchTitle} "Topic"`
+        : `ytsearch1:${searchTitle} "Topic"`;
     } else {
       return NextResponse.json({ error: 'Debes proporcionar una canción o un enlace válido.' }, { status: 400 });
     }

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
-import { Loader2, CheckCircle2, AlertTriangle, Download, X, Film, Activity } from 'lucide-react';
+import { Loader2, CheckCircle2, AlertTriangle, Download, Film } from 'lucide-react';
 
 interface RenderProgressModalProps {
   jobId: string | null;
@@ -21,7 +21,7 @@ export const RenderProgressModal: React.FC<RenderProgressModalProps> = ({
   onSuccess,
 }) => {
   const [progress, setProgress] = useState(0);
-  const [stage, setStage] = useState('Iniciando renderizador Remotion...');
+  const [stage, setStage] = useState('Iniciando pipeline de render Remotion...');
   const [timeRemaining, setTimeRemaining] = useState<string | null>(null);
   const [status, setStatus] = useState<'bundling' | 'rendering' | 'encoding' | 'completed' | 'error'>('bundling');
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
@@ -36,7 +36,7 @@ export const RenderProgressModal: React.FC<RenderProgressModalProps> = ({
 
     setProgress(0);
     setStatus('bundling');
-    setStage('Preparando assets y aceleración por GPU...');
+    setStage('Compilando composición y sincronizando fuentes de audio...');
     setErrorMsg(null);
 
     const pollInterval = setInterval(async () => {
@@ -91,32 +91,32 @@ export const RenderProgressModal: React.FC<RenderProgressModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div className="bg-[#12151f] border border-zinc-800 rounded-2xl shadow-2xl max-w-lg w-full p-6 relative overflow-hidden text-zinc-100">
-        {/* Glow de acento superior esmeralda */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600" />
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink/80 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-ground border border-hairline max-w-lg w-full p-6 relative overflow-hidden text-ink">
+        {/* Signal Accent Top Hairline */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-signal" />
 
         {/* Header con botón de cerrar */}
-        <div className="flex items-start justify-between gap-4 mb-4">
+        <div className="flex items-start justify-between gap-4 mb-4 hairline-b pb-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 bg-ground-dimmer border border-hairline text-ink flex items-center justify-center flex-shrink-0">
               {status === 'completed' ? (
-                <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                <CheckCircle2 className="w-5 h-5 text-signal" />
               ) : status === 'error' ? (
-                <AlertTriangle className="w-5 h-5 text-rose-400" />
+                <AlertTriangle className="w-5 h-5 text-ink" />
               ) : (
-                <Film className="w-5 h-5 animate-pulse text-emerald-400" />
+                <Film className="w-5 h-5 text-signal animate-pulse" />
               )}
             </div>
             <div>
-              <h3 className="font-display font-bold text-base text-zinc-100">
+              <h3 className="font-display text-sm tracking-tight text-ink">
                 {status === 'completed'
-                  ? 'Video MP4 Listo'
+                  ? 'EXPORTACIÓN COMPLETA // MP4_READY'
                   : status === 'error'
-                  ? 'Error de Renderizado'
-                  : 'Renderizando Video a 60 FPS'}
+                  ? 'ERROR EN PIPELINE'
+                  : 'PROCESANDO MASTER REMOTION 60FPS'}
               </h3>
-              <p className="text-xs text-zinc-400 truncate max-w-[280px]">
+              <p className="font-mono text-xs text-ink-muted truncate max-w-[280px]">
                 {artist ? `${artist} - ` : ''}{songTitle} · {aspectRatio}
               </p>
             </div>
@@ -125,41 +125,40 @@ export const RenderProgressModal: React.FC<RenderProgressModalProps> = ({
           <button
             type="button"
             onClick={status === 'completed' || status === 'error' ? onClose : handleCancel}
-            className="text-zinc-400 hover:text-white p-1 rounded-lg hover:bg-zinc-800 transition cursor-pointer"
+            className="text-ink-muted hover:text-ink p-1 font-mono text-xs"
           >
-            <X className="w-5 h-5" />
+            [ESC]
           </button>
         </div>
 
         {/* Cuerpo del Progreso */}
         {status !== 'error' && (
           <div className="space-y-4 my-6">
-            {/* Porcentaje y tiempo restante */}
-            <div className="flex items-end justify-between">
+            <div className="flex items-end justify-between font-mono">
               <div>
-                <span className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+                <span className="font-display font-extrabold text-3xl sm:text-4xl text-ink tracking-tight">
                   {progress}%
                 </span>
-                <span className="text-xs text-zinc-400 ml-2">completado</span>
+                <span className="text-xs text-ink-muted ml-2">PROCESADO</span>
               </div>
               {timeRemaining && status === 'rendering' && (
-                <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full font-medium">
-                  {timeRemaining}
+                <span className="font-mono-meta text-[11px] text-signal bg-ground-dimmer border border-signal px-2.5 py-1">
+                  EST: {timeRemaining}
                 </span>
               )}
             </div>
 
             {/* Barra de progreso */}
-            <div className="w-full bg-[#0a0c12] h-2.5 rounded-full overflow-hidden p-0.5 border border-zinc-800">
+            <div className="w-full bg-ground-dimmer h-2 overflow-hidden border border-hairline">
               <div
-                className="h-full rounded-full transition-all duration-500 ease-out bg-gradient-to-r from-emerald-500 to-teal-400"
+                className="h-full bg-ink transition-all duration-300 ease-out"
                 style={{ width: `${Math.max(4, progress)}%` }}
               />
             </div>
 
             {/* Etapa actual */}
-            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-              {status !== 'completed' && <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-400 flex-shrink-0" />}
+            <div className="flex items-center gap-2 text-xs font-mono text-ink-secondary">
+              {status !== 'completed' && <Loader2 className="w-3.5 h-3.5 animate-spin text-signal flex-shrink-0" />}
               <span className="truncate">{stage}</span>
             </div>
           </div>
@@ -167,30 +166,30 @@ export const RenderProgressModal: React.FC<RenderProgressModalProps> = ({
 
         {/* Mensaje de Error */}
         {status === 'error' && (
-          <div className="my-5 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs space-y-1">
-            <div className="font-bold">No se pudo completar el render:</div>
-            <div className="font-mono text-[11px] leading-relaxed break-words">{errorMsg}</div>
+          <div className="my-5 p-4 bg-ground-dimmer border border-signal text-ink text-xs space-y-1 font-mono">
+            <div className="font-bold">Fallo en la generación del video:</div>
+            <div className="text-[11px] leading-relaxed break-words">{errorMsg}</div>
           </div>
         )}
 
         {/* Acciones del Modal */}
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
+        <div className="flex items-center justify-end gap-3 pt-3 hairline-t">
           {status === 'completed' && videoUrl && (
             <>
               <button
                 type="button"
                 onClick={onClose}
-                className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white border border-zinc-700/80 font-semibold text-xs px-4 py-2 rounded-xl transition cursor-pointer"
+                className="pill-button pill-secondary h-9 px-4 text-[10px]"
               >
                 Cerrar
               </button>
               <a
                 href={videoUrl}
                 download={`${artist} - ${songTitle}.mp4`}
-                className="bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs px-4 py-2 rounded-xl shadow-md transition inline-flex items-center gap-1.5 cursor-pointer"
+                className="pill-button pill-primary h-9 px-4 text-[10px]"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Descargar MP4 Ahora</span>
+                <span>Descargar MP4</span>
               </a>
             </>
           )}
@@ -199,7 +198,7 @@ export const RenderProgressModal: React.FC<RenderProgressModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white border border-zinc-700/80 font-semibold text-xs px-4 py-2 rounded-xl transition cursor-pointer"
+              className="pill-button pill-secondary h-9 px-4 text-[10px]"
             >
               Cerrar
             </button>
@@ -209,9 +208,9 @@ export const RenderProgressModal: React.FC<RenderProgressModalProps> = ({
             <button
               type="button"
               onClick={handleCancel}
-              className="text-xs text-rose-400 hover:text-rose-300 px-3 py-1.5 rounded-lg hover:bg-rose-500/10 font-medium transition cursor-pointer"
+              className="pill-button pill-secondary h-8 px-3 text-[10px] text-ink-secondary"
             >
-              Cancelar Renderizado
+              Cancelar
             </button>
           )}
         </div>

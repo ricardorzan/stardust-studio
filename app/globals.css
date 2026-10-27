@@ -1,216 +1,321 @@
-@import "https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Roboto+Mono:wght@400;500;700&display=swap";
+@import "https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap";
 @import "tailwindcss";
 
-:root {
-  /* Unified Dark Studio System */
-  --dp-color-ground: #090a0f;
-  --dp-color-panel: #12151f;
-  --dp-color-panel-elevated: #181d2a;
-  --dp-color-ground-muted: #1c2230;
-  --dp-color-rule: #232a3b;
-  --dp-color-ink: #f3f4f6;
-  --dp-color-ink-secondary: #94a3b8;
-  --dp-color-ink-muted: #64748b;
-  --dp-color-accent: #10b981;
-  --dp-color-accent-hover: #059669;
-  --dp-color-on-accent: #020617;
-  --dp-color-field: #0a0c12;
-  --dp-color-on-field: #f3f4f6;
-  --dp-color-on-field-secondary: #94a3b8;
-  
-  --dp-typography-fallback: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --dp-typography-body: 15px;
-  --dp-typography-interface: 14px;
-  --dp-typography-small: 13px;
-  --dp-typography-metadata: 12px;
-  --dp-typography-label: 11px;
-  --dp-typography-body-leading: 1.5;
-  --dp-spacing-grid-gap: 20px;
-  --dp-radius-panel: 14px;
-  --dp-border-hairline: 1px;
-  --dp-motion-interaction: 140ms;
-  --dp-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);
+@theme {
+  --color-ground: #EFEFEE;
+  --color-ground-dimmer: #E4E4E2;
+  --color-ink: #0D0D0F;
+  --color-ink-secondary: #43444A;
+  --color-ink-muted: #6E6F76;
+  --color-signal: #2F5BFF;
+  --color-signal-lift: #7C97FF;
+  --color-hairline: rgba(13, 13, 15, 0.12);
+  --color-hairline-dark: rgba(255, 255, 255, 0.12);
 
-  /* Fonts */
-  --font-display: 'Host Grotesk', var(--dp-typography-fallback);
-  --font-body: 'Instrument Sans', var(--dp-typography-fallback);
+  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Variables fallback */
-  --background: #090a0f;
-  --foreground: #f3f4f6;
+  --ease-technical: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-reveal: 1.05s;
 }
 
-body {
-  background-color: #090a0f;
-  color: #f3f4f6;
-  font-family: var(--font-body);
-  font-size: var(--dp-typography-body);
-  line-height: var(--dp-typography-body-leading);
-  overflow-x: hidden;
+:root {
+  /* Achromatic Technical Product Palette CSS Variables */
+  --ground: #EFEFEE;
+  --ground-dimmer: #E4E4E2;
+  --ink: #0D0D0F;
+  --ink-secondary: #43444A;
+  --ink-muted: #6E6F76;
+  --signal-accent: #2F5BFF;
+  --signal-accent-lift: #7C97FF;
+  --hairline: rgba(13, 13, 15, 0.12);
+  --hairline-dark: rgba(255, 255, 255, 0.12);
+
+  /* Fonts */
+  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Easing */
+  --ease-technical: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-reveal: 1.05s;
+}
+
+/* Default Geometry: Sharp edges by default, rounded tokens enabled */
+.pill-button,
+.pill-button * {
+  border-radius: 9999px !important;
+}
+
+html {
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  scroll-behavior: smooth;
+  text-rendering: geometricPrecision;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Typography Helpers */
+body {
+  background-color: var(--ground);
+  color: var(--ink);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Typography Utility Classes */
 .font-display {
+  font-family: var(--font-display), 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+  font-weight: 800;
+}
+
+.font-display-poster {
+  font-family: var(--font-display), 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  letter-spacing: -0.055em;
+  line-height: 0.74;
+  font-weight: 900;
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline Utilities using CSS variables */
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+
+.hairline-l {
+  border-left: 1px solid var(--hairline);
+}
+
+.hairline-r {
+  border-right: 1px solid var(--hairline);
+}
+
+.hairline-all {
+  border: 1px solid var(--hairline);
+}
+
+.hairline-dark-b {
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.hairline-dark-t {
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.hairline-dark-all {
+  border: 1px solid var(--hairline-dark);
+}
+
+/* Achromatic Hero Layout Utilities */
+.hero-headline {
   font-family: var(--font-display);
+  font-size: clamp(34px, 5.1vw, 74px);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 800;
 }
 
-.font-body {
-  font-family: var(--font-body);
+.hero-lede {
+  max-width: 38ch;
+  line-height: 1.55;
+  font-family: var(--font-mono);
 }
 
-h1, h2, h3, .heading-display {
+.hero-poster-wordmark {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  font-weight: 700;
-  color: #f3f4f6;
+  font-size: clamp(88px, 20.5vw, 304px);
+  font-weight: 900;
+  line-height: 0.74;
+  letter-spacing: -0.055em;
+  transform: translateY(0.10em);
 }
 
-/* Studio Panel / Card */
-.dp-card {
-  background-color: #12151f !important;
-  border: 1px solid #232a3b !important;
-  border-radius: 16px !important;
-  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.5) !important;
-  color: #f3f4f6 !important;
+.hero-subject-frame {
+  width: min(58vw, 940px);
 }
 
-/* Primary Action Buttons (Studio Emerald) */
-.dp-btn-primary {
-  background-color: #10b981 !important;
-  color: #000000 !important;
-  border-radius: 12px !important;
-  padding: 8px 16px !important;
-  font-family: var(--font-body) !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  cursor: pointer !important;
-  border: none !important;
-  transition: all 140ms ease !important;
-  box-shadow: 0 1px 3px rgba(16, 185, 129, 0.25) !important;
+/* Studio & System Panel Styling Utilities */
+.panel-ground {
+  background-color: var(--ground);
+  border: 1px solid var(--hairline);
 }
 
-.dp-btn-primary:hover:not(:disabled) {
-  background-color: #34d399 !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35) !important;
+.panel-dimmer {
+  background-color: var(--ground-dimmer);
+  border: 1px solid var(--hairline);
 }
 
-.dp-btn-primary:active:not(:disabled) {
-  transform: translateY(0) !important;
+.panel-ink {
+  background-color: var(--ink);
+  color: var(--ground);
+  border: 1px solid var(--hairline-dark);
 }
 
-.dp-btn-primary:focus-visible {
-  outline: none !important;
-  box-shadow: 0 0 0 2px #090a0f, 0 0 0 4px #10b981 !important;
+.input-technical {
+  background-color: var(--ground);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s var(--ease-technical);
 }
 
-.dp-btn-primary:disabled {
-  opacity: 0.4 !important;
-  cursor: not-allowed !important;
-  transform: none !important;
-  box-shadow: none !important;
+.input-technical:focus {
+  border-color: var(--signal-accent);
 }
 
-/* Secondary Action Buttons (Studio Slate) */
-.dp-btn-secondary {
-  background-color: #27272a !important;
-  border: 1px solid #3f3f46 !important;
-  color: #e4e4e7 !important;
-  border-radius: 12px !important;
-  padding: 8px 16px !important;
-  font-family: var(--font-body) !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  cursor: pointer !important;
-  transition: all 140ms ease !important;
+/* Pill Button Standard Styles */
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: all 0.2s var(--ease-technical);
+  cursor: pointer;
+  white-space: nowrap;
 }
 
-.dp-btn-secondary:hover:not(:disabled) {
-  background-color: #3f3f46 !important;
-  color: #ffffff !important;
-  border-color: #52525b !important;
-  transform: translateY(-1px) !important;
+.pill-primary {
+  background-color: var(--ink);
+  color: var(--ground);
+  border: 1px solid var(--ink);
 }
 
-.dp-btn-secondary:active:not(:disabled) {
-  transform: translateY(0) !important;
+.pill-primary:hover {
+  background-color: #222329;
+  border-color: #222329;
 }
 
-.dp-btn-secondary:focus-visible {
-  outline: none !important;
-  box-shadow: 0 0 0 2px #090a0f, 0 0 0 4px #10b981 !important;
+.pill-secondary {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
 }
 
-.dp-btn-secondary:disabled {
-  opacity: 0.4 !important;
-  cursor: not-allowed !important;
-  transform: none !important;
+.pill-secondary:hover {
+  border-color: var(--ink);
 }
 
-/* Form Inputs & Controls */
-.dp-input {
-  background-color: #0a0c12 !important;
-  border: 1px solid #232a3b !important;
-  color: #f3f4f6 !important;
-  border-radius: 12px !important;
-  font-family: var(--font-body) !important;
-  font-size: 13px !important;
-  transition: all 140ms ease !important;
+.pill-signal {
+  background-color: transparent;
+  color: var(--signal-accent);
+  border: 1px solid var(--signal-accent);
 }
 
-.dp-input::placeholder {
-  color: #64748b !important;
+.pill-signal:hover {
+  background-color: var(--signal-accent);
+  color: #ffffff;
 }
 
-.dp-input:focus {
-  outline: none !important;
-  border-color: #10b981 !important;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2) !important;
+/* Progressive Reveal Scoped to html.js Only */
+html.js .reveal-init {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--duration-reveal) var(--ease-technical),
+              transform var(--duration-reveal) var(--ease-technical);
 }
 
-details summary::-webkit-details-marker {
-  display: none;
+html.js .reveal-init.in {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* Custom Studio Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+html.js .hero-reveal-init {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--duration-reveal) var(--ease-technical),
+              transform var(--duration-reveal) var(--ease-technical);
 }
 
-::-webkit-scrollbar-track {
-  background: #090a0f;
+html.js .hero-reveal-init.in {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #232a3b;
-  border-radius: 3px;
+html.js .hero-wordmark-init {
+  opacity: 0;
+  transition: opacity var(--duration-reveal) var(--ease-technical);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #333d52;
+html.js .hero-wordmark-init.in {
+  opacity: 1;
 }
 
-/* Reduced motion preference */
+/* Animated Underline & Verse Entrance for Linguistic Study Canvas */
+@keyframes rule-draw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-verse {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rule-draw {
+  transform-origin: left;
+  animation: rule-draw 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-verse-reveal {
+  animation: reveal-verse 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .reveal-init,
+  .hero-reveal-init {
+    opacity: 1 !important;
     transform: none !important;
   }
 }

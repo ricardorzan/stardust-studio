@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
 import { GoogleGenAI } from '@google/genai';
 
 export interface TranslatedLine {
@@ -9,6 +12,42 @@ export interface TranslationResult {
   lyrics: TranslatedLine[];
   source: 'gemini' | 'google-translate' | 'fallback';
   message?: string;
+}
+
+const TRANSLATION_CACHE_DIR = path.join(process.cwd(), '.cache', 'translations');
+
+function ensureTranslationCacheDir() {
+  if (!fs.existsSync(TRANSLATION_CACHE_DIR)) {
+    fs.mkdirSync(TRANSLATION_CACHE_DIR, { recursive: true });
+  }
+}
+
+function getTranslationCacheKey(lines: string[]): string {
+  return crypto.createHash('sha256').update(lines.join('||')).digest('hex');
+}
+
+function readTranslationCache(key: string): TranslatedLine[] | null {
+  try {
+    ensureTranslationCacheDir();
+    const filePath = path.join(TRANSLATION_CACHE_DIR, `${key}.json`);
+    if (fs.existsSync(filePath)) {
+      const data = fs.readFileSync(filePath, 'utf-8');
+      return JSON.parse(data) as TranslatedLine[];
+    }
+  } catch (err) {
+    console.warn('Fallo al leer caché de traducción:', err);
+  }
+  return null;
+}
+
+function writeTranslationCache(key: string, data: TranslatedLine[]): void {
+  try {
+    ensureTranslationCacheDir();
+    const filePath = path.join(TRANSLATION_CACHE_DIR, `${key}.json`);
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
+  } catch (err) {
+    console.warn('Fallo al escribir caché de traducción:', err);
+  }
 }
 
 /**
@@ -24,9 +63,10 @@ export function cleanTrailingPeriod(original: string, translated: string): strin
 
 /**
  * Traduce una lista de versos al español.
- * 1. Intenta con Gemini IA (si GEMINI_API_KEY / GOOGLE_API_KEY está configurada)
- * 2. Si falla o no hay API key, recurre automáticamente a Google Translate gratuito
- * 3. Si todo falla, recurre a un fallback seguro
+ * 1. Revisa caché en disco (.cache/translations/)
+ * 2. Intenta con Gemini IA (modelos flash-lite rápidos y confiables con 20s de timeout)
+ * 3. Si falla o no hay API key, recurre a Google Translate (en bloque controlado)
+ * 4. Si todo falla, recurre a un fallback seguro
  */
 export async function translateLyrics(lines: string[]): Promise<TranslationResult> {
   const cleanLines = lines
@@ -35,6 +75,17 @@ export async function translateLyrics(lines: string[]): Promise<TranslationResul
 
   if (cleanLines.length === 0) {
     return { lyrics: [], source: 'fallback', message: 'No hay líneas para traducir.' };
+  }
+
+  // 0. Comprobar caché local
+  const cacheKey = getTranslationCacheKey(cleanLines);
+  const cached = readTranslationCache(cacheKey);
+  if (cached && cached.length === cleanLines.length) {
+    return {
+      lyrics: cached,
+      source: 'gemini',
+      message: 'Traducción poética recuperada de caché local.',
+    };
   }
 
   // Identificar y preservar líneas puramente instrumentales (♪)
@@ -50,8 +101,10 @@ export async function translateLyrics(lines: string[]): Promise<TranslationResul
   });
 
   if (vocalLines.length === 0) {
+    const instrumentalResults = cleanLines.map((l) => ({ original: l, translated: '♪ Instrumental' }));
+    writeTranslationCache(cacheKey, instrumentalResults);
     return {
-      lyrics: cleanLines.map((l) => ({ original: l, translated: '♪ Instrumental' })),
+      lyrics: instrumentalResults,
       source: 'fallback',
       message: 'Pistas instrumentales identificadas.',
     };
@@ -78,6 +131,8 @@ export async function translateLyrics(lines: string[]): Promise<TranslationResul
           }
         }
 
+        writeTranslationCache(cacheKey, fullResults);
+
         return {
           lyrics: fullResults,
           source: 'gemini',
@@ -89,7 +144,7 @@ export async function translateLyrics(lines: string[]): Promise<TranslationResul
     }
   }
 
-  // 2. Fallback transparente y gratuito a Google Translate
+  // 2. Fallback transparente a Google Translate
   try {
     const googleResult = await translateWithGoogle(vocalLines);
     if (googleResult && googleResult.length === vocalLines.length) {
@@ -102,6 +157,8 @@ export async function translateLyrics(lines: string[]): Promise<TranslationResul
           fullResults.push(googleResult[vocalPtr++]);
         }
       }
+
+      writeTranslationCache(cacheKey, fullResults);
 
       return {
         lyrics: fullResults,
@@ -142,28 +199,25 @@ Reglas estrictas:
 Letra original:
 ${lines.join('\n')}`;
 
-  // Priorizamos modelos con cuota gratuita activa en el proyecto
+  // Priorizamos modelos ultra rápidos y estables con cuota activa
   const modelsToTry = [
-    'gemini-3.5-flash',
     'gemini-3.5-flash-lite',
     'gemini-flash-lite-latest',
-    'gemini-3.8-flash',
+    'gemini-3.5-flash',
   ];
 
   for (const model of modelsToTry) {
     try {
-      const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('Timeout generateContent')), 5000)
-      );
-      const genPromise = ai.models.generateContent({
+      const response = await ai.models.generateContent({
         model,
         contents: prompt,
         config: {
           responseMimeType: 'application/json',
           temperature: 0.3,
+          abortSignal: AbortSignal.timeout(20000), // 20 segundos de tiempo límite real cancelable
         },
       });
-      const response: any = await Promise.race([genPromise, timeoutPromise]);
+
       const rawText = response.text || '';
 
       if (rawText) {
@@ -185,8 +239,8 @@ ${lines.join('\n')}`;
         }
       }
     } catch (err: any) {
-      console.warn(`Modelo ${model} no disponible o cuota agotada:`, err?.status || err?.message || err);
-      // Continúa de inmediato con el siguiente modelo sin retardos innecesarios
+      console.warn(`Modelo ${model} no disponible o falló:`, err?.status || err?.message || err);
+      // Continúa con el siguiente modelo disponible
     }
   }
 
@@ -201,7 +255,11 @@ async function translateWithGoogle(lines: string[]): Promise<TranslatedLine[]> {
       'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=es&dt=t&q=' +
       encodeURIComponent(joined);
 
-    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0' },
+      signal: AbortSignal.timeout(8000),
+    });
+
     if (res.ok) {
       const data = await res.json();
       const combinedText = Array.isArray(data[0])
@@ -217,40 +275,40 @@ async function translateWithGoogle(lines: string[]): Promise<TranslatedLine[]> {
       }
     }
   } catch (err) {
-    console.warn('Error en traducción en bloque, pasando a línea por línea:', err);
+    console.warn('Error en traducción en bloque de Google Translate:', err);
   }
 
-  // Intento 2: Traducir línea por línea (garantiza coincidencia exacta 1 a 1)
-  const results: TranslatedLine[] = [];
-  const chunkSize = 5;
-
-  for (let i = 0; i < lines.length; i += chunkSize) {
-    const chunk = lines.slice(i, i + chunkSize);
-    const chunkPromises = chunk.map(async (line) => {
+  // Intento 2: Traducir en lotes controlados (máximo 2 lotes de 15 líneas para evitar inundación de llamadas)
+  if (lines.length <= 15) {
+    const results: TranslatedLine[] = [];
+    for (const line of lines) {
       try {
         const singleUrl =
           'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=es&dt=t&q=' +
           encodeURIComponent(line);
-        const sRes = await fetch(singleUrl, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+        const sRes = await fetch(singleUrl, {
+          headers: { 'User-Agent': 'Mozilla/5.0' },
+          signal: AbortSignal.timeout(4000),
+        });
         if (sRes.ok) {
           const sData = await sRes.json();
           const translated = sData[0]?.map((x: any) => x[0]).join('').trim();
           if (translated) {
-            return {
+            results.push({
               original: line,
               translated: cleanTrailingPeriod(line, translated),
-            };
+            });
+            continue;
           }
         }
       } catch {
-        // Fallback individual
+        // Fallback individual seguro
       }
-      return { original: line, translated: line };
-    });
-
-    const translatedChunk = await Promise.all(chunkPromises);
-    results.push(...translatedChunk);
+      results.push({ original: line, translated: line });
+    }
+    return results;
   }
 
-  return results;
+  // Para letras largas donde el bloque no coincidió exactamente, devolver preservando el original
+  return lines.map((l) => ({ original: l, translated: l }));
 }

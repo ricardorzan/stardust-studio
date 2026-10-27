@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { Link2, Loader2, ChevronDown, ChevronUp, AlertCircle, Upload, Music, FileText } from 'lucide-react';
+import { Link2, Loader2, ChevronDown, ChevronUp, AlertCircle, Upload } from 'lucide-react';
 import { LyricLine } from '@/types/lyrics';
 import { generateEstimatedTimings } from '@/lib/lyricsScraper';
 
@@ -101,6 +101,7 @@ export const UrlImporter: React.FC<UrlImporterProps> = ({
 
     setLoading(true);
     setErrorMsg(null);
+    onStatusChange('Procesando archivo local y estructurando guión...');
 
     try {
       let audioBlobUrl = '';
@@ -112,87 +113,106 @@ export const UrlImporter: React.FC<UrlImporterProps> = ({
 
       if (localRawLyrics.trim()) {
         setIsTranslatingLocal(true);
-        onStatusChange('Traduciendo letra al español con Gemini...');
-        const res = await fetch('/api/ai/translate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ rawLyrics: localRawLyrics }),
-        });
+        onStatusChange('Traduciendo letra con Gemini IA...');
 
-        const data = await res.json();
-        const items: { original: string; translated: string }[] = data.lyrics || data.lines || [];
+        try {
+          const transRes = await fetch('/api/ai/translate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              text: localRawLyrics.trim(),
+              title: localSongTitle || 'Canción',
+              artist: localArtist || 'Artista',
+            }),
+          });
 
-        if (items.length > 0) {
-          const estimated = generateEstimatedTimings(items.map((it) => it.original));
-          parsedLyrics = items.map((item, idx) => ({
-            id: `line-${idx + 1}`,
-            original: item.original,
-            translated: item.translated,
-            startTime: estimated[idx]?.startTime ?? parseFloat((10 + idx * 4).toFixed(2)),
-            endTime: estimated[idx]?.endTime ?? parseFloat((14 + idx * 4).toFixed(2)),
-          }));
+          if (transRes.ok) {
+            const transData = await transRes.json();
+            if (transData.lyrics && Array.isArray(transData.lyrics)) {
+              parsedLyrics = transData.lyrics;
+            }
+          }
+        } catch (transErr) {
+          console.warn('Error en traducción directa:', transErr);
+        } finally {
+          setIsTranslatingLocal(false);
+        }
+
+        if (parsedLyrics.length === 0) {
+          const splitLines = localRawLyrics.split('\n').map((l) => l.trim()).filter(Boolean);
+          parsedLyrics = generateEstimatedTimings(splitLines, 180);
         }
       }
 
       onImportSuccess({
         audioUrl: audioBlobUrl,
         lyrics: parsedLyrics,
-        title: localSongTitle.trim() || (localFile ? localFile.name.replace(/\.[^/.]+$/, '') : 'Canción'),
-        artist: localArtist.trim() || 'Artista',
+        title: localSongTitle || (localFile ? localFile.name.replace(/\.[^/.]+$/, '') : 'Canción Local'),
+        artist: localArtist || 'Artista Local',
       });
 
-      onStatusChange('Archivo de audio y versos cargados con éxito.');
+      onStatusChange('Archivo local importado con éxito.');
       setTimeout(() => onStatusChange(null), 4000);
+      setIsOpen(false);
     } catch (err: unknown) {
       const error = err as Error;
-      setErrorMsg(`Error procesando archivo: ${error.message}`);
+      setErrorMsg(error.message || 'Error procesando archivo.');
     } finally {
       setLoading(false);
-      setIsTranslatingLocal(false);
     }
   };
 
   return (
-    <div className="bg-[#12151f] border border-zinc-800 rounded-2xl p-4 sm:p-5 transition-all text-zinc-100 shadow-xl">
+    <div className="bg-ground text-ink border border-hairline p-5 space-y-4">
+      {/* Botón Acordeón Desplegable */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between text-left text-xs font-semibold text-zinc-400 hover:text-zinc-200 cursor-pointer"
+        className="w-full flex items-center justify-between text-left cursor-pointer group"
       >
-        <div className="flex items-center gap-2">
-          <Link2 className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Método alternativo: Enlace web o Archivo Local</span>
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 bg-ground-dimmer border border-hairline text-ink flex items-center justify-center flex-shrink-0">
+            <Link2 className="w-4 h-4 text-signal" />
+          </div>
+          <div>
+            <h3 className="font-display text-xs text-ink flex items-center gap-2">
+              IMPORTACIÓN MANUAL AVANZADA // URL / LOCAL_FILE
+            </h3>
+            <span className="font-mono text-[11px] text-ink-muted">
+              Pega enlaces directos de YouTube/Spotify/Genius o carga archivos MP3/WAV locales.
+            </span>
+          </div>
         </div>
-        {isOpen ? <ChevronUp className="w-4 h-4 text-zinc-500" /> : <ChevronDown className="w-4 h-4 text-zinc-500" />}
+
+        <div className="text-ink-muted group-hover:text-ink transition-colors">
+          {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+        </div>
       </button>
 
+      {/* Contenido Desplegable */}
       {isOpen && (
-        <div className="mt-3 pt-3 border-t border-zinc-800/80 space-y-4">
-          {/* Sub-tabs: URL vs Archivo Local */}
-          <div className="flex items-center gap-2 p-1 bg-zinc-900 border border-zinc-800 rounded-xl max-w-fit">
+        <div className="pt-4 hairline-t space-y-4 animate-in fade-in duration-200">
+          {/* Pestañas de Selección */}
+          <div className="flex items-center gap-2 font-mono-meta text-[11px]">
             <button
               type="button"
               onClick={() => setActiveTab('url')}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
-                activeTab === 'url'
-                  ? 'bg-zinc-800 text-emerald-400 border border-zinc-700'
-                  : 'text-zinc-400 hover:text-zinc-200'
+              className={`pill-button h-8 px-3 text-[10px] ${
+                activeTab === 'url' ? 'pill-primary' : 'pill-secondary'
               }`}
             >
-              <Link2 className="w-3 h-3" />
-              <span>Enlace (YouTube / Spotify / Genius)</span>
+              <Link2 className="w-3 h-3 text-signal" />
+              <span>Enlace Web</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('file')}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
-                activeTab === 'file'
-                  ? 'bg-zinc-800 text-emerald-400 border border-zinc-700'
-                  : 'text-zinc-400 hover:text-zinc-200'
+              className={`pill-button h-8 px-3 text-[10px] ${
+                activeTab === 'file' ? 'pill-primary' : 'pill-secondary'
               }`}
             >
-              <Upload className="w-3 h-3" />
+              <Upload className="w-3 h-3 text-signal" />
               <span>Subir MP3 / WAV Local</span>
             </button>
           </div>
@@ -200,27 +220,27 @@ export const UrlImporter: React.FC<UrlImporterProps> = ({
           {/* Tab 1: Enlace Web */}
           {activeTab === 'url' && (
             <div>
-              <p className="text-xs text-zinc-400 leading-relaxed mb-3">
-                Pega un enlace directo de Spotify, YouTube o Genius. El sistema descargará el audio oficial y preparará las letras sincronizadas.
+              <p className="font-mono text-xs text-ink-muted leading-relaxed mb-3">
+                Pega un enlace directo de Spotify, YouTube o Genius. El motor extraerá la pista master y las marcas de sincronización.
               </p>
 
               <form onSubmit={handleImportUrl} className="flex flex-col sm:flex-row gap-2.5">
                 <div className="relative flex-1">
-                  <Link2 className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Link2 className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
-                    placeholder="https://open.spotify.com/track/..., youtube.com/..., o genius.com/..."
+                    placeholder="https://open.spotify.com/track/... o youtube.com/watch?v=..."
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
                     disabled={loading}
-                    className="w-full bg-[#0a0c12] border border-zinc-700/80 text-zinc-100 placeholder:text-zinc-500 text-xs font-medium rounded-xl py-2.5 pl-10 pr-3 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all shadow-inner"
+                    className="w-full bg-ground-dimmer border border-hairline text-ink placeholder:text-ink-muted font-mono text-xs py-2.5 pl-10 pr-3 focus:outline-none focus:border-signal transition-all"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading || !url.trim()}
-                  className="bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer whitespace-nowrap shadow-md flex items-center justify-center gap-1.5"
+                  className="pill-button pill-primary h-10 px-5 text-[11px]"
                 >
                   {loading ? (
                     <>
@@ -237,14 +257,14 @@ export const UrlImporter: React.FC<UrlImporterProps> = ({
 
           {/* Tab 2: Archivo Local */}
           {activeTab === 'file' && (
-            <form onSubmit={handleProcessLocalUpload} className="space-y-3">
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Selecciona tu archivo de audio desde tu equipo y opcionalmente pega la letra para traducirla automáticamente con IA.
+            <form onSubmit={handleProcessLocalUpload} className="space-y-3 font-mono">
+              <p className="text-xs text-ink-muted leading-relaxed">
+                Selecciona tu archivo de audio local y opcionalmente ingresa la letra original para traducción sincronizada.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                  <label className="block text-[11px] font-mono-meta text-ink-secondary mb-1">
                     Título de la Canción
                   </label>
                   <input
@@ -252,12 +272,12 @@ export const UrlImporter: React.FC<UrlImporterProps> = ({
                     value={localSongTitle}
                     onChange={(e) => setLocalSongTitle(e.target.value)}
                     placeholder="Nombre del tema..."
-                    className="w-full bg-[#0a0c12] border border-zinc-700/80 text-zinc-100 placeholder:text-zinc-600 text-xs rounded-xl py-2 px-3 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-ground-dimmer border border-hairline text-ink placeholder:text-ink-muted text-xs py-2 px-3 focus:outline-none focus:border-signal"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                  <label className="block text-[11px] font-mono-meta text-ink-secondary mb-1">
                     Artista
                   </label>
                   <input
@@ -265,13 +285,13 @@ export const UrlImporter: React.FC<UrlImporterProps> = ({
                     value={localArtist}
                     onChange={(e) => setLocalArtist(e.target.value)}
                     placeholder="Nombre del artista..."
-                    className="w-full bg-[#0a0c12] border border-zinc-700/80 text-zinc-100 placeholder:text-zinc-600 text-xs rounded-xl py-2 px-3 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-ground-dimmer border border-hairline text-ink placeholder:text-ink-muted text-xs py-2 px-3 focus:outline-none focus:border-signal"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                <label className="block text-[11px] font-mono-meta text-ink-secondary mb-1">
                   Archivo de Audio (MP3, WAV, M4A)
                 </label>
                 <div className="flex items-center gap-3">
@@ -285,40 +305,40 @@ export const UrlImporter: React.FC<UrlImporterProps> = ({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 text-xs font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer flex items-center gap-2"
+                    className="pill-button pill-secondary h-8 px-3 text-[10px]"
                   >
-                    <Upload className="w-3.5 h-3.5 text-emerald-400" />
+                    <Upload className="w-3.5 h-3.5 text-signal" />
                     <span>{localFile ? 'Cambiar archivo' : 'Elegir archivo de audio'}</span>
                   </button>
 
-                  <span className="text-xs text-zinc-400 truncate flex-1">
+                  <span className="text-xs text-ink-muted truncate flex-1">
                     {localFile ? localFile.name : 'Ningún archivo seleccionado'}
                   </span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
-                  Letra Original en Inglés (Opcional, verso por verso)
+                <label className="block text-[11px] font-mono-meta text-ink-secondary mb-1">
+                  Letra Original en Inglés (Opcional)
                 </label>
                 <textarea
                   rows={4}
                   value={localRawLyrics}
                   onChange={(e) => setLocalRawLyrics(e.target.value)}
-                  placeholder="Pega la letra aquí si no la tienes en audio..."
-                  className="w-full bg-[#0a0c12] border border-zinc-700/80 text-zinc-100 placeholder:text-zinc-600 text-xs rounded-xl p-2.5 focus:outline-none focus:border-emerald-500 resize-none font-mono"
+                  placeholder="Pega la letra aquí verso por verso..."
+                  className="w-full bg-ground-dimmer border border-hairline text-ink placeholder:text-ink-muted text-xs p-2.5 focus:outline-none focus:border-signal resize-none font-mono"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading || (!localFile && !localRawLyrics.trim())}
-                className="bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer shadow-md flex items-center justify-center gap-2"
+                className="pill-button pill-primary h-10 px-5 text-[11px]"
               >
                 {loading || isTranslatingLocal ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>Procesando archivo y traducción...</span>
+                    <span>Procesando archivo...</span>
                   </>
                 ) : (
                   <span>Continuar a Revisión de Letra (Paso 2)</span>
@@ -328,8 +348,8 @@ export const UrlImporter: React.FC<UrlImporterProps> = ({
           )}
 
           {errorMsg && (
-            <div className="mt-3 text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 p-2.5 rounded-xl flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
+            <div className="mt-3 text-xs text-ink bg-ground-dimmer border border-signal p-2.5 flex items-center gap-2 font-mono">
+              <AlertCircle className="w-4 h-4 text-signal flex-shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}

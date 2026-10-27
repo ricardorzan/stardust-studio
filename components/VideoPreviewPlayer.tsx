@@ -1,10 +1,19 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { Player, PlayerRef } from '@remotion/player';
 import { SpotifyLyricsComposition } from '@/remotion/SpotifyLyricsComposition';
 import { LyricLine, VideoTheme } from '@/types/lyrics';
-import { Monitor, Smartphone, Sparkles, Maximize2, Minimize2, Activity } from 'lucide-react';
+import { Monitor, Smartphone, Play } from 'lucide-react';
+
+export interface VideoPlayerController {
+  play: () => void;
+  pause: () => void;
+  toggle: () => void;
+  seekTo: (seconds: number) => void;
+  getCurrentTime: () => number;
+  isPlaying: () => boolean;
+}
 
 interface VideoPreviewPlayerProps {
   lyrics: LyricLine[];
@@ -14,6 +23,9 @@ interface VideoPreviewPlayerProps {
   beats: number[];
   cymbals?: number[];
   onChangeAspectRatio: (ratio: '16:9' | '9:16') => void;
+  onTimeUpdate?: (seconds: number) => void;
+  onPlayStateChange?: (isPlaying: boolean) => void;
+  controllerRef?: React.MutableRefObject<VideoPlayerController | null>;
   className?: string;
 }
 
@@ -25,10 +37,12 @@ export const VideoPreviewPlayer: React.FC<VideoPreviewPlayerProps> = ({
   beats,
   cymbals,
   onChangeAspectRatio,
+  onTimeUpdate,
+  onPlayStateChange,
+  controllerRef,
   className = '',
 }) => {
-  const playerRef = useRef<PlayerRef>(null);
-  const [stageSize, setStageSize] = useState<'normal' | 'theater'>('theater');
+  const playerRef = useRef<PlayerRef | null>(null);
 
   const isVertical = theme.aspectRatio === '9:16';
   const compositionWidth = isVertical ? 1080 : 1920;
@@ -36,137 +50,191 @@ export const VideoPreviewPlayer: React.FC<VideoPreviewPlayerProps> = ({
   const fps = 30;
   const durationInFrames = Math.max(30, Math.ceil((audioDuration || 30) * fps));
 
-  const isTheater = stageSize === 'theater';
-  const stageWidth = isVertical
-    ? isTheater
-      ? '330px'
-      : '250px'
-    : '100%';
+  // Mantener referencias estables de callbacks para evitar recrear event listeners en cada tick
+  const onTimeUpdateRef = useRef(onTimeUpdate);
+  onTimeUpdateRef.current = onTimeUpdate;
 
-  const stageMaxWidth = isVertical
-    ? isTheater
-      ? '360px'
-      : '270px'
-    : isTheater
-    ? '740px'
-    : '540px';
+  const onPlayStateChangeRef = useRef(onPlayStateChange);
+  onPlayStateChangeRef.current = onPlayStateChange;
+
+  // Registrar controlador y escuchar eventos de Remotion Player de forma 100% estable
+  useEffect(() => {
+    const player = playerRef.current;
+    if (!player) return;
+
+    if (controllerRef) {
+      controllerRef.current = {
+        play: () => {
+          try {
+            playerRef.current?.play();
+          } catch (e) {
+            console.warn('Error al reproducir video:', e);
+          }
+        },
+        pause: () => {
+          try {
+            playerRef.current?.pause();
+          } catch (e) {
+            console.warn('Error al pausar video:', e);
+          }
+        },
+        toggle: () => {
+          try {
+            playerRef.current?.toggle();
+          } catch (e) {
+            console.warn('Error al alternar reproducción de video:', e);
+          }
+        },
+        seekTo: (seconds: number) => {
+          try {
+            const targetFrame = Math.max(0, Math.min(durationInFrames - 1, Math.round(seconds * fps)));
+            playerRef.current?.seekTo(targetFrame);
+          } catch (e) {
+            console.warn('Error al buscar frame en video:', e);
+          }
+        },
+        getCurrentTime: () => {
+          const frame = playerRef.current?.getCurrentFrame() ?? 0;
+          return frame / fps;
+        },
+        isPlaying: () => playerRef.current?.isPlaying() ?? false,
+      };
+    }
+
+    const handleTimeUpdate = (e: { detail: { frame: number } }) => {
+      const sec = e.detail.frame / fps;
+      onTimeUpdateRef.current?.(sec);
+    };
+
+    const handlePlay = () => {
+      onPlayStateChangeRef.current?.(true);
+    };
+
+    const handlePause = () => {
+      onPlayStateChangeRef.current?.(false);
+    };
+
+    const handleSeeked = (e: { detail: { frame: number } }) => {
+      const sec = e.detail.frame / fps;
+      onTimeUpdateRef.current?.(sec);
+    };
+
+    player.addEventListener('timeupdate', handleTimeUpdate);
+    player.addEventListener('frameupdate', handleTimeUpdate);
+    player.addEventListener('play', handlePlay);
+    player.addEventListener('pause', handlePause);
+    player.addEventListener('seeked', handleSeeked);
+
+    return () => {
+      if (controllerRef) {
+        controllerRef.current = null;
+      }
+      player.removeEventListener('timeupdate', handleTimeUpdate);
+      player.removeEventListener('frameupdate', handleTimeUpdate);
+      player.removeEventListener('play', handlePlay);
+      player.removeEventListener('pause', handlePause);
+      player.removeEventListener('seeked', handleSeeked);
+    };
+  }, [fps, durationInFrames, controllerRef]);
 
   return (
-    <div className={`bg-[#12141a] border border-zinc-800 rounded-2xl p-4 flex flex-col gap-3 text-zinc-100 shadow-xl overflow-hidden h-full ${className}`}>
-      {/* Controles de Vista y Escenario */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 pb-2.5">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-zinc-200 font-display flex items-center gap-1.5">
-            <Activity className="w-3.5 h-3.5 text-emerald-400" />
-            Monitor de Video Remotion
-          </span>
-          <span className="flex items-center gap-1 text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20 font-semibold">
-            <Sparkles className="w-3 h-3" /> 60 FPS
+    <div className={`bg-ground rounded-2xl border border-hairline/80 p-4 sm:p-5 flex flex-col gap-4 text-ink h-full shadow-sm ${className}`}>
+      {/* Cabecera Limpia: Título y Selector de Formato */}
+      <div className="flex items-center justify-between gap-3 pb-3 border-b border-hairline/60">
+        <div className="flex items-center gap-2.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-signal animate-pulse" />
+          <h2 className="font-display text-sm font-bold tracking-tight text-ink">
+            MONITOR DE VIDEO
+          </h2>
+          <span className="text-[11px] text-ink-muted font-mono hidden sm:inline">
+            · Remotion 60 FPS
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
-          {/* Switch 16:9 vs 9:16 */}
-          <div className="flex items-center bg-[#181a22] p-1 rounded-xl border border-zinc-800" role="tablist" aria-label="Relación de aspecto">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!isVertical}
-              onClick={() => onChangeAspectRatio('16:9')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                !isVertical
-                  ? 'bg-zinc-800 text-emerald-400 shadow-xs border border-zinc-700 font-bold'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-              title="Formato Horizontal (YouTube)"
-            >
-              <Monitor className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">16:9</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={isVertical}
-              onClick={() => onChangeAspectRatio('9:16')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                isVertical
-                  ? 'bg-zinc-800 text-emerald-400 shadow-xs border border-zinc-700 font-bold'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-              title="Formato Vertical (Shorts / TikTok)"
-            >
-              <Smartphone className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">9:16</span>
-            </button>
-          </div>
-
-          {/* Toggle de Tamaño de Escenario */}
+        {/* Selector de Aspect Ratio Moderno (Pill Segmentado) */}
+        <div
+          className="flex items-center gap-1 bg-ground-dimmer/70 p-1 rounded-full border border-hairline/60"
+          role="tablist"
+          aria-label="Relación de aspecto"
+        >
           <button
             type="button"
-            onClick={() => setStageSize(isTheater ? 'normal' : 'theater')}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-              isTheater
-                ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-400 font-bold'
-                : 'bg-[#181a22] border-zinc-800 text-zinc-400 hover:text-zinc-200'
+            role="tab"
+            aria-selected={!isVertical}
+            onClick={() => onChangeAspectRatio('16:9')}
+            className={`h-7 px-3 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+              !isVertical
+                ? 'bg-ink text-ground shadow-sm'
+                : 'text-ink-secondary hover:text-ink hover:bg-ground/50'
             }`}
-            title={isTheater ? 'Tamaño compacto' : 'Escenario grande'}
+            title="Formato Horizontal (16:9 para YouTube / TV)"
           >
-            {isTheater ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline">{isTheater ? 'Teatro' : 'Normal'}</span>
+            <Monitor className="w-3.5 h-3.5" />
+            <span>16:9</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isVertical}
+            onClick={() => onChangeAspectRatio('9:16')}
+            className={`h-7 px-3 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+              isVertical
+                ? 'bg-ink text-ground shadow-sm'
+                : 'text-ink-secondary hover:text-ink hover:bg-ground/50'
+            }`}
+            title="Formato Vertical (9:16 para TikTok / Shorts / Reels)"
+          >
+            <Smartphone className="w-3.5 h-3.5" />
+            <span>9:16</span>
           </button>
         </div>
       </div>
 
-      {/* Contenedor del Player de Remotion con Stage Escalable y Centrado */}
-      <div className={`w-full flex-1 flex justify-center items-center bg-[#07080b] rounded-xl overflow-hidden p-3 transition-all border border-zinc-800/80 shadow-inner ${
-        isTheater ? (isVertical ? 'min-h-[340px] sm:min-h-[420px]' : 'min-h-[320px]') : 'min-h-[300px]'
-      }`}>
+      {/* Visor de Video: Escenario Limpio y Des-encapsulado */}
+      <div className="flex-1 flex items-center justify-center min-h-[360px] bg-ground-dimmer/50 rounded-xl p-3 sm:p-5 relative overflow-hidden">
         <div
+          className="w-full transition-all duration-300 ease-out flex items-center justify-center mx-auto"
           style={{
-            width: stageWidth,
-            maxWidth: stageMaxWidth,
+            maxWidth: isVertical ? '320px' : '680px',
             aspectRatio: isVertical ? '9/16' : '16/9',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.9), 0 0 1px rgba(255,255,255,0.15)',
-            borderRadius: '12px',
-            overflow: 'hidden',
-            transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
-          <Player
-            ref={playerRef}
-            component={SpotifyLyricsComposition}
-            durationInFrames={durationInFrames}
-            compositionWidth={compositionWidth}
-            compositionHeight={compositionHeight}
-            fps={fps}
-            controls
-            autoPlay={false}
-            loop
-            acknowledgeRemotionLicense
-            style={{
-              width: '100%',
-              height: '100%',
-            }}
-            inputProps={{
-              lyrics,
-              theme,
-              audioUrl,
-              audioDuration,
-              beats,
-              cymbals,
-            }}
-          />
+          <div className="w-full h-full rounded-xl overflow-hidden shadow-md border border-hairline/60 bg-black">
+            <Player
+              ref={playerRef}
+              component={SpotifyLyricsComposition}
+              inputProps={{
+                lyrics,
+                theme,
+                audioUrl: audioUrl || undefined,
+                audioDuration,
+                beats,
+                cymbals,
+              }}
+              durationInFrames={durationInFrames}
+              fps={fps}
+              compositionWidth={compositionWidth}
+              compositionHeight={compositionHeight}
+              style={{
+                width: '100%',
+                height: '100%',
+              }}
+              controls
+              autoPlay={false}
+              loop
+            />
+          </div>
         </div>
       </div>
 
-      {/* Barra de Acceso Rápido y Status */}
-      <div className="flex items-center justify-between text-[11px] text-zinc-500 px-1 pt-0.5">
-        <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          {beats.length > 0 ? `${beats.length} beats rítmicos sincronizados` : 'Beats en tiempo real'}
+      {/* Pie de Información Limpio */}
+      <div className="flex items-center justify-between text-xs text-ink-secondary px-1 pt-0.5 font-mono">
+        <span className="flex items-center gap-2">
+          <Play className="w-3 h-3 text-signal" />
+          <span>Controles de video sincronizados en tiempo real</span>
         </span>
-        <span className="font-mono text-zinc-400">
-          {isVertical ? '1080 × 1920 (9:16)' : '1920 × 1080 (16:9)'}
+        <span className="text-ink font-semibold">
+          {isVertical ? '1080 × 1920 (Vertical)' : '1920 × 1080 (Horizontal)'}
         </span>
       </div>
     </div>
