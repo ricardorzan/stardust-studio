@@ -1,6 +1,24 @@
 'use client';
 
 import React, { useState, useMemo, useRef } from 'react';
+import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox';
+import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/react/segmented-control';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@ui-sdk/react/select';
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderThumb,
+  SliderTrack,
+} from '@ui-sdk/react/slider';
+import { Toggle } from '@ui-sdk/react/toggle';
+import { notify } from '@/lib/toaster';
 import { LyricLine } from '@/types/lyrics';
 import {
   Play,
@@ -13,6 +31,7 @@ import {
   Music,
   ArrowRight,
   ChevronLeft,
+  ChevronDown,
   Clock,
   MoveHorizontal,
   Pencil,
@@ -84,7 +103,6 @@ export const LyricsReviewStep: React.FC<LyricsReviewStepProps> = ({
   const [autoSyncCoros, setAutoSyncCoros] = useState(true);
   const [translatingLineId, setTranslatingLineId] = useState<string | null>(null);
   const [isTranslatingAll, setIsTranslatingAll] = useState(false);
-  const [actionNotice, setActionNotice] = useState<string | null>(null);
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(1);
   const [activeChorusFilterKey, setActiveChorusFilterKey] = useState<string | null>(null);
   const [editingTimeLineId, setEditingTimeLineId] = useState<string | null>(null);
@@ -97,8 +115,7 @@ export const LyricsReviewStep: React.FC<LyricsReviewStepProps> = ({
   const audioUploadInputRef = useRef<HTMLInputElement | null>(null);
 
   const showToast = (msg: string) => {
-    setActionNotice(msg);
-    setTimeout(() => setActionNotice(null), 3500);
+    notify.info(msg);
   };
 
   // Mapeo de coros o frases repetidas
@@ -514,16 +531,25 @@ export const LyricsReviewStep: React.FC<LyricsReviewStepProps> = ({
               <span className="font-mono-data text-[11px] text-ink-secondary min-w-[50px] text-right">
                 {formatTime(currentTime)}
               </span>
-              <input
-                type="range"
-                min="0"
+              <Slider
+                min={0}
                 max={audioDuration || 60}
-                step="0.05"
+                step={0.05}
                 value={currentTime}
-                onChange={(e) => onSeek(parseFloat(e.target.value))}
                 disabled={!audioUrl}
-                className="w-full accent-signal h-1 bg-ground-dimmer cursor-pointer disabled:opacity-40"
-              />
+                onValueChange={(next) => onSeek(typeof next === 'number' ? next : next[0])}
+                className="w-full"
+              >
+                <SliderControl className="relative flex items-center h-4 w-full cursor-pointer data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed">
+                  <SliderTrack className="relative w-full h-1 bg-ground-dimmer border border-hairline">
+                    <SliderIndicator className="h-full bg-signal" />
+                    <SliderThumb
+                      aria-label="Posición de reproducción"
+                      className="w-3 h-3 bg-signal border border-ground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal"
+                    />
+                  </SliderTrack>
+                </SliderControl>
+              </Slider>
               <span className="font-mono-data text-[11px] text-ink-muted min-w-[50px]">
                 {formatTime(audioDuration)}
               </span>
@@ -532,20 +558,24 @@ export const LyricsReviewStep: React.FC<LyricsReviewStepProps> = ({
 
           {/* Velocidad & Subida de Audio Auxiliar */}
           <div className="flex items-center justify-end gap-2 shrink-0">
-            <div className="flex items-center bg-ground-dimmer border border-hairline p-0.5 text-[10px]">
+            <SegmentedControl
+              aria-label="Velocidad de reproducción"
+              value={String(playbackSpeed)}
+              onValueChange={(next) => {
+                if (next) handleSpeedChange(Number(next));
+              }}
+              className="flex items-center bg-ground-dimmer border border-hairline p-0.5 text-[10px]"
+            >
               {[0.75, 1, 1.25].map((s) => (
-                <button
+                <SegmentedControlItem
                   key={s}
-                  type="button"
-                  onClick={() => handleSpeedChange(s)}
-                  className={`px-2 py-0.5 font-bold transition-colors ${
-                    playbackSpeed === s ? 'bg-ground text-signal shadow-xs' : 'text-ink-muted hover:text-ink'
-                  }`}
+                  value={String(s)}
+                  className="px-2 py-0.5 font-bold transition-colors cursor-pointer text-ink-muted hover:text-ink data-[checked]:bg-ground data-[checked]:text-signal data-[checked]:shadow-xs"
                 >
                   {s}x
-                </button>
+                </SegmentedControlItem>
               ))}
-            </div>
+            </SegmentedControl>
 
             {onOpenAudioModal ? (
               <button
@@ -651,36 +681,35 @@ export const LyricsReviewStep: React.FC<LyricsReviewStepProps> = ({
           {/* Herramientas de Precisión */}
           <div className="flex flex-wrap items-center gap-2">
             <label className="flex items-center gap-1.5 text-[11px] text-ink-secondary bg-ground-dimmer border border-hairline px-2.5 py-1 cursor-pointer select-none">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={autoSyncCoros}
-                onChange={(e) => setAutoSyncCoros(e.target.checked)}
-                className="accent-signal w-3 h-3"
-              />
+                onCheckedChange={(next) => setAutoSyncCoros(next === true)}
+                className="w-3.5 h-3.5 border border-hairline bg-ground flex items-center justify-center data-[checked]:bg-signal data-[checked]:border-signal data-[checked]:text-ground"
+              >
+                <CheckboxIndicator>
+                  <Check className="w-2.5 h-2.5" aria-hidden="true" />
+                </CheckboxIndicator>
+              </Checkbox>
               <span>Auto-sincronizar coros</span>
             </label>
 
-            <button
-              type="button"
-              onClick={() => setActiveTabTool(activeTabTool === 'replace' ? 'none' : 'replace')}
-              className={`pill-button h-7 px-2.5 text-[10px] flex items-center gap-1.5 ${
-                activeTabTool === 'replace' ? 'pill-primary' : 'pill-secondary'
-              }`}
+            <Toggle
+              pressed={activeTabTool === 'replace'}
+              onPressedChange={(pressed) => setActiveTabTool(pressed ? 'replace' : 'none')}
+              className="pill-button h-7 px-2.5 text-[10px] flex items-center gap-1.5 bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[pressed]:bg-signal data-[pressed]:text-ground data-[pressed]:border-signal data-[pressed]:font-semibold"
             >
-              <Replace className="w-3 h-3" />
+              <Replace className="w-3 h-3" aria-hidden="true" />
               <span>Reemplazar</span>
-            </button>
+            </Toggle>
 
-            <button
-              type="button"
-              onClick={() => setActiveTabTool(activeTabTool === 'offset' ? 'none' : 'offset')}
-              className={`pill-button h-7 px-2.5 text-[10px] flex items-center gap-1.5 ${
-                activeTabTool === 'offset' ? 'pill-primary' : 'pill-secondary'
-              }`}
+            <Toggle
+              pressed={activeTabTool === 'offset'}
+              onPressedChange={(pressed) => setActiveTabTool(pressed ? 'offset' : 'none')}
+              className="pill-button h-7 px-2.5 text-[10px] flex items-center gap-1.5 bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[pressed]:bg-signal data-[pressed]:text-ground data-[pressed]:border-signal data-[pressed]:font-semibold"
             >
-              <MoveHorizontal className="w-3 h-3" />
+              <MoveHorizontal className="w-3 h-3" aria-hidden="true" />
               <span>Offset</span>
-            </button>
+            </Toggle>
 
             <button
               type="button"
@@ -735,14 +764,38 @@ export const LyricsReviewStep: React.FC<LyricsReviewStepProps> = ({
         {/* DRAWER: BUSCAR Y REEMPLAZAR */}
         {activeTabTool === 'replace' && (
           <div className="pt-2 border-t border-hairline flex flex-wrap items-center gap-2 text-xs">
-            <select
+            <Select
+              items={[
+                { value: 'translated', label: 'Traducción (Español)' },
+                { value: 'original', label: 'Original (Inglés)' },
+              ]}
               value={searchTarget}
-              onChange={(e) => setSearchTarget(e.target.value as 'translated' | 'original')}
-              className="bg-ground-dimmer border border-hairline px-2 py-1 text-xs text-ink focus:outline-none"
+              onValueChange={(next) => {
+                if (next === 'translated' || next === 'original') setSearchTarget(next);
+              }}
             >
-              <option value="translated">Traducción (Español)</option>
-              <option value="original">Original (Inglés)</option>
-            </select>
+              <SelectTrigger
+                aria-label="Campo objetivo para reemplazar"
+                className="bg-ground-dimmer border border-hairline px-2.5 py-1 text-xs text-ink flex items-center gap-2 cursor-pointer focus:outline-none focus:border-signal"
+              >
+                <SelectValue />
+                <ChevronDown className="w-3 h-3 text-ink-muted" aria-hidden="true" />
+              </SelectTrigger>
+              <SelectContent className="min-w-(--anchor-width) z-50 bg-ground border border-hairline shadow-xl p-1 font-mono text-xs">
+                <SelectItem
+                  value="translated"
+                  className="px-2.5 py-1.5 cursor-pointer text-ink data-[highlighted]:bg-ground-dimmer data-[selected]:text-signal"
+                >
+                  Traducción (Español)
+                </SelectItem>
+                <SelectItem
+                  value="original"
+                  className="px-2.5 py-1.5 cursor-pointer text-ink data-[highlighted]:bg-ground-dimmer data-[selected]:text-signal"
+                >
+                  Original (Inglés)
+                </SelectItem>
+              </SelectContent>
+            </Select>
             <input
               type="text"
               placeholder="Buscar texto..."
@@ -1013,14 +1066,6 @@ export const LyricsReviewStep: React.FC<LyricsReviewStepProps> = ({
           )}
         </div>
       </section>
-
-      {/* TOAST FLOTANTE */}
-      {actionNotice && (
-        <div className="fixed bottom-6 right-6 z-50 pointer-events-none flex items-center gap-2 px-3.5 py-2 bg-ink text-ground text-xs font-mono shadow-xl animate-in fade-in">
-          <span className="w-1.5 h-1.5 bg-signal shrink-0" />
-          <span>{actionNotice}</span>
-        </div>
-      )}
     </div>
   );
 };

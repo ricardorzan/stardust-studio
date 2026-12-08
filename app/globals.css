@@ -1,43 +1,11 @@
-@import "https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap";
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
-
-@theme {
-  --color-ground: #EFEFEE;
-  --color-ground-dimmer: #E4E4E2;
-  --color-ink: #0D0D0F;
-  --color-ink-secondary: #43444A;
-  --color-ink-muted: #6E6F76;
-  --color-signal: #2F5BFF;
-  --color-signal-lift: #7C97FF;
-  --color-hairline: rgba(13, 13, 15, 0.12);
-  --color-hairline-dark: rgba(255, 255, 255, 0.12);
-
-  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --ease-technical: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-reveal: 1.05s;
-}
+@import "./brand-tokens.css";
 
 :root {
-  /* Achromatic Technical Product Palette CSS Variables */
-  --ground: #EFEFEE;
-  --ground-dimmer: #E4E4E2;
-  --ink: #0D0D0F;
-  --ink-secondary: #43444A;
-  --ink-muted: #6E6F76;
-  --signal-accent: #2F5BFF;
-  --signal-accent-lift: #7C97FF;
-  --hairline: rgba(13, 13, 15, 0.12);
-  --hairline-dark: rgba(255, 255, 255, 0.12);
-
-  /* Fonts */
-  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  /* Easing */
-  --ease-technical: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-reveal: 1.05s;
+  /* Easing & motion rhythm aligned with Nocturnal Archive */
+  --ease-technical: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 0.9s;
 }
 
 /* Default Geometry: Sharp edges by default, rounded tokens enabled */
@@ -66,18 +34,34 @@ body {
 }
 
 /* Typography Utility Classes */
+.font-serif-editorial {
+  font-family: var(--font-serif, var(--stardust-font-serif)), Georgia, serif;
+}
+
 .font-display {
-  font-family: var(--font-display), 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  letter-spacing: -0.045em;
-  line-height: 0.88;
+  font-family: var(--font-display, var(--stardust-font-display)), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
   font-weight: 800;
 }
 
 .font-display-poster {
-  font-family: var(--font-display), 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: var(--font-display, var(--stardust-font-display)), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   letter-spacing: -0.055em;
   line-height: 0.74;
-  font-weight: 900;
+  font-weight: 800;
+}
+
+/* Subtle nocturnal starfield + atmospheric glow (3-5% visual weight) */
+.stardust-sky {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(242, 246, 247, 0.32) 50%, transparent 100%),
+    radial-gradient(1px 1px at 84% 14%, rgba(243, 211, 122, 0.38) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 34% 64%, rgba(242, 246, 247, 0.22) 50%, transparent 100%),
+    radial-gradient(1px 1px at 72% 52%, rgba(90, 194, 176, 0.3) 50%, transparent 100%),
+    radial-gradient(1px 1px at 90% 78%, rgba(242, 246, 247, 0.25) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 22% 84%, rgba(243, 211, 122, 0.24) 50%, transparent 100%),
+    radial-gradient(circle at 75% 15%, rgba(36, 123, 123, 0.16) 0%, transparent 55%);
 }
 
 .font-mono-meta {
@@ -169,9 +153,9 @@ body {
 }
 
 .panel-ink {
-  background-color: var(--ink);
-  color: var(--ground);
-  border: 1px solid var(--hairline-dark);
+  background-color: var(--ground-deep);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
 }
 
 .input-technical {
@@ -180,12 +164,21 @@ body {
   border: 1px solid var(--hairline);
   font-family: var(--font-mono);
   font-size: 12px;
-  outline: none;
-  transition: border-color 0.2s var(--ease-technical);
+  transition: border-color 0.2s var(--ease-technical), box-shadow 0.2s var(--ease-technical);
 }
 
 .input-technical:focus {
   border-color: var(--signal-accent);
+}
+
+.input-technical:focus-visible {
+  outline: 2px solid var(--signal-accent);
+  outline-offset: 2px;
+}
+
+:is(button, a, [role="tab"], [role="radio"], [role="switch"], [role="combobox"], [role="slider"], summary):focus-visible {
+  outline: 2px solid var(--signal-accent);
+  outline-offset: 2px;
 }
 
 /* Pill Button Standard Styles */
@@ -207,14 +200,15 @@ body {
 }
 
 .pill-primary {
-  background-color: var(--ink);
+  background-color: var(--signal-accent);
   color: var(--ground);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--signal-accent);
+  font-weight: 600;
 }
 
 .pill-primary:hover {
-  background-color: #222329;
-  border-color: #222329;
+  background-color: var(--signal-accent-hover);
+  border-color: var(--signal-accent-hover);
 }
 
 .pill-secondary {
@@ -224,7 +218,8 @@ body {
 }
 
 .pill-secondary:hover {
-  border-color: var(--ink);
+  border-color: var(--signal-accent);
+  color: var(--signal-accent);
 }
 
 .pill-signal {
@@ -235,7 +230,7 @@ body {
 
 .pill-signal:hover {
   background-color: var(--signal-accent);
-  color: #ffffff;
+  color: var(--ground);
 }
 
 /* Progressive Reveal Scoped to html.js Only */
@@ -304,18 +299,23 @@ html.js .hero-wordmark-init.in {
   animation: reveal-verse 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Reduced Motion Override */
+/* Reduced Motion Override: preserve brief opacity/color feedback while disabling spatial/continuous motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-rule-draw,
+  .animate-verse-reveal,
+  .animate-pulse {
+    animation: none !important;
   }
 
   .reveal-init,
-  .hero-reveal-init {
+  .hero-reveal-init,
+  .hero-wordmark-init {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
   }
 }

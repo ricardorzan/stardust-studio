@@ -96,3 +96,11 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# ==============================================================================
+# UNIFIED CONTENT (REGENERABLE OUTPUTS)
+# ==============================================================================
+content/*/output/
+content/*/voice/
+content/ai-shorts/*/shots/*.mp4
+

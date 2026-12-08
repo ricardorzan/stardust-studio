@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Creep",
+    "artist": "Radiohead",
+    "year": 1992,
+    "hookHint": "Jonny Greenwood intentó sabotear la canción con los acordes de guitarra.",
+    "id": "seed-1",
+    "createdAt": "2026-12-08T16:49:17.419Z"
+  },
+  {
+    "title": "Nights",
+    "artist": "Frank Ocean",
+    "year": 2016,
+    "hookHint": "El cambio de beat ocurre exactamente a la mitad del álbum Blonde.",
+    "id": "seed-2",
+    "createdAt": "2026-12-08T16:49:17.419Z"
+  },
+  {
+    "title": "Dreams",
+    "artist": "Fleetwood Mac",
+    "year": 1977,
+    "hookHint": "Stevie Nicks la escribió en 10 minutos mientras la banda se rompía.",
+    "id": "seed-3",
+    "createdAt": "2026-12-08T16:49:17.419Z"
+  },
+  {
+    "title": "The Less I Know The Better",
+    "artist": "Tame Impala",
+    "year": 2015,
+    "hookHint": "El bajo icónico en realidad se tocó con una guitarra y un pedal de octava.",
+    "id": "seed-4",
+    "createdAt": "2026-12-08T16:49:17.419Z"
+  },
+  {
+    "title": "Something About Us",
+    "artist": "Daft Punk",
+    "year": 2001,
+    "hookHint": "Una confesión íntima escondida dentro de un disco de ciencia ficción.",
+    "id": "seed-5",
+    "createdAt": "2026-12-08T16:49:17.419Z"
+  },
+  {
+    "title": "Feel Good Inc.",
+    "artist": "Gorillaz",
+    "year": 2005,
+    "hookHint": "La risa y el bajo nacieron de una sesión improvisada en minutos.",
+    "id": "seed-6",
+    "createdAt": "2026-12-08T16:49:17.419Z"
+  }
+]

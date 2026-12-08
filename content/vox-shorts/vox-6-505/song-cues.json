@@ -1,0 +1,23 @@
+{
+  "audio": "media/projects/vox-6-505/song.mp3",
+  "duration_s": 254.07,
+  "model": "gemini-3.5-flash-lite",
+  "cues": {
+    "intro_organ_hook": {
+      "start": 0.0,
+      "end": 2.6,
+      "note": "Moody opening organ Dm-Em loop"
+    },
+    "climax_crumble": {
+      "start": 147.4,
+      "end": 151.2,
+      "drop_ts": 149.3,
+      "note": "Explosive 'But I crumble completely when you cry' climax"
+    },
+    "instrumental_bed": {
+      "start": 63.2,
+      "end": 128.5,
+      "note": "Restrained, moody instrumental section"
+    }
+  }
+}

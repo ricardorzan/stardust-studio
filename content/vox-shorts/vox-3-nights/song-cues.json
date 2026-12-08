@@ -1,0 +1,22 @@
+{
+  "audio": "media/projects/vox-3-nights/song.mp3",
+  "duration_s": 307.15,
+  "model": "gemini-3.5-flash-lite",
+  "cues": {
+    "intro_groove_hook": {
+      "start": 3.1,
+      "end": 5.7,
+      "note": "Clean recognizable opening guitar/beat groove of Nights"
+    },
+    "beat_switch_330": {
+      "start": 208.9,
+      "end": 212.7,
+      "note": "1.4s glitch break (208.9-210.3s) into exact 3:30.3 nocturnal beat switch drop (210.3-212.7s)"
+    },
+    "instrumental_bed": {
+      "start": 225.0,
+      "end": 288.0,
+      "note": "Atmospheric nocturnal second-half stretch for narration underlay"
+    }
+  }
+}

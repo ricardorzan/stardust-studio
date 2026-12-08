@@ -4,6 +4,7 @@ export interface GeniusTrackItem {
   id: number | string;
   title: string;
   artist: string;
+  year?: number;
   coverUrl: string;
   thumbnailUrl: string;
   url: string;
@@ -36,10 +37,16 @@ export async function searchGenius(query: string): Promise<{ results: GeniusTrac
           .slice(0, 10)
           .map((h: any) => {
             const r = h.result;
+            const rawYear =
+              r.release_date_components?.year ??
+              (typeof r.release_date_for_display === 'string'
+                ? Number((r.release_date_for_display.match(/\b(19|20)\d{2}\b/) || [])[0])
+                : undefined);
             return {
               id: r.id,
               title: r.title || '',
               artist: r.primary_artist?.name || '',
+              year: Number.isFinite(rawYear) && rawYear > 1900 ? rawYear : undefined,
               coverUrl: r.song_art_image_url || r.header_image_url || '',
               thumbnailUrl: r.song_art_image_thumbnail_url || r.header_image_thumbnail_url || r.song_art_image_url || '',
               url: r.url || '',

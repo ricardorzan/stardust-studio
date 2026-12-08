@@ -1,0 +1,30 @@
+{
+  "audio": "media/projects/vox-12-pumped-up-kicks/song.mp3",
+  "model": "elevenlabs:scribe_v1",
+  "cues": {
+    "chorus_swell": {
+      "start": 63.3,
+      "end": 71.4,
+      "lines": [
+        {
+          "text": "All the other kids with the pumped-up kicks.",
+          "es": "Todos los demás chicos con tenis de moda.",
+          "start": 63.84,
+          "end": 67.06
+        },
+        {
+          "text": "You better run, better run, outrun my gun.",
+          "es": "Más te vale correr, correr más rápido que mi arma.",
+          "start": 67.12,
+          "end": 70.8
+        }
+      ],
+      "note": "8.10s chorus swell (0.54s lead-in -> 'All the other kids with the pumped-up kicks. You better run, better run, outrun my gun.')"
+    },
+    "instrumental_bed": {
+      "start": 0.5,
+      "end": 46.0,
+      "note": "Iconic bouncy bassline + intro groove suited for ducked background bed"
+    }
+  }
+}

@@ -80,7 +80,8 @@ export async function getAvailablePort(): Promise<number> {
  * Inicia un job de renderizado en segundo plano con seguimiento en tiempo real.
  */
 export async function startRenderJob(params: {
-  title: string;
+  title?: string;
+  songTitle?: string;
   artist: string;
   theme: any;
   audioDuration: number;
@@ -88,9 +89,11 @@ export async function startRenderJob(params: {
   beats: number[];
   cymbals?: number[];
   audioUrl: string;
+  origin?: string;
 }): Promise<string> {
   const {
-    title = 'Lyric Video',
+    title,
+    songTitle,
     artist = 'Artist',
     theme,
     audioDuration = 30,
@@ -98,7 +101,11 @@ export async function startRenderJob(params: {
     beats = [],
     cymbals = [],
     audioUrl = '',
+    origin,
   } = params;
+
+  const resolvedTitle = (title || songTitle || 'Lyric Video').trim();
+  const baseOrigin = (origin || 'http://localhost:3000').replace(/\/$/, '');
 
   const jobId = `render-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
   const publicVideosDir = path.join(process.cwd(), 'public', 'downloads', 'videos');
@@ -111,15 +118,15 @@ export async function startRenderJob(params: {
   }
 
   const safeArtist = (artist || '').trim().replace(/[\\/:*?"<>|]/g, '').slice(0, 50);
-  const safeTitle = (title || 'video').trim().replace(/[\\/:*?"<>|]/g, '').slice(0, 60);
+  const safeTitle = (resolvedTitle || 'video').trim().replace(/[\\/:*?"<>|]/g, '').slice(0, 60);
   const aspectLabel = theme?.aspectRatio === '9:16' ? 'Shorts 9-16' : '16-9';
   const outputFileName = `${safeArtist ? `${safeArtist} - ` : ''}${safeTitle} (${aspectLabel}).mp4`;
   const outputPath = path.join(publicVideosDir, outputFileName);
 
-  // Audio relativo accesible vía HTTP localhost:3000
+  // Audio relativo accesible vía HTTP del servidor local
   let resolvedAudioUrl = audioUrl;
   if (audioUrl && audioUrl.startsWith('/')) {
-    resolvedAudioUrl = `http://localhost:3000${audioUrl}`;
+    resolvedAudioUrl = `${baseOrigin}${audioUrl}`;
   }
 
   // Resolver imagen de fondo si está presente (convertir a Base64 para que Chromium la renderice 100% garantizado)
@@ -138,10 +145,10 @@ export async function startRenderJob(params: {
           console.log(`[RenderManager] Imagen de fondo local convertida a Base64 (${(imgBuffer.length / 1024).toFixed(1)} KB)`);
         } catch (e) {
           console.warn('[RenderManager] Error leyendo imagen local:', e);
-          resolvedTheme.backgroundUrl = `http://localhost:3000${bgUrl}`;
+          resolvedTheme.backgroundUrl = `${baseOrigin}${bgUrl}`;
         }
       } else {
-        resolvedTheme.backgroundUrl = `http://localhost:3000${bgUrl}`;
+        resolvedTheme.backgroundUrl = `${baseOrigin}${bgUrl}`;
       }
     } else if (bgUrl.startsWith('http://') || bgUrl.startsWith('https://')) {
       try {
@@ -172,8 +179,8 @@ export async function startRenderJob(params: {
 
   const compositionId =
     theme?.aspectRatio === '9:16' ? 'SpotifyLyricsPortrait' : 'SpotifyLyricsLandscape';
-  const fps = 30;
-  const totalFrames = Math.max(30, Math.ceil(audioDuration * fps));
+  const fps = theme?.fps === 60 ? 60 : 30;
+  const totalFrames = Math.max(fps, Math.ceil(audioDuration * fps));
 
   const port = await getAvailablePort();
   const entryPoint = path.join(process.cwd(), 'remotion', 'index.ts');
@@ -203,7 +210,7 @@ export async function startRenderJob(params: {
     progress: 0,
     stage: 'Iniciando empaquetado y aceleración GPU...',
     totalFrames,
-    fileName: `${artist ? `${artist} - ` : ''}${title} (${theme?.aspectRatio?.replace(':', '-') || '16-9'}).mp4`,
+    fileName: outputFileName,
     createdAt: Date.now(),
     tempPropsPath,
   };

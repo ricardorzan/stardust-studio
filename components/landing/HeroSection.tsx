@@ -71,11 +71,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       ref={heroRef}
-      className="relative w-full min-h-[calc(100vh-64px)] mt-16 bg-ground-dimmer overflow-clip isolate flex flex-col justify-between"
+      className="relative w-full min-h-[calc(100vh-64px)] mt-16 bg-ground stardust-sky overflow-clip isolate flex flex-col justify-between"
     >
       {/* Top Left Metadata Tag */}
       <div className="absolute top-6 left-6 sm:left-10 z-10 font-mono-meta text-ink-muted">
-        [SYS_REF // AUDIO_LINGUISTIC_ENGINE.01]
+        [SYS_REF // NOCTURNAL_ARCHIVE.01]
       </div>
 
       {/* ANCHORED LEFT COLUMN CONTENT */}
@@ -86,7 +86,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Eyebrow */}
         <div className="font-mono-meta text-ink-secondary flex items-center gap-2">
           <span className="w-1.5 h-1.5 bg-signal" />
-          <span>PRECISION LYRIC & COGNITIVE LANGUAGE ENGINE</span>
+          <span>NOCTURNAL ARCHIVE · LYRIC &amp; COGNITIVE LANGUAGE ENGINE</span>
         </div>
 
         {/* Display Headline */}
@@ -161,11 +161,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div
         ref={wordBackRef}
         aria-hidden="true"
-        className="hero-wordmark-init absolute bottom-0 left-[-2.5%] w-[105%] pointer-events-none select-none z-[1] flex justify-between font-display-poster text-ink"
+        className="hero-wordmark-init absolute bottom-0 left-[-2.5%] w-[105%] pointer-events-none select-none z-[1] flex justify-between font-display-poster text-ink/90"
         style={{
           fontFamily: 'var(--font-display)',
           fontSize: 'clamp(88px, 20.5vw, 304px)',
-          fontWeight: 900,
+          fontWeight: 800,
           lineHeight: 0.74,
           letterSpacing: '-0.055em',
           transform: 'translateY(0.10em)',
@@ -198,11 +198,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div
         ref={wordFrontRef}
         aria-hidden="true"
-        className="hero-wordmark-init absolute bottom-0 left-[-2.5%] w-[105%] pointer-events-none select-none z-[3] flex justify-between font-display-poster text-ink"
+        className="hero-wordmark-init absolute bottom-0 left-[-2.5%] w-[105%] pointer-events-none select-none z-[3] flex justify-between font-display-poster text-ink/90"
         style={{
           fontFamily: 'var(--font-display)',
           fontSize: 'clamp(88px, 20.5vw, 304px)',
-          fontWeight: 900,
+          fontWeight: 800,
           lineHeight: 0.74,
           letterSpacing: '-0.055em',
           transform: 'translateY(0.10em)',

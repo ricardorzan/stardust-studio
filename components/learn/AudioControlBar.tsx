@@ -1,6 +1,14 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderThumb,
+  SliderTrack,
+} from '@ui-sdk/react/slider';
+import { Toggle } from '@ui-sdk/react/toggle';
 import { Play, Pause, Volume2, VolumeX, RotateCcw, Gauge, Loader2 } from 'lucide-react';
 
 interface AudioControlBarProps {
@@ -146,8 +154,7 @@ export const AudioControlBar: React.FC<AudioControlBarProps> = ({
     }
   };
 
-  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = parseFloat(e.target.value);
+  const handleSeek = (val: number) => {
     const audio = audioRef.current;
     if (audio) {
       audio.currentTime = val;
@@ -166,10 +173,10 @@ export const AudioControlBar: React.FC<AudioControlBarProps> = ({
     }
   };
 
-  const toggleMute = () => {
+  const handleMuteChange = (muted: boolean) => {
     if (audioRef.current) {
-      audioRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
+      audioRef.current.muted = muted;
+      setIsMuted(muted);
     }
   };
 
@@ -234,7 +241,7 @@ export const AudioControlBar: React.FC<AudioControlBarProps> = ({
         <button
           type="button"
           onClick={togglePlay}
-          className="w-10 h-10 rounded-full bg-ink text-ground flex items-center justify-center hover:bg-[#222329] active:scale-95 transition-all cursor-pointer flex-shrink-0"
+          className="w-10 h-10 rounded-full bg-signal text-ground flex items-center justify-center hover:bg-signal-hover active:scale-95 transition-all cursor-pointer flex-shrink-0"
           aria-label={isPlaying ? 'Pausar audio' : 'Reproducir audio'}
         >
           {isPlaying ? (
@@ -253,15 +260,24 @@ export const AudioControlBar: React.FC<AudioControlBarProps> = ({
 
       {/* Center: Track Scrubber Rail */}
       <div className="flex-1 max-w-2xl flex items-center gap-3">
-        <input
-          type="range"
+        <Slider
           min={0}
           max={duration || 100}
           step={0.05}
           value={currentTime}
-          onChange={handleSeek}
-          className="w-full h-1 bg-ground border border-hairline accent-signal cursor-pointer appearance-none rounded-none focus:outline-none"
-        />
+          onValueChange={(next) => handleSeek(typeof next === 'number' ? next : next[0])}
+          className="w-full"
+        >
+          <SliderControl className="relative flex items-center h-4 w-full cursor-pointer">
+            <SliderTrack className="relative w-full h-1 bg-ground border border-hairline">
+              <SliderIndicator className="h-full bg-signal" />
+              <SliderThumb
+                aria-label="Posición de audio"
+                className="w-3 h-3 bg-signal border border-ground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal"
+              />
+            </SliderTrack>
+          </SliderControl>
+        </Slider>
       </div>
 
       {/* Right: Rate & Mute Controls */}
@@ -269,24 +285,25 @@ export const AudioControlBar: React.FC<AudioControlBarProps> = ({
         <button
           type="button"
           onClick={cyclePlaybackRate}
-          className="pill-button px-3 py-1 bg-ground hover:bg-ink hover:text-ground text-ink border border-hairline font-mono text-[11px] flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="pill-button px-3 py-1 bg-ground hover:bg-signal hover:text-ground hover:border-signal text-ink border border-hairline font-mono text-[11px] flex items-center gap-1.5 transition-colors cursor-pointer"
           title="Velocidad de reproducción (Entrenamiento auditivo)"
         >
           <Gauge className="w-3.5 h-3.5 text-signal" />
           <span className="font-mono-data font-semibold">{playbackRate}x</span>
         </button>
 
-        <button
-          type="button"
-          onClick={toggleMute}
-          className="p-2 text-ink-secondary hover:text-ink hover:bg-ground transition-colors border border-hairline hidden sm:block cursor-pointer"
+        <Toggle
+          pressed={isMuted}
+          onPressedChange={handleMuteChange}
+          aria-label={isMuted ? 'Activar sonido' : 'Silenciar audio'}
+          className="p-2 text-ink-secondary hover:text-ink hover:bg-ground transition-colors border border-hairline hidden sm:block cursor-pointer data-[pressed]:text-signal data-[pressed]:border-signal"
         >
           {isMuted ? (
-            <VolumeX className="w-3.5 h-3.5" />
+            <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
           ) : (
-            <Volume2 className="w-3.5 h-3.5 text-ink-secondary" />
+            <Volume2 className="w-3.5 h-3.5 text-ink-secondary" aria-hidden="true" />
           )}
-        </button>
+        </Toggle>
       </div>
     </div>
   );

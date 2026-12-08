@@ -1,0 +1,24 @@
+{
+  "master": "remotion/out/Vox8ChamberOfReflection-voiced.mp4",
+  "master_fps": 30,
+  "catalog": "media/library/sfx/catalog.json",
+  "render": {
+    "preview": "remotion/out/Vox8ChamberOfReflection-voiced.mp4",
+    "out": "vox-shorts/vox-8-chamber-of-reflection/output/vox-8-sfx.mp4",
+    "end_s": 64.0,
+    "duck": true
+  },
+  "note": "Subtle nocturnal editorial SFX (-11 to -14 dB, zero SFX during Swell #1 6.40-8.90s or Swell #2 50.85-55.65s).",
+  "events": [
+    { "at_s": 8.95, "sfx_id": "whoosh-wind", "gain_db": -14, "shot": "dark-chamber", "cue": "Transition into dark Masonic chamber backdrop (f270)" },
+    { "at_s": 13.52, "sfx_id": "pop-reveal", "gain_db": -12, "optional": true, "shot": "dark-chamber", "cue": "Sin luz chip updates (f405)" },
+    { "at_s": 19.12, "sfx_id": "impact-soft", "gain_db": -12, "shot": "dark-chamber", "cue": "Renacer ritual card highlights (f574)" },
+    { "at_s": 21.40, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "japan-1975", "cue": "Transition into 1975 Shigeo Sekito timeline (f642)" },
+    { "at_s": 31.23, "sfx_id": "page-flip", "gain_db": -12, "shot": "japan-1975", "cue": "The Word II archive credit reveals (f937)" },
+    { "at_s": 37.54, "sfx_id": "ui-click-soft", "gain_db": -11, "optional": true, "shot": "japan-1975", "cue": "Shigeo Sekito name focus (f1126)" },
+    { "at_s": 39.60, "sfx_id": "whoosh-wind", "gain_db": -14, "shot": "tape-trance", "cue": "Transition into Lo-Fi Studio Diagram (f1188)" },
+    { "at_s": 42.61, "sfx_id": "ui-toggle-on", "gain_db": -12, "shot": "tape-trance", "cue": "Tape slowdown node lights up on 'cinta' (f1278)" },
+    { "at_s": 55.70, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "closing", "cue": "Return to HeroMagazineSpread closing loop (f1670)" },
+    { "at_s": 60.20, "sfx_id": "chime-reward", "gain_db": -13, "optional": true, "shot": "closing", "cue": "Subtle warm chime on 'himno definitivo'" }
+  ]
+}

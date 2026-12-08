@@ -1,10 +1,30 @@
 'use client';
 
 import React, { useState, useRef, Suspense } from 'react';
-import Link from 'next/link';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/react/segmented-control';
+import { AppTopBar } from '@/components/AppTopBar';
+import {
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from '@ui-sdk/react/alert-dialog';
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from '@ui-sdk/react/dialog';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
 import { LyricLine, VideoTheme, VideoProject } from '@/types/lyrics';
 import { analyzeAudioBeats } from '@/lib/audioAnalyzer';
+import { notify } from '@/lib/toaster';
+import { StudioAgentBridge } from '@/components/StudioAgentBridge';
 import { StudioUnifiedIngest } from '@/components/StudioUnifiedIngest';
 import { LyricsReviewStep } from '@/components/LyricsReviewStep';
 import { StudioLyricsMonitor } from '@/components/StudioLyricsMonitor';
@@ -16,16 +36,10 @@ import dynamicImport from 'next/dynamic';
 import {
   Download,
   Loader2,
-  ChevronRight,
-  ChevronLeft,
   FolderOpen,
   Plus,
   Save,
   Trash2,
-  ArrowLeft,
-  Radio,
-  Sliders,
-  Music,
 } from 'lucide-react';
 
 const VideoPreviewPlayer = dynamicImport(
@@ -36,7 +50,7 @@ const VideoPreviewPlayer = dynamicImport(
       <div className="w-full h-80 bg-ground border border-hairline flex items-center justify-center text-ink-secondary text-xs font-mono">
         <div className="flex flex-col items-center gap-2">
           <Loader2 className="w-5 h-5 animate-spin text-signal" />
-          <span>INICIALIZANDO MONITOR REMOTION 60 FPS...</span>
+          <span>INICIALIZANDO MONITOR REMOTION...</span>
         </div>
       </div>
     ),
@@ -45,21 +59,22 @@ const VideoPreviewPlayer = dynamicImport(
 
 const INITIAL_THEME: VideoTheme = {
   aspectRatio: '16:9',
+  fps: 30,
   backgroundType: 'gradient',
-  gradientPreset: 'spotify-moss',
-  accentColor: '#2F5BFF',
-  highlightColor: '#ffffff',
-  textColor: '#ffffff',
+  gradientPreset: 'stardust-nocturnal',
+  accentColor: '#F3D37A',
+  highlightColor: '#F3D37A',
+  textColor: '#F2F6F7',
   fontSize: 56,
   secondaryFontSize: 38,
   showOriginal: true,
   showTranslation: true,
   enableBeatEffect: true,
   enableEdgePulse: true,
-  edgePulseColor: '#000000',
+  edgePulseColor: '#09191E',
   enableCymbalShimmer: true,
   beatSensitivity: 0.5,
-  fontFamily: "'Archivo', -apple-system, BlinkMacSystemFont, sans-serif",
+  fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
   textAlign: 'left',
   primaryText: 'translated',
   languageOrder: 'spanish-top',
@@ -72,7 +87,7 @@ const INITIAL_THEME: VideoTheme = {
   primaryFontWeight: 'bold',
   secondaryFontWeight: 'medium',
   textShadowStyle: 'subtle',
-  fontPreset: 'spotify-sans',
+  fontPreset: 'stardust-editorial',
   verseSpacing: 32,
   beatOffsetMs: 0,
   beatDecaySpeed: 'punchy',
@@ -106,7 +121,6 @@ function StudioPageContent() {
 
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [currentTime, setCurrentTime] = useState<number>(0);
-  const [notification, setNotification] = useState<string | null>(null);
   const [isRendering, setIsRendering] = useState<boolean>(false);
   const [activeJobId, setActiveJobId] = useState<string | null>(null);
   const videoControllerRef = useRef<VideoPlayerController | null>(null);
@@ -120,6 +134,10 @@ function StudioPageContent() {
 
   const [showImportModal, setShowImportModal] = useState<boolean>(false);
   const [showAudioModal, setShowAudioModal] = useState<boolean>(false);
+  const [projectPendingDelete, setProjectPendingDelete] = useState<{
+    fileName: string;
+    title: string;
+  } | null>(null);
   const [savedProjectsList, setSavedProjectsList] = useState<Array<{
     fileName: string;
     title: string;
@@ -163,8 +181,7 @@ function StudioPageContent() {
       if (analysis.cymbals && analysis.cymbals.length > 0) {
         setCymbals(analysis.cymbals);
       }
-      setNotification(`Audio decodificado: ${analysis.beats.length} transientes detectados.`);
-      setTimeout(() => setNotification(null), 3500);
+      notify.success(`Audio decodificado: ${analysis.beats.length} transientes detectados.`);
     } catch (err) {
       console.warn('Error decodificando audio para beats:', err);
     }
@@ -190,8 +207,7 @@ function StudioPageContent() {
       })
       .catch((e) => console.warn('Error analizando beats:', e));
 
-    setNotification('Audio vinculado y reproductor activado.');
-    setTimeout(() => setNotification(null), 3500);
+    notify.success('Audio vinculado y reproductor activado.');
   };
 
   const handleImportSuccess = (data: {
@@ -240,8 +256,7 @@ function StudioPageContent() {
       }));
     }
 
-    setNotification(`"${data.title || 'Canción'}" cargada en el workspace.`);
-    setTimeout(() => setNotification(null), 3500);
+    notify.success(`"${data.title || 'Canción'}" cargada en el workspace.`);
 
     goToStep(2);
   };
@@ -273,10 +288,9 @@ function StudioPageContent() {
       endTime: Math.max(0.1, Number((line.endTime + offsetSeconds).toFixed(2))),
     }));
     setLyrics(updated);
-    setNotification(
+    notify.info(
       `Desfase de ${offsetSeconds > 0 ? `+${offsetSeconds}` : offsetSeconds}s aplicado a ${lyrics.length} versos.`
     );
-    setTimeout(() => setNotification(null), 3500);
   };
 
   const togglePlayAudio = () => {
@@ -309,16 +323,17 @@ function StudioPageContent() {
 
   const handleExportVideo = async () => {
     if (!lyrics || lyrics.length === 0) {
-      setNotification('No hay versos para renderizar el video.');
-      setTimeout(() => setNotification(null), 3500);
+      notify.error('No hay versos para renderizar el video.');
       return;
     }
 
     setIsRendering(true);
     setActiveJobId(null);
-    setNotification('Iniciando pipeline de render Remotion...');
+    notify.info('Iniciando pipeline de render Remotion...');
 
     try {
+      const exportTitle = songInfo.title || 'Canción';
+      const exportFps = theme.fps === 60 ? 60 : 30;
       const res = await fetch('/api/render', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -329,7 +344,8 @@ function StudioPageContent() {
           audioDuration,
           beats,
           cymbals,
-          songTitle: songInfo.title || 'Canción',
+          title: exportTitle,
+          songTitle: exportTitle,
           artist: songInfo.artist || 'Artista',
         }),
       });
@@ -341,14 +357,13 @@ function StudioPageContent() {
 
       if (data.jobId) {
         setActiveJobId(data.jobId);
-        setNotification('Render iniciado en background a 60 FPS.');
+        notify.info(`Render iniciado en background a ${exportFps} FPS.`);
       }
     } catch (err: unknown) {
       const error = err as Error;
       console.error(error);
-      setNotification(`Error: ${error.message}`);
+      notify.error(`Error: ${error.message}`);
       setIsRendering(false);
-      setTimeout(() => setNotification(null), 4000);
     }
   };
 
@@ -369,8 +384,7 @@ function StudioPageContent() {
     setSongInfo({ title: '', artist: '', coverUrl: '' });
     setTheme(INITIAL_THEME);
     goToStep(1);
-    setNotification('Nuevo proyecto iniciado.');
-    setTimeout(() => setNotification(null), 2500);
+    notify.info('Nuevo proyecto iniciado.');
   };
 
   const handleExportProject = async () => {
@@ -402,12 +416,10 @@ function StudioPageContent() {
         throw new Error(errorData.error || 'Error al guardar el archivo en el servidor.');
       }
 
-      setNotification(`Proyecto "${songInfo.title || 'Canción'}" guardado.`);
-      setTimeout(() => setNotification(null), 3500);
+      notify.success(`Proyecto "${songInfo.title || 'Canción'}" guardado.`);
     } catch (err: unknown) {
       const error = err as Error;
-      setNotification(`Error al guardar: ${error.message}`);
-      setTimeout(() => setNotification(null), 4000);
+      notify.error(`Error al guardar: ${error.message}`);
     }
   };
 
@@ -445,8 +457,7 @@ function StudioPageContent() {
       setAudioUrl(parsed.audioUrl);
     }
 
-    setNotification(`Proyecto "${parsed.title || defaultName}" cargado.`);
-    setTimeout(() => setNotification(null), 3500);
+    notify.success(`Proyecto "${parsed.title || defaultName}" cargado.`);
 
     goToStep(2);
   };
@@ -476,14 +487,19 @@ function StudioPageContent() {
       setShowImportModal(false);
     } catch (err: unknown) {
       const error = err as Error;
-      setNotification(`Error cargando proyecto: ${error.message}`);
-      setTimeout(() => setNotification(null), 4000);
+      notify.error(`Error cargando proyecto: ${error.message}`);
     }
   };
 
-  const handleDeleteProject = async (fileName: string, projectTitle: string, e: React.MouseEvent) => {
+  const handleRequestDeleteProject = (fileName: string, projectTitle: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!confirm(`¿Eliminar proyecto "${projectTitle}"?`)) return;
+    setProjectPendingDelete({ fileName, title: projectTitle });
+  };
+
+  const handleConfirmDeleteProject = async () => {
+    if (!projectPendingDelete) return;
+    const { fileName, title: projectTitle } = projectPendingDelete;
+    setProjectPendingDelete(null);
 
     try {
       const res = await fetch('/api/project/delete', {
@@ -493,16 +509,30 @@ function StudioPageContent() {
       });
       if (res.ok) {
         setSavedProjectsList((prev) => prev.filter((p) => p.fileName !== fileName));
-        setNotification(`Proyecto "${projectTitle}" eliminado.`);
+        notify.success(`Proyecto "${projectTitle}" eliminado.`);
+      } else {
+        throw new Error('No se pudo eliminar el proyecto.');
       }
     } catch (err: unknown) {
       const error = err as Error;
-      setNotification(`Error eliminando: ${error.message}`);
+      notify.error(`Error eliminando: ${error.message}`);
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-ground text-ink selection:bg-ink selection:text-ground">
+    <Tabs
+      value={String(currentStep)}
+      onValueChange={(next) => {
+        if (next === '1' || next === '2' || next === '3') {
+          const target = Number(next) as 1 | 2 | 3;
+          if (target !== 1 && lyrics.length === 0) return;
+          goToStep(target);
+        }
+      }}
+      className="min-h-screen flex flex-col bg-ground text-ink selection:bg-ink selection:text-ground"
+    >
+      <StudioAgentBridge />
+
       {/* Audio Element Global */}
       {audioUrl && (
         <audio
@@ -514,101 +544,75 @@ function StudioPageContent() {
       )}
 
       {/* 1. STUDIO MASTER NAVIGATION BAR */}
-      <header className="sticky top-0 z-50 px-4 sm:px-8 h-14 bg-ground/95 backdrop-blur-md border-b border-hairline/70 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Link
-            href="/"
-            className="group flex items-center gap-2 hover:opacity-85 transition-opacity"
-            title="Volver al Showcase"
+      <AppTopBar
+        surface="STUDIO"
+        centerSlot={
+          <TabsList
+            aria-label="Fases de Stardust Studio"
+            className="flex items-center gap-1 bg-ground-dimmer/70 p-1 rounded-full border border-hairline/60"
           >
-            <div className="w-7 h-7 rounded-full bg-ground-dimmer border border-hairline/80 flex items-center justify-center text-ink-secondary group-hover:text-ink group-hover:border-signal transition-colors">
-              <ArrowLeft className="w-3.5 h-3.5" />
-            </div>
-            <div className="flex items-baseline">
-              <span className="font-display text-sm tracking-tight font-black text-ink">
-                STARDUST
-              </span>
-              <span className="text-signal text-sm leading-none font-bold">.STUDIO</span>
-            </div>
-          </Link>
-
-          {/* Stepper de Fases */}
-          <div className="hidden md:flex items-center gap-1 bg-ground-dimmer/70 p-1 rounded-full border border-hairline/60 ml-2">
-            <button
-              type="button"
-              onClick={() => goToStep(1)}
-              className={`h-7 px-3 rounded-full text-xs font-mono transition-all cursor-pointer ${
-                currentStep === 1 ? 'bg-ink text-ground font-bold shadow-sm' : 'text-ink-secondary hover:text-ink'
-              }`}
+            <TabsTab
+              value="1"
+              className="h-7 px-3 rounded-full text-xs font-mono transition-all cursor-pointer text-ink-secondary hover:text-ink data-[selected]:bg-signal data-[selected]:text-ground data-[selected]:font-bold data-[selected]:shadow-sm"
             >
               01 INGESTA
-            </button>
-            <span className="text-ink-muted text-xs">/</span>
-            <button
-              type="button"
-              onClick={() => {
-                if (lyrics.length > 0) goToStep(2);
-              }}
+            </TabsTab>
+            <span className="text-ink-muted text-xs" aria-hidden="true">/</span>
+            <TabsTab
+              value="2"
               disabled={lyrics.length === 0}
-              className={`h-7 px-3 rounded-full text-xs font-mono transition-all disabled:opacity-40 cursor-pointer ${
-                currentStep === 2 ? 'bg-ink text-ground font-bold shadow-sm' : 'text-ink-secondary hover:text-ink'
-              }`}
+              className="h-7 px-3 rounded-full text-xs font-mono transition-all disabled:opacity-40 cursor-pointer text-ink-secondary hover:text-ink data-[selected]:bg-signal data-[selected]:text-ground data-[selected]:font-bold data-[selected]:shadow-sm"
             >
               02 SINCRONIZACIÓN
-            </button>
-            <span className="text-ink-muted text-xs">/</span>
-            <button
-              type="button"
-              onClick={() => {
-                if (lyrics.length > 0) goToStep(3);
-              }}
+            </TabsTab>
+            <span className="text-ink-muted text-xs" aria-hidden="true">/</span>
+            <TabsTab
+              value="3"
               disabled={lyrics.length === 0}
-              className={`h-7 px-3 rounded-full text-xs font-mono transition-all disabled:opacity-40 cursor-pointer ${
-                currentStep === 3 ? 'bg-ink text-ground font-bold shadow-sm' : 'text-ink-secondary hover:text-ink'
-              }`}
+              className="h-7 px-3 rounded-full text-xs font-mono transition-all disabled:opacity-40 cursor-pointer text-ink-secondary hover:text-ink data-[selected]:bg-signal data-[selected]:text-ground data-[selected]:font-bold data-[selected]:shadow-sm"
             >
               03 COMPOSICIÓN
-            </button>
-          </div>
-        </div>
+            </TabsTab>
+          </TabsList>
+        }
+        rightSlot={
+          <div className="flex items-center gap-2">
+            {songInfo.title && (
+              <div className="hidden xl:flex items-center gap-1.5 font-mono text-xs text-ink-secondary pr-2 border-r border-hairline/60">
+                <span className="w-1.5 h-1.5 rounded-full bg-signal" />
+                <span className="font-bold text-ink truncate max-w-[160px]">{songInfo.title}</span>
+              </div>
+            )}
 
-        {/* Acciones de Sesión Globales */}
-        <div className="flex items-center gap-2.5">
-          {songInfo.title && (
-            <div className="hidden lg:flex items-center gap-1.5 font-mono text-xs text-ink-secondary pr-2 border-r border-hairline/60">
-              <span className="w-1.5 h-1.5 rounded-full bg-signal" />
-              <span className="font-bold text-ink truncate max-w-[200px]">{songInfo.title}</span>
-            </div>
-          )}
+            {hasActiveProject && (
+              <button
+                type="button"
+                onClick={handleExportProject}
+                className="pill-button pill-secondary h-8 px-3 text-xs flex items-center gap-1.5 cursor-pointer font-medium"
+                title="Guardar sesión actual en disco"
+              >
+                <Save className="w-3.5 h-3.5 text-signal" />
+                <span className="hidden sm:inline">Guardar</span>
+              </button>
+            )}
 
-          {hasActiveProject && (
             <button
               type="button"
-              onClick={handleExportProject}
+              onClick={handleOpenImportModal}
               className="pill-button pill-secondary h-8 px-3 text-xs flex items-center gap-1.5 cursor-pointer font-medium"
-              title="Guardar sesión actual en disco"
+              title="Explorar o gestionar proyectos"
             >
-              <Save className="w-3.5 h-3.5 text-signal" />
-              <span className="hidden sm:inline">Guardar</span>
+              <FolderOpen className="w-3.5 h-3.5 text-signal" />
+              <span className="hidden sm:inline">Proyectos</span>
             </button>
-          )}
-
-          <button
-            type="button"
-            onClick={handleOpenImportModal}
-            className="pill-button pill-secondary h-8 px-3 text-xs flex items-center gap-1.5 cursor-pointer font-medium"
-            title="Explorar o gestionar proyectos"
-          >
-            <FolderOpen className="w-3.5 h-3.5 text-signal" />
-            <span className="hidden sm:inline">Proyectos</span>
-          </button>
-        </div>
-      </header>
+          </div>
+        }
+      />
 
       {/* ========================================================================= */}
       {/* PASO 1: INGESTA UNIFICADA                                                */}
       {/* ========================================================================= */}
-      {currentStep === 1 && (
+      <TabsPanel value="1" className="flex-1 flex flex-col">
         <main className="flex-1 py-12 px-4 sm:px-8 max-w-4xl mx-auto w-full space-y-6">
           <div className="text-center space-y-3 pb-6 border-b border-hairline">
             <div className="font-mono-meta text-signal flex items-center justify-center gap-2">
@@ -629,7 +633,7 @@ function StudioPageContent() {
                   onClick={() => goToStep(2)}
                   className="pill-button pill-primary h-8 px-4 text-xs font-mono"
                 >
-                  Continuar sesión con "{songInfo.title || 'Proyecto'}"
+                  Continuar sesión con &ldquo;{songInfo.title || 'Proyecto'}&rdquo;
                 </button>
               </div>
             )}
@@ -637,15 +641,17 @@ function StudioPageContent() {
 
           <StudioUnifiedIngest
             onImportSuccess={handleImportSuccess}
-            onStatusChange={setNotification}
+            onStatusChange={(msg) => {
+              if (msg) notify.info(msg);
+            }}
           />
         </main>
-      )}
+      </TabsPanel>
 
       {/* ========================================================================= */}
       {/* PASO 2: ALIGNMENT & SYNC LAB                                             */}
       {/* ========================================================================= */}
-      {currentStep === 2 && (
+      <TabsPanel value="2" className="flex-1 flex flex-col">
         <main className="flex-1 py-6 px-3 sm:px-6 max-w-[1560px] mx-auto w-full">
           <LyricsReviewStep
             lyrics={lyrics}
@@ -665,12 +671,12 @@ function StudioPageContent() {
             onOpenAudioModal={() => setShowAudioModal(true)}
           />
         </main>
-      )}
+      </TabsPanel>
 
       {/* ========================================================================= */}
       {/* PASO 3: MASTER COMPOSITOR SPLIT-VIEW (REMOTION + DOCKED INSPECTOR)       */}
       {/* ========================================================================= */}
-      {currentStep === 3 && (
+      <TabsPanel value="3" className="flex-1 flex flex-col">
         <main className="flex-1 py-4 px-3 sm:px-6 max-w-[1560px] mx-auto w-full space-y-4">
           {/* Subheader Operacional de Renderizado */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-hairline/60 pb-3">
@@ -688,9 +694,33 @@ function StudioPageContent() {
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
+              <SegmentedControl
+                aria-label="Cuadros por segundo"
+                value={String(theme.fps === 60 ? 60 : 30)}
+                onValueChange={(next) => {
+                  const nextFps = next === '60' ? 60 : 30;
+                  setTheme((prev) => ({ ...prev, fps: nextFps }));
+                }}
+                className="flex items-center gap-1 bg-ground-dimmer/70 p-1 rounded-full border border-hairline/60 font-mono text-[11px]"
+              >
+                <SegmentedControlItem
+                  value="30"
+                  className="h-7 px-2.5 rounded-full transition-all cursor-pointer text-ink-secondary hover:text-ink data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:font-bold"
+                >
+                  30 FPS
+                </SegmentedControlItem>
+                <SegmentedControlItem
+                  value="60"
+                  className="h-7 px-2.5 rounded-full transition-all cursor-pointer text-ink-secondary hover:text-ink data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:font-bold"
+                >
+                  60 FPS
+                </SegmentedControlItem>
+              </SegmentedControl>
+
               <button
                 type="button"
+                data-agent-confirm={`Iniciar el renderizado MP4 de Remotion a ${theme.fps === 60 ? 60 : 30} FPS para este proyecto.`}
                 onClick={handleExportVideo}
                 disabled={isRendering}
                 className="pill-button pill-primary h-9 px-4 text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm hover:opacity-95"
@@ -755,15 +785,7 @@ function StudioPageContent() {
             />
           </div>
         </main>
-      )}
-
-      {/* Floating Status Notification */}
-      {notification && (
-        <div className="fixed bottom-6 right-6 z-50 pointer-events-none flex items-center gap-2 px-3.5 py-2 bg-ink text-ground text-xs font-mono shadow-xl animate-in fade-in">
-          <span className="w-1.5 h-1.5 bg-signal shrink-0" />
-          <span>{notification}</span>
-        </div>
-      )}
+      </TabsPanel>
 
       {/* Modal de Renderizado Remotion */}
       {isRendering && activeJobId && (
@@ -777,8 +799,7 @@ function StudioPageContent() {
             setActiveJobId(null);
           }}
           onSuccess={() => {
-            setNotification('Render completado exitosamente.');
-            setTimeout(() => setNotification(null), 4000);
+            notify.success('Render completado exitosamente.');
           }}
         />
       )}
@@ -797,78 +818,111 @@ function StudioPageContent() {
       />
 
       {/* Modal de Abrir o Gestionar Proyectos */}
-      {showImportModal && (
-        <div className="fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-ground text-ink rounded-2xl border border-hairline/80 max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-hairline/60 pb-3">
-              <div className="font-display text-sm font-bold flex items-center gap-2">
-                <FolderOpen className="w-4 h-4 text-signal" />
+      <Dialog open={showImportModal} onOpenChange={setShowImportModal}>
+        <DialogBackdrop className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm transition-opacity duration-150 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
+        <DialogContent className="fixed inset-0 z-50 m-auto h-fit max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100%-2rem))] overflow-y-auto overscroll-contain bg-ground text-ink rounded-2xl border border-hairline/80 p-5 sm:p-6 space-y-4 shadow-2xl outline-none">
+          <div className="flex items-center justify-between border-b border-hairline/60 pb-3">
+            <div>
+              <DialogTitle className="font-display text-sm font-bold flex items-center gap-2">
+                <FolderOpen className="w-4 h-4 text-signal" aria-hidden="true" />
                 <span>PROYECTOS</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowImportModal(false);
-                    handleStartNewProject();
-                  }}
-                  className="pill-button pill-primary h-7 px-3 text-xs flex items-center gap-1.5 cursor-pointer font-semibold"
-                  title="Crear un nuevo proyecto desde cero"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>Nuevo</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowImportModal(false)}
-                  className="text-xs text-ink-muted hover:text-ink font-mono px-2 py-1 rounded-md hover:bg-ground-dimmer cursor-pointer"
-                >
-                  ✕ Cerrar
-                </button>
-              </div>
+              </DialogTitle>
+              <DialogDescription className="sr-only">
+                Lista de sesiones guardadas en disco para abrir o eliminar.
+              </DialogDescription>
             </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowImportModal(false);
+                  handleStartNewProject();
+                }}
+                className="pill-button pill-primary h-7 px-3 text-xs flex items-center gap-1.5 cursor-pointer font-semibold"
+                title="Crear un nuevo proyecto desde cero"
+              >
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Nuevo</span>
+              </button>
+              <DialogClose className="text-xs text-ink-muted hover:text-ink font-mono px-2 py-1 rounded-md hover:bg-ground-dimmer cursor-pointer">
+                ✕ Cerrar
+              </DialogClose>
+            </div>
+          </div>
 
-            {isLoadingProjects ? (
-              <div className="py-8 flex flex-col items-center justify-center gap-2 text-xs text-ink-muted font-mono">
-                <Loader2 className="w-5 h-5 animate-spin text-signal" />
-                <span>Consultando almacenamiento local...</span>
-              </div>
-            ) : savedProjectsList.length === 0 ? (
-              <div className="py-8 text-center text-xs text-ink-muted">
-                No hay proyectos guardados en el disco aún. ¡Crea uno nuevo!
-              </div>
-            ) : (
-              <div className="space-y-1 max-h-72 overflow-y-auto pr-1">
-                {savedProjectsList.map((p) => (
-                  <div
-                    key={p.fileName}
-                    onClick={() => handleLoadSavedProject(p.filePath)}
-                    className="p-3 rounded-xl hover:bg-ground-dimmer transition cursor-pointer flex items-center justify-between gap-3 text-xs border border-transparent hover:border-hairline/60"
-                  >
-                    <div className="min-w-0">
-                      <div className="font-bold text-ink truncate text-sm">{p.title}</div>
-                      <div className="text-xs text-ink-secondary truncate">
-                        {p.artist || 'Artista no especificado'} · {p.lyricsCount ?? 0} versos
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={(e) => handleDeleteProject(p.fileName, p.title, e)}
-                        className="text-ink-muted hover:text-red-500 p-1.5 rounded-lg hover:bg-red-500/10 cursor-pointer transition-colors"
-                        title="Eliminar proyecto"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+          {isLoadingProjects ? (
+            <div className="py-8 flex flex-col items-center justify-center gap-2 text-xs text-ink-muted font-mono">
+              <Loader2 className="w-5 h-5 animate-spin text-signal" />
+              <span>Consultando almacenamiento local...</span>
+            </div>
+          ) : savedProjectsList.length === 0 ? (
+            <div className="py-8 text-center text-xs text-ink-muted">
+              No hay proyectos guardados en el disco aún. ¡Crea uno nuevo!
+            </div>
+          ) : (
+            <div className="space-y-1 max-h-72 overflow-y-auto pr-1">
+              {savedProjectsList.map((p) => (
+                <div
+                  key={p.fileName}
+                  onClick={() => handleLoadSavedProject(p.filePath)}
+                  className="p-3 rounded-xl hover:bg-ground-dimmer transition cursor-pointer flex items-center justify-between gap-3 text-xs border border-transparent hover:border-hairline/60"
+                >
+                  <div className="min-w-0">
+                    <div className="font-bold text-ink truncate text-sm">{p.title}</div>
+                    <div className="text-xs text-ink-secondary truncate">
+                      {p.artist || 'Artista no especificado'} · {p.lyricsCount ?? 0} versos
                     </div>
                   </div>
-                ))}
-              </div>
-            )}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      data-agent-confirm={`Eliminar permanentemente el proyecto "${p.title}".`}
+                      onClick={(e) => handleRequestDeleteProject(p.fileName, p.title, e)}
+                      className="text-ink-muted hover:text-red-500 p-1.5 rounded-lg hover:bg-red-500/10 cursor-pointer transition-colors"
+                      title="Eliminar proyecto"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Confirmación accesible de eliminación de proyecto */}
+      <AlertDialog
+        open={Boolean(projectPendingDelete)}
+        onOpenChange={(open) => {
+          if (!open) setProjectPendingDelete(null);
+        }}
+      >
+        <AlertDialogBackdrop className="fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm transition-opacity data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
+        <AlertDialogContent className="fixed inset-0 z-[110] m-auto h-fit max-h-[calc(100dvh-2rem)] w-[min(26rem,calc(100%-2rem))] overflow-y-auto overscroll-contain bg-ground text-ink border border-hairline p-5 sm:p-6 space-y-4 font-mono shadow-2xl outline-none">
+          <div className="space-y-1.5 border-b border-hairline pb-3">
+            <AlertDialogTitle className="font-display text-sm font-bold text-ink">
+              ¿Eliminar proyecto &ldquo;{projectPendingDelete?.title}&rdquo;?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-xs text-ink-secondary leading-relaxed">
+              Esta acción borrará el archivo JSON guardado en el disco local y no se puede deshacer.
+            </AlertDialogDescription>
           </div>
-        </div>
-      )}
-    </div>
+          <div className="flex items-center justify-end gap-2">
+            <AlertDialogClose className="pill-button pill-secondary h-8 px-3 text-xs cursor-pointer">
+              Cancelar
+            </AlertDialogClose>
+            <AlertDialogClose
+              value="confirm"
+              onClick={() => void handleConfirmDeleteProject()}
+              className="pill-button h-8 px-4 text-xs cursor-pointer bg-danger text-ground border border-danger font-bold hover:opacity-90"
+            >
+              Eliminar
+            </AlertDialogClose>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
+    </Tabs>
   );
 }
 

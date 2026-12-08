@@ -2,6 +2,15 @@
 
 import React, { useState, useRef } from 'react';
 import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from '@ui-sdk/react/dialog';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
+import {
   Music,
   X,
   Upload,
@@ -11,8 +20,6 @@ import {
   Clock,
   CheckCircle2,
   AlertTriangle,
-  ArrowRight,
-  RotateCcw,
 } from 'lucide-react';
 
 interface AudioSourceModalProps {
@@ -48,8 +55,6 @@ export const AudioSourceModal: React.FC<AudioSourceModalProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  if (!isOpen) return null;
 
   // 1. Descarga inteligente de versión de estudio limpia ("Topic")
   const handleFetchCleanAudio = async () => {
@@ -170,16 +175,22 @@ export const AudioSourceModal: React.FC<AudioSourceModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-ground text-ink border border-hairline max-w-xl w-full p-5 sm:p-6 space-y-4 font-mono shadow-2xl relative animate-in fade-in zoom-in-95 duration-150">
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <DialogBackdrop className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm transition-opacity duration-150 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
+      <DialogContent className="fixed inset-0 z-50 m-auto h-fit max-h-[calc(100dvh-2rem)] w-[min(36rem,calc(100%-1.5rem))] overflow-y-auto overscroll-contain bg-ground text-ink border border-hairline p-5 sm:p-6 space-y-4 font-mono shadow-2xl outline-none transition-[opacity,scale] duration-150 data-[starting-style]:opacity-0 data-[starting-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:scale-95">
         {/* ENCABEZADO */}
         <div className="flex items-start justify-between border-b border-hairline pb-3">
           <div className="space-y-1">
-            <div className="font-display text-sm font-bold flex items-center gap-2">
-              <Music className="w-4 h-4 text-signal" />
+            <DialogTitle className="font-display text-sm font-bold flex items-center gap-2">
+              <Music className="w-4 h-4 text-signal" aria-hidden="true" />
               <span>GESTOR DE PISTA DE AUDIO</span>
-            </div>
-            <div className="text-[11px] text-ink-secondary flex items-center gap-2">
+            </DialogTitle>
+            <DialogDescription className="text-[11px] text-ink-secondary flex items-center gap-2">
               <span className="font-semibold text-ink truncate max-w-[240px]">
                 {songInfo.title || 'Proyecto sin título'}
               </span>
@@ -189,22 +200,21 @@ export const AudioSourceModal: React.FC<AudioSourceModalProps> = ({
                   ? `Audio Activo (${formatSecs(currentDuration)})`
                   : 'Sin audio vinculado'}
               </span>
-            </div>
+            </DialogDescription>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="pill-button pill-secondary h-7 w-7 flex items-center justify-center text-ink-muted hover:text-ink"
+          <DialogClose
+            aria-label="Cerrar modal"
+            className="pill-button pill-secondary h-7 w-7 !p-0 flex items-center justify-center text-ink-muted hover:text-ink"
             title="Cerrar modal"
           >
-            <X className="w-3.5 h-3.5" />
-          </button>
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+          </DialogClose>
         </div>
 
         {/* ALERTA DE PROPÓSITO */}
         <div className="p-2.5 bg-ground-dimmer border border-hairline text-[11px] text-ink-secondary flex items-start gap-2">
-          <AlertTriangle className="w-3.5 h-3.5 text-signal shrink-0 mt-0.5" />
+          <AlertTriangle className="w-3.5 h-3.5 text-signal shrink-0 mt-0.5" aria-hidden="true" />
           <p className="leading-tight">
             ¿El video oficial contiene pausas, silencios o diálogos? Reemplaza el audio aquí. Tus
             letras, traducciones y estilos se conservarán intactos.
@@ -212,74 +222,61 @@ export const AudioSourceModal: React.FC<AudioSourceModalProps> = ({
         </div>
 
         {/* SELECTOR DE PESTAÑAS */}
-        <div className="flex border-b border-hairline gap-1 bg-ground-dimmer p-1">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('clean');
+        <Tabs
+          value={activeTab}
+          onValueChange={(next) => {
+            if (next) {
+              setActiveTab(next as TabType);
               setErrorMsg(null);
-            }}
-            className={`pill-button flex-1 h-7 text-[10px] font-mono transition-colors flex items-center justify-center gap-1 ${
-              activeTab === 'clean' ? 'pill-primary' : 'text-ink-secondary hover:text-ink'
-            }`}
+            }
+          }}
+        >
+          <TabsList
+            aria-label="Origen de pista de audio"
+            className="flex border-b border-hairline gap-1 bg-ground-dimmer p-1"
           >
-            <Sparkles className="w-3 h-3" />
-            <span>Versión Limpia</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('url');
-              setErrorMsg(null);
-            }}
-            className={`pill-button flex-1 h-7 text-[10px] font-mono transition-colors flex items-center justify-center gap-1 ${
-              activeTab === 'url' ? 'pill-primary' : 'text-ink-secondary hover:text-ink'
-            }`}
-          >
-            <Link2 className="w-3 h-3" />
-            <span>Por Enlace</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('file');
-              setErrorMsg(null);
-            }}
-            className={`pill-button flex-1 h-7 text-[10px] font-mono transition-colors flex items-center justify-center gap-1 ${
-              activeTab === 'file' ? 'pill-primary' : 'text-ink-secondary hover:text-ink'
-            }`}
-          >
-            <Upload className="w-3 h-3" />
-            <span>Archivo Local</span>
-          </button>
-
-          {hasLyrics && (
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('offset');
-                setErrorMsg(null);
-              }}
-              className={`pill-button flex-1 h-7 text-[10px] font-mono transition-colors flex items-center justify-center gap-1 ${
-                activeTab === 'offset' ? 'pill-primary' : 'text-ink-secondary hover:text-ink'
-              }`}
+            <TabsTab
+              value="clean"
+              className="pill-button flex-1 h-7 text-[10px] font-mono transition-colors flex items-center justify-center gap-1 text-ink-secondary hover:text-ink border border-transparent data-[selected]:bg-signal data-[selected]:text-ground data-[selected]:border-signal data-[selected]:font-semibold"
             >
-              <Clock className="w-3 h-3" />
-              <span>Desfase</span>
-            </button>
-          )}
-        </div>
+              <Sparkles className="w-3 h-3" aria-hidden="true" />
+              <span>Versión Limpia</span>
+            </TabsTab>
 
-        {/* CONTENIDO SEGÚN PESTAÑA */}
-        <div className="min-h-[140px] flex flex-col justify-center">
-          {/* TAB 1: VERSIÓN LIMPIA DE ESTUDIO (TOPIC) */}
-          {activeTab === 'clean' && (
-            <div className="space-y-3 py-1">
+            <TabsTab
+              value="url"
+              className="pill-button flex-1 h-7 text-[10px] font-mono transition-colors flex items-center justify-center gap-1 text-ink-secondary hover:text-ink border border-transparent data-[selected]:bg-signal data-[selected]:text-ground data-[selected]:border-signal data-[selected]:font-semibold"
+            >
+              <Link2 className="w-3 h-3" aria-hidden="true" />
+              <span>Por Enlace</span>
+            </TabsTab>
+
+            <TabsTab
+              value="file"
+              className="pill-button flex-1 h-7 text-[10px] font-mono transition-colors flex items-center justify-center gap-1 text-ink-secondary hover:text-ink border border-transparent data-[selected]:bg-signal data-[selected]:text-ground data-[selected]:border-signal data-[selected]:font-semibold"
+            >
+              <Upload className="w-3 h-3" aria-hidden="true" />
+              <span>Archivo Local</span>
+            </TabsTab>
+
+            {hasLyrics && (
+              <TabsTab
+                value="offset"
+                className="pill-button flex-1 h-7 text-[10px] font-mono transition-colors flex items-center justify-center gap-1 text-ink-secondary hover:text-ink border border-transparent data-[selected]:bg-signal data-[selected]:text-ground data-[selected]:border-signal data-[selected]:font-semibold"
+              >
+                <Clock className="w-3 h-3" aria-hidden="true" />
+                <span>Desfase</span>
+              </TabsTab>
+            )}
+          </TabsList>
+
+          {/* CONTENIDO SEGÚN PESTAÑA */}
+          <div className="min-h-[140px] flex flex-col justify-center pt-3">
+            {/* TAB 1: VERSIÓN LIMPIA DE ESTUDIO (TOPIC) */}
+            <TabsPanel value="clean" className="space-y-3 py-1">
               <div className="text-xs space-y-1">
                 <span className="font-bold text-ink block">
-                  Búsqueda Automática de Estudio ("Topic Track")
+                  Búsqueda Automática de Estudio (&ldquo;Topic Track&rdquo;)
                 </span>
                 <p className="text-[11px] text-ink-muted">
                   Descarga la versión pura de álbum sin los skits de videoclip, intros cinematográficas o silencios que desfasaron las letras.
@@ -307,47 +304,45 @@ export const AudioSourceModal: React.FC<AudioSourceModalProps> = ({
                   </>
                 )}
               </button>
-            </div>
-          )}
+            </TabsPanel>
 
-          {/* TAB 2: ENLACE EXTERNO (YOUTUBE / SPOTIFY) */}
-          {activeTab === 'url' && (
-            <form onSubmit={handleImportByUrl} className="space-y-3 py-1">
-              <div className="text-xs space-y-1">
-                <span className="font-bold text-ink block">Vincular Enlace Alternativo</span>
-                <p className="text-[11px] text-ink-muted">
-                  Pega un video de YouTube tipo "Official Audio", "Lyric Video" o enlace de Spotify que no tenga cortes intermedios.
-                </p>
-              </div>
+            {/* TAB 2: ENLACE EXTERNO (YOUTUBE / SPOTIFY) */}
+            <TabsPanel value="url">
+              <form onSubmit={handleImportByUrl} className="space-y-3 py-1">
+                <div className="text-xs space-y-1">
+                  <span className="font-bold text-ink block">Vincular Enlace Alternativo</span>
+                  <p className="text-[11px] text-ink-muted">
+                    Pega un video de YouTube tipo &ldquo;Official Audio&rdquo;, &ldquo;Lyric Video&rdquo; o enlace de Spotify que no tenga cortes intermedios.
+                  </p>
+                </div>
 
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  placeholder="https://www.youtube.com/watch?v=... o https://open.spotify.com/track/..."
-                  value={urlInput}
-                  onChange={(e) => setUrlInput(e.target.value)}
-                  disabled={isProcessing}
-                  className="flex-1 bg-ground border border-hairline px-3 py-2 text-xs text-ink focus:outline-none focus:border-signal font-mono"
-                />
-                <button
-                  type="submit"
-                  disabled={isProcessing || !urlInput.trim()}
-                  className="pill-button pill-primary h-9 px-4 text-xs font-bold flex items-center gap-1.5 shrink-0"
-                >
-                  {isProcessing ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  ) : (
-                    <Link2 className="w-3.5 h-3.5" />
-                  )}
-                  <span>Vincular</span>
-                </button>
-              </div>
-            </form>
-          )}
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="https://www.youtube.com/watch?v=... o https://open.spotify.com/track/..."
+                    value={urlInput}
+                    onChange={(e) => setUrlInput(e.target.value)}
+                    disabled={isProcessing}
+                    className="flex-1 bg-ground border border-hairline px-3 py-2 text-xs text-ink focus:outline-none focus:border-signal font-mono"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isProcessing || !urlInput.trim()}
+                    className="pill-button pill-primary h-9 px-4 text-xs font-bold flex items-center gap-1.5 shrink-0"
+                  >
+                    {isProcessing ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Link2 className="w-3.5 h-3.5" />
+                    )}
+                    <span>Vincular</span>
+                  </button>
+                </div>
+              </form>
+            </TabsPanel>
 
-          {/* TAB 3: ARCHIVO LOCAL */}
-          {activeTab === 'file' && (
-            <div className="space-y-3 py-1">
+            {/* TAB 3: ARCHIVO LOCAL */}
+            <TabsPanel value="file" className="space-y-3 py-1">
               <div className="text-xs space-y-1">
                 <span className="font-bold text-ink block">Cargar Archivo de tu Dispositivo</span>
                 <p className="text-[11px] text-ink-muted">
@@ -379,58 +374,58 @@ export const AudioSourceModal: React.FC<AudioSourceModalProps> = ({
                 </span>
                 <span className="text-[10px] text-ink-muted">MP3, WAV, M4A, FLAC, OGG</span>
               </button>
-            </div>
-          )}
+            </TabsPanel>
 
-          {/* TAB 4: COMPENSACIÓN / DESFASE TEMPORAL GLOBAL */}
-          {activeTab === 'offset' && (
-            <div className="space-y-3 py-1">
-              <div className="text-xs space-y-1">
-                <span className="font-bold text-ink block">Compensar Desfase Temporal en Letras</span>
-                <p className="text-[11px] text-ink-muted">
-                  Si el nuevo audio empieza segundos antes o después que el anterior, desplaza todas las marcas de tiempo simultáneamente.
-                </p>
-              </div>
+            {/* TAB 4: COMPENSACIÓN / DESFASE TEMPORAL GLOBAL */}
+            {hasLyrics && (
+              <TabsPanel value="offset" className="space-y-3 py-1">
+                <div className="text-xs space-y-1">
+                  <span className="font-bold text-ink block">Compensar Desfase Temporal en Letras</span>
+                  <p className="text-[11px] text-ink-muted">
+                    Si el nuevo audio empieza segundos antes o después que el anterior, desplaza todas las marcas de tiempo simultáneamente.
+                  </p>
+                </div>
 
-              {/* Botones rápidos de ajuste */}
-              <div className="grid grid-cols-6 gap-1 pt-1">
-                {[-2.0, -1.0, -0.5, 0.5, 1.0, 2.0].map((s) => (
+                {/* Botones rápidos de ajuste */}
+                <div className="grid grid-cols-6 gap-1 pt-1">
+                  {[-2.0, -1.0, -0.5, 0.5, 1.0, 2.0].map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => handleApplyOffset(s)}
+                      className="pill-button pill-secondary h-7 text-[10px] font-mono hover:border-signal"
+                    >
+                      {s > 0 ? `+${s}s` : `${s}s`}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Input personalizado */}
+                <div className="flex items-center gap-2 pt-1">
+                  <span className="text-[11px] text-ink-muted shrink-0">Personalizado:</span>
+                  <input
+                    type="number"
+                    step="0.1"
+                    value={customOffset}
+                    onChange={(e) => setCustomOffset(e.target.value)}
+                    className="w-24 bg-ground border border-hairline px-2 py-1 text-xs text-ink font-mono"
+                  />
+                  <span className="text-[11px] text-ink-muted">segundos</span>
                   <button
-                    key={s}
                     type="button"
-                    onClick={() => handleApplyOffset(s)}
-                    className="pill-button pill-secondary h-7 text-[10px] font-mono hover:border-signal"
+                    onClick={() => {
+                      const parsed = parseFloat(customOffset);
+                      if (!isNaN(parsed) && parsed !== 0) handleApplyOffset(parsed);
+                    }}
+                    className="pill-button pill-primary h-7 px-3 text-[10px] font-bold ml-auto"
                   >
-                    {s > 0 ? `+${s}s` : `${s}s`}
+                    Aplicar Desfase
                   </button>
-                ))}
-              </div>
-
-              {/* Input personalizado */}
-              <div className="flex items-center gap-2 pt-1">
-                <span className="text-[11px] text-ink-muted shrink-0">Personalizado:</span>
-                <input
-                  type="number"
-                  step="0.1"
-                  value={customOffset}
-                  onChange={(e) => setCustomOffset(e.target.value)}
-                  className="w-24 bg-ground border border-hairline px-2 py-1 text-xs text-ink font-mono"
-                />
-                <span className="text-[11px] text-ink-muted">segundos</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const parsed = parseFloat(customOffset);
-                    if (!isNaN(parsed) && parsed !== 0) handleApplyOffset(parsed);
-                  }}
-                  className="pill-button pill-primary h-7 px-3 text-[10px] font-bold ml-auto"
-                >
-                  Aplicar Desfase
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
+                </div>
+              </TabsPanel>
+            )}
+          </div>
+        </Tabs>
 
         {/* FEEDBACK DE ESTADO / ERROR */}
         {statusMsg && (
@@ -441,7 +436,7 @@ export const AudioSourceModal: React.FC<AudioSourceModalProps> = ({
         )}
 
         {errorMsg && (
-          <div className="p-2.5 bg-red-500/10 border border-red-500/30 text-xs text-red-600 flex items-center gap-2">
+          <div className="p-2.5 bg-danger/10 border border-danger/30 text-xs text-danger flex items-center gap-2">
             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
             <span>{errorMsg}</span>
           </div>
@@ -450,15 +445,11 @@ export const AudioSourceModal: React.FC<AudioSourceModalProps> = ({
         {/* FOOTER */}
         <div className="border-t border-hairline pt-3 flex items-center justify-between text-[11px] text-ink-muted">
           <span>Stardust Audio Pipeline</span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="pill-button pill-secondary h-7 px-3 text-[10px]"
-          >
+          <DialogClose className="pill-button pill-secondary h-7 px-3 text-[10px]">
             Cerrar
-          </button>
+          </DialogClose>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

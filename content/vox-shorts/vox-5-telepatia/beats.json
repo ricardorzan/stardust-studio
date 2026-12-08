@@ -1,0 +1,700 @@
+{
+  "id": "vox-5-telepatia",
+  "title": "Kali Uchis — telepatía",
+  "composition": "Vox5Telepatia",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 56.0
+  },
+  "voicePlan": "elevenlabs:hpp4J3VqNfWAUOO0d1Us",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Esta canción cambia de idioma en medio del mismo verso, y no es un adorno.",
+      "start": 0.25,
+      "end": 4.61,
+      "words": [
+        {
+          "w": "Esta",
+          "start": 0.25,
+          "end": 0.505
+        },
+        {
+          "w": "canción",
+          "start": 0.552,
+          "end": 0.923
+        },
+        {
+          "w": "cambia",
+          "start": 0.981,
+          "end": 1.237
+        },
+        {
+          "w": "de",
+          "start": 1.283,
+          "end": 1.341
+        },
+        {
+          "w": "idioma",
+          "start": 1.376,
+          "end": 1.736
+        },
+        {
+          "w": "en",
+          "start": 1.771,
+          "end": 1.817
+        },
+        {
+          "w": "medio",
+          "start": 1.887,
+          "end": 2.108
+        },
+        {
+          "w": "del",
+          "start": 2.142,
+          "end": 2.247
+        },
+        {
+          "w": "mismo",
+          "start": 2.305,
+          "end": 2.572
+        },
+        {
+          "w": "verso,",
+          "start": 2.618,
+          "end": 3.071
+        },
+        {
+          "w": "y",
+          "start": 3.28,
+          "end": 3.35
+        },
+        {
+          "w": "no",
+          "start": 3.443,
+          "end": 3.524
+        },
+        {
+          "w": "es",
+          "start": 3.57,
+          "end": 3.629
+        },
+        {
+          "w": "un",
+          "start": 3.698,
+          "end": 3.756
+        },
+        {
+          "w": "adorno.",
+          "start": 3.814,
+          "end": 4.615
+        }
+      ]
+    },
+    {
+      "beat": "sin-miedo",
+      "text": "En 2020, Kali Uchis lanzó telepatía dentro de Sin Miedo, un disco pensado para escucharse de madrugada. Lo brillante no es solo que mezcle inglés y español, sino para qué usa cada idioma.",
+      "start": 7.45,
+      "end": 19.94,
+      "words": [
+        {
+          "w": "En",
+          "start": 7.45,
+          "end": 7.601
+        },
+        {
+          "w": "2020,",
+          "start": 7.671,
+          "end": 8.437
+        },
+        {
+          "w": "Kali",
+          "start": 8.553,
+          "end": 8.832
+        },
+        {
+          "w": "Uchis",
+          "start": 8.913,
+          "end": 9.203
+        },
+        {
+          "w": "lanzó",
+          "start": 9.273,
+          "end": 9.551
+        },
+        {
+          "w": "telepatía",
+          "start": 9.609,
+          "end": 10.202
+        },
+        {
+          "w": "dentro",
+          "start": 10.26,
+          "end": 10.561
+        },
+        {
+          "w": "de",
+          "start": 10.62,
+          "end": 10.678
+        },
+        {
+          "w": "Sin",
+          "start": 10.724,
+          "end": 10.921
+        },
+        {
+          "w": "Miedo,",
+          "start": 10.979,
+          "end": 11.455
+        },
+        {
+          "w": "un",
+          "start": 11.63,
+          "end": 11.734
+        },
+        {
+          "w": "disco",
+          "start": 11.781,
+          "end": 12.024
+        },
+        {
+          "w": "pensado",
+          "start": 12.071,
+          "end": 12.477
+        },
+        {
+          "w": "para",
+          "start": 12.524,
+          "end": 12.674
+        },
+        {
+          "w": "escucharse",
+          "start": 12.698,
+          "end": 13.267
+        },
+        {
+          "w": "de",
+          "start": 13.313,
+          "end": 13.371
+        },
+        {
+          "w": "madrugada.",
+          "start": 13.418,
+          "end": 14.149
+        },
+        {
+          "w": "Lo",
+          "start": 14.474,
+          "end": 14.579
+        },
+        {
+          "w": "brillante",
+          "start": 14.602,
+          "end": 15.008
+        },
+        {
+          "w": "no",
+          "start": 15.066,
+          "end": 15.159
+        },
+        {
+          "w": "es",
+          "start": 15.205,
+          "end": 15.264
+        },
+        {
+          "w": "solo",
+          "start": 15.322,
+          "end": 15.647
+        },
+        {
+          "w": "que",
+          "start": 15.693,
+          "end": 15.774
+        },
+        {
+          "w": "mezcle",
+          "start": 15.856,
+          "end": 16.239
+        },
+        {
+          "w": "inglés",
+          "start": 16.274,
+          "end": 16.645
+        },
+        {
+          "w": "y",
+          "start": 16.715,
+          "end": 16.738
+        },
+        {
+          "w": "español,",
+          "start": 16.773,
+          "end": 17.493
+        },
+        {
+          "w": "sino",
+          "start": 17.644,
+          "end": 17.899
+        },
+        {
+          "w": "para",
+          "start": 17.945,
+          "end": 18.108
+        },
+        {
+          "w": "qué",
+          "start": 18.189,
+          "end": 18.329
+        },
+        {
+          "w": "usa",
+          "start": 18.445,
+          "end": 18.747
+        },
+        {
+          "w": "cada",
+          "start": 18.805,
+          "end": 19.048
+        },
+        {
+          "w": "idioma.",
+          "start": 19.083,
+          "end": 19.942
+        }
+      ]
+    },
+    {
+      "beat": "lyric-anatomy",
+      "text": "Cuando habla de distancia física, de vuelos y de kilómetros, canta en inglés: You know I'm just a flight away. Pero justo en la línea siguiente cruza al español para volver a la piel y a la mente. Escucha ese salto.",
+      "start": 20.2,
+      "end": 33.94,
+      "words": [
+        {
+          "w": "Cuando",
+          "start": 20.2,
+          "end": 20.525
+        },
+        {
+          "w": "habla",
+          "start": 20.572,
+          "end": 20.769
+        },
+        {
+          "w": "de",
+          "start": 20.815,
+          "end": 20.873
+        },
+        {
+          "w": "distancia",
+          "start": 20.92,
+          "end": 21.396
+        },
+        {
+          "w": "física,",
+          "start": 21.454,
+          "end": 22.092
+        },
+        {
+          "w": "de",
+          "start": 22.174,
+          "end": 22.278
+        },
+        {
+          "w": "vuelos",
+          "start": 22.325,
+          "end": 22.882
+        },
+        {
+          "w": "y",
+          "start": 22.952,
+          "end": 22.986
+        },
+        {
+          "w": "de",
+          "start": 23.044,
+          "end": 23.102
+        },
+        {
+          "w": "kilómetros,",
+          "start": 23.137,
+          "end": 23.95
+        },
+        {
+          "w": "canta",
+          "start": 24.066,
+          "end": 24.368
+        },
+        {
+          "w": "en",
+          "start": 24.414,
+          "end": 24.472
+        },
+        {
+          "w": "inglés:",
+          "start": 24.542,
+          "end": 25.169
+        },
+        {
+          "w": "You",
+          "start": 25.378,
+          "end": 25.529
+        },
+        {
+          "w": "know",
+          "start": 25.575,
+          "end": 25.831
+        },
+        {
+          "w": "I'm",
+          "start": 25.924,
+          "end": 26.075
+        },
+        {
+          "w": "just",
+          "start": 26.144,
+          "end": 26.342
+        },
+        {
+          "w": "a",
+          "start": 26.377,
+          "end": 26.4
+        },
+        {
+          "w": "flight",
+          "start": 26.458,
+          "end": 26.736
+        },
+        {
+          "w": "away.",
+          "start": 26.771,
+          "end": 27.259
+        },
+        {
+          "w": "Pero",
+          "start": 27.503,
+          "end": 27.712
+        },
+        {
+          "w": "justo",
+          "start": 27.758,
+          "end": 28.06
+        },
+        {
+          "w": "en",
+          "start": 28.106,
+          "end": 28.153
+        },
+        {
+          "w": "la",
+          "start": 28.199,
+          "end": 28.257
+        },
+        {
+          "w": "línea",
+          "start": 28.304,
+          "end": 28.548
+        },
+        {
+          "w": "siguiente",
+          "start": 28.594,
+          "end": 29.082
+        },
+        {
+          "w": "cruza",
+          "start": 29.14,
+          "end": 29.488
+        },
+        {
+          "w": "al",
+          "start": 29.523,
+          "end": 29.604
+        },
+        {
+          "w": "español",
+          "start": 29.662,
+          "end": 30.127
+        },
+        {
+          "w": "para",
+          "start": 30.196,
+          "end": 30.347
+        },
+        {
+          "w": "volver",
+          "start": 30.382,
+          "end": 30.649
+        },
+        {
+          "w": "a",
+          "start": 30.695,
+          "end": 30.719
+        },
+        {
+          "w": "la",
+          "start": 30.753,
+          "end": 30.823
+        },
+        {
+          "w": "piel",
+          "start": 30.881,
+          "end": 31.218
+        },
+        {
+          "w": "y",
+          "start": 31.299,
+          "end": 31.322
+        },
+        {
+          "w": "a",
+          "start": 31.369,
+          "end": 31.392
+        },
+        {
+          "w": "la",
+          "start": 31.438,
+          "end": 31.508
+        },
+        {
+          "w": "mente.",
+          "start": 31.566,
+          "end": 32.123
+        },
+        {
+          "w": "Escucha",
+          "start": 32.367,
+          "end": 32.878
+        },
+        {
+          "w": "ese",
+          "start": 32.925,
+          "end": 33.075
+        },
+        {
+          "w": "salto.",
+          "start": 33.122,
+          "end": 33.946
+        }
+      ]
+    },
+    {
+      "beat": "intimacy-84bpm",
+      "text": "Ese cambio sin pausa refuerza el contraste: el inglés marca la distancia real y el español sostiene la intimidad nocturna sobre un pulso lento de ochenta y cuatro golpes por minuto.",
+      "start": 38.0,
+      "end": 49.93,
+      "words": [
+        {
+          "w": "Ese",
+          "start": 38.0,
+          "end": 38.279
+        },
+        {
+          "w": "cambio",
+          "start": 38.325,
+          "end": 38.627
+        },
+        {
+          "w": "sin",
+          "start": 38.673,
+          "end": 38.813
+        },
+        {
+          "w": "pausa",
+          "start": 38.871,
+          "end": 39.219
+        },
+        {
+          "w": "refuerza",
+          "start": 39.289,
+          "end": 39.765
+        },
+        {
+          "w": "el",
+          "start": 39.811,
+          "end": 39.881
+        },
+        {
+          "w": "contraste:",
+          "start": 39.95,
+          "end": 40.728
+        },
+        {
+          "w": "el",
+          "start": 41.007,
+          "end": 41.123
+        },
+        {
+          "w": "inglés",
+          "start": 41.193,
+          "end": 41.541
+        },
+        {
+          "w": "marca",
+          "start": 41.657,
+          "end": 41.947
+        },
+        {
+          "w": "la",
+          "start": 41.994,
+          "end": 42.052
+        },
+        {
+          "w": "distancia",
+          "start": 42.087,
+          "end": 42.586
+        },
+        {
+          "w": "real",
+          "start": 42.656,
+          "end": 43.016
+        },
+        {
+          "w": "y",
+          "start": 43.259,
+          "end": 43.341
+        },
+        {
+          "w": "el",
+          "start": 43.399,
+          "end": 43.468
+        },
+        {
+          "w": "español",
+          "start": 43.515,
+          "end": 43.979
+        },
+        {
+          "w": "sostiene",
+          "start": 44.049,
+          "end": 44.536
+        },
+        {
+          "w": "la",
+          "start": 44.583,
+          "end": 44.641
+        },
+        {
+          "w": "intimidad",
+          "start": 44.676,
+          "end": 45.187
+        },
+        {
+          "w": "nocturna",
+          "start": 45.245,
+          "end": 45.79
+        },
+        {
+          "w": "sobre",
+          "start": 45.848,
+          "end": 46.115
+        },
+        {
+          "w": "un",
+          "start": 46.185,
+          "end": 46.266
+        },
+        {
+          "w": "pulso",
+          "start": 46.336,
+          "end": 46.742
+        },
+        {
+          "w": "lento",
+          "start": 46.824,
+          "end": 47.183
+        },
+        {
+          "w": "de",
+          "start": 47.242,
+          "end": 47.3
+        },
+        {
+          "w": "ochenta",
+          "start": 47.346,
+          "end": 47.752
+        },
+        {
+          "w": "y",
+          "start": 47.787,
+          "end": 47.81
+        },
+        {
+          "w": "cuatro",
+          "start": 47.88,
+          "end": 48.24
+        },
+        {
+          "w": "golpes",
+          "start": 48.286,
+          "end": 48.658
+        },
+        {
+          "w": "por",
+          "start": 48.716,
+          "end": 48.844
+        },
+        {
+          "w": "minuto.",
+          "start": 48.89,
+          "end": 49.935
+        }
+      ]
+    },
+    {
+      "beat": "closing",
+      "text": "Dos idiomas, una misma noche y cero distancia mental.",
+      "start": 50.2,
+      "end": 53.81,
+      "words": [
+        {
+          "w": "Dos",
+          "start": 50.2,
+          "end": 50.467
+        },
+        {
+          "w": "idiomas,",
+          "start": 50.537,
+          "end": 51.175
+        },
+        {
+          "w": "una",
+          "start": 51.326,
+          "end": 51.489
+        },
+        {
+          "w": "misma",
+          "start": 51.535,
+          "end": 51.791
+        },
+        {
+          "w": "noche",
+          "start": 51.837,
+          "end": 52.15
+        },
+        {
+          "w": "y",
+          "start": 52.185,
+          "end": 52.22
+        },
+        {
+          "w": "cero",
+          "start": 52.278,
+          "end": 52.499
+        },
+        {
+          "w": "distancia",
+          "start": 52.545,
+          "end": 53.033
+        },
+        {
+          "w": "mental.",
+          "start": 53.068,
+          "end": 53.822
+        }
+      ]
+    }
+  ],
+  "voiceStatus": "elevenlabs:hpp4J3VqNfWAUOO0d1Us"
+}

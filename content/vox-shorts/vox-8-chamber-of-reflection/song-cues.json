@@ -1,0 +1,23 @@
+{
+  "audio": "media/projects/vox-8-chamber-of-reflection/song.mp3",
+  "duration_s": 231.72,
+  "model": "gemini-3.5-flash-lite",
+  "cues": {
+    "intro_synth_hook": {
+      "start": 6.8,
+      "end": 9.4,
+      "note": "Signature warped synth lead melody entering at 6.8s"
+    },
+    "born_again_verse": {
+      "start": 41.18,
+      "end": 46.18,
+      "born_again_ts": 44.88,
+      "note": "Getting ready for the day you're born again (Scribe-aligned 41.46-45.98, 0.28s lead-in)"
+    },
+    "instrumental_bed": {
+      "start": 60.0,
+      "end": 125.0,
+      "note": "Dreamy mid-tempo synth groove ideal for background bed"
+    }
+  }
+}

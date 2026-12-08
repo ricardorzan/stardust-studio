@@ -1,0 +1,607 @@
+{
+  "id": "vox-9-instant-crush",
+  "title": "Daft Punk ft. Julian Casablancas — Instant Crush",
+  "composition": "Vox9InstantCrush",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 53.0
+  },
+  "voicePlan": "elevenlabs:hpp4J3VqNfWAUOO0d1Us",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Instant Crush nació de una demo instrumental que Daft Punk tuvo guardada durante años antes de enseñársela al vocalista de The Strokes.",
+      "start": 0.25,
+      "end": 8.51,
+      "words": [
+        {
+          "w": "Instant",
+          "start": 0.25,
+          "end": 0.668
+        },
+        {
+          "w": "Crush",
+          "start": 0.714,
+          "end": 1.063
+        },
+        {
+          "w": "nació",
+          "start": 1.121,
+          "end": 1.434
+        },
+        {
+          "w": "de",
+          "start": 1.492,
+          "end": 1.55
+        },
+        {
+          "w": "una",
+          "start": 1.608,
+          "end": 1.783
+        },
+        {
+          "w": "demo",
+          "start": 1.864,
+          "end": 2.073
+        },
+        {
+          "w": "instrumental",
+          "start": 2.119,
+          "end": 2.793
+        },
+        {
+          "w": "que",
+          "start": 2.862,
+          "end": 2.944
+        },
+        {
+          "w": "Daft",
+          "start": 3.013,
+          "end": 3.315
+        },
+        {
+          "w": "Punk",
+          "start": 3.385,
+          "end": 3.675
+        },
+        {
+          "w": "tuvo",
+          "start": 3.733,
+          "end": 3.965
+        },
+        {
+          "w": "guardada",
+          "start": 4.012,
+          "end": 4.395
+        },
+        {
+          "w": "durante",
+          "start": 4.43,
+          "end": 4.801
+        },
+        {
+          "w": "años",
+          "start": 4.848,
+          "end": 5.289
+        },
+        {
+          "w": "antes",
+          "start": 5.37,
+          "end": 5.683
+        },
+        {
+          "w": "de",
+          "start": 5.707,
+          "end": 5.753
+        },
+        {
+          "w": "enseñársela",
+          "start": 5.8,
+          "end": 6.485
+        },
+        {
+          "w": "al",
+          "start": 6.508,
+          "end": 6.577
+        },
+        {
+          "w": "vocalista",
+          "start": 6.624,
+          "end": 7.158
+        },
+        {
+          "w": "de",
+          "start": 7.204,
+          "end": 7.274
+        },
+        {
+          "w": "The",
+          "start": 7.309,
+          "end": 7.39
+        },
+        {
+          "w": "Strokes.",
+          "start": 7.437,
+          "end": 8.516
+        }
+      ]
+    },
+    {
+      "beat": "demo-and-crush",
+      "text": "Esa base llevaba archivada desde 2010 hasta que el dúo francés invitó a Julian Casablancas al estudio para Random Access Memories. Al escucharla, escribió de golpe una historia sobre un flechazo que nunca se concreta por miedo a romper la ilusión.",
+      "start": 11.3,
+      "end": 27.55,
+      "words": [
+        {
+          "w": "Esa",
+          "start": 11.3,
+          "end": 11.602
+        },
+        {
+          "w": "base",
+          "start": 11.648,
+          "end": 11.95
+        },
+        {
+          "w": "llevaba",
+          "start": 11.973,
+          "end": 12.287
+        },
+        {
+          "w": "archivada",
+          "start": 12.31,
+          "end": 12.833
+        },
+        {
+          "w": "desde",
+          "start": 12.891,
+          "end": 13.076
+        },
+        {
+          "w": "2010",
+          "start": 13.158,
+          "end": 13.877
+        },
+        {
+          "w": "hasta",
+          "start": 14.086,
+          "end": 14.365
+        },
+        {
+          "w": "que",
+          "start": 14.411,
+          "end": 14.493
+        },
+        {
+          "w": "el",
+          "start": 14.528,
+          "end": 14.609
+        },
+        {
+          "w": "dúo",
+          "start": 14.679,
+          "end": 14.887
+        },
+        {
+          "w": "francés",
+          "start": 14.934,
+          "end": 15.456
+        },
+        {
+          "w": "invitó",
+          "start": 15.538,
+          "end": 15.944
+        },
+        {
+          "w": "a",
+          "start": 16.014,
+          "end": 16.037
+        },
+        {
+          "w": "Julian",
+          "start": 16.107,
+          "end": 16.466
+        },
+        {
+          "w": "Casablancas",
+          "start": 16.513,
+          "end": 17.244
+        },
+        {
+          "w": "al",
+          "start": 17.326,
+          "end": 17.442
+        },
+        {
+          "w": "estudio",
+          "start": 17.5,
+          "end": 17.941
+        },
+        {
+          "w": "para",
+          "start": 17.999,
+          "end": 18.185
+        },
+        {
+          "w": "Random",
+          "start": 18.301,
+          "end": 18.684
+        },
+        {
+          "w": "Access",
+          "start": 18.777,
+          "end": 19.148
+        },
+        {
+          "w": "Memories.",
+          "start": 19.23,
+          "end": 19.915
+        },
+        {
+          "w": "Al",
+          "start": 20.356,
+          "end": 20.495
+        },
+        {
+          "w": "escucharla,",
+          "start": 20.542,
+          "end": 21.308
+        },
+        {
+          "w": "escribió",
+          "start": 21.482,
+          "end": 21.923
+        },
+        {
+          "w": "de",
+          "start": 21.97,
+          "end": 22.028
+        },
+        {
+          "w": "golpe",
+          "start": 22.074,
+          "end": 22.341
+        },
+        {
+          "w": "una",
+          "start": 22.411,
+          "end": 22.55
+        },
+        {
+          "w": "historia",
+          "start": 22.573,
+          "end": 23.014
+        },
+        {
+          "w": "sobre",
+          "start": 23.061,
+          "end": 23.293
+        },
+        {
+          "w": "un",
+          "start": 23.363,
+          "end": 23.433
+        },
+        {
+          "w": "flechazo",
+          "start": 23.479,
+          "end": 23.99
+        },
+        {
+          "w": "que",
+          "start": 24.048,
+          "end": 24.141
+        },
+        {
+          "w": "nunca",
+          "start": 24.257,
+          "end": 24.617
+        },
+        {
+          "w": "se",
+          "start": 24.663,
+          "end": 24.744
+        },
+        {
+          "w": "concreta",
+          "start": 24.791,
+          "end": 25.279
+        },
+        {
+          "w": "por",
+          "start": 25.337,
+          "end": 25.488
+        },
+        {
+          "w": "miedo",
+          "start": 25.557,
+          "end": 25.836
+        },
+        {
+          "w": "a",
+          "start": 25.871,
+          "end": 25.894
+        },
+        {
+          "w": "romper",
+          "start": 25.929,
+          "end": 26.289
+        },
+        {
+          "w": "la",
+          "start": 26.358,
+          "end": 26.416
+        },
+        {
+          "w": "ilusión.",
+          "start": 26.451,
+          "end": 27.554
+        }
+      ]
+    },
+    {
+      "beat": "vocoder-prism",
+      "text": "Para cantar ese miedo, decidieron pasar su voz por un vocoder a propósito: no para esconderla, sino para que sonara frágil, vulnerable y distante al mismo tiempo. Escucha cómo se quiebra en el coro.",
+      "start": 27.8,
+      "end": 40.85,
+      "words": [
+        {
+          "w": "Para",
+          "start": 27.8,
+          "end": 28.044
+        },
+        {
+          "w": "cantar",
+          "start": 28.09,
+          "end": 28.38
+        },
+        {
+          "w": "ese",
+          "start": 28.427,
+          "end": 28.555
+        },
+        {
+          "w": "miedo,",
+          "start": 28.613,
+          "end": 28.926
+        },
+        {
+          "w": "decidieron",
+          "start": 28.949,
+          "end": 29.414
+        },
+        {
+          "w": "pasar",
+          "start": 29.46,
+          "end": 29.75
+        },
+        {
+          "w": "su",
+          "start": 29.809,
+          "end": 29.901
+        },
+        {
+          "w": "voz",
+          "start": 29.959,
+          "end": 30.157
+        },
+        {
+          "w": "por",
+          "start": 30.226,
+          "end": 30.354
+        },
+        {
+          "w": "un",
+          "start": 30.424,
+          "end": 30.494
+        },
+        {
+          "w": "vocoder",
+          "start": 30.528,
+          "end": 30.981
+        },
+        {
+          "w": "a",
+          "start": 31.028,
+          "end": 31.051
+        },
+        {
+          "w": "propósito:",
+          "start": 31.086,
+          "end": 32.003
+        },
+        {
+          "w": "no",
+          "start": 32.386,
+          "end": 32.49
+        },
+        {
+          "w": "para",
+          "start": 32.537,
+          "end": 32.676
+        },
+        {
+          "w": "esconderla,",
+          "start": 32.699,
+          "end": 33.524
+        },
+        {
+          "w": "sino",
+          "start": 33.651,
+          "end": 33.884
+        },
+        {
+          "w": "para",
+          "start": 33.93,
+          "end": 34.069
+        },
+        {
+          "w": "que",
+          "start": 34.116,
+          "end": 34.185
+        },
+        {
+          "w": "sonara",
+          "start": 34.244,
+          "end": 34.592
+        },
+        {
+          "w": "frágil,",
+          "start": 34.685,
+          "end": 35.416
+        },
+        {
+          "w": "vulnerable",
+          "start": 35.509,
+          "end": 36.229
+        },
+        {
+          "w": "y",
+          "start": 36.287,
+          "end": 36.322
+        },
+        {
+          "w": "distante",
+          "start": 36.38,
+          "end": 36.925
+        },
+        {
+          "w": "al",
+          "start": 36.949,
+          "end": 37.018
+        },
+        {
+          "w": "mismo",
+          "start": 37.076,
+          "end": 37.378
+        },
+        {
+          "w": "tiempo.",
+          "start": 37.425,
+          "end": 38.04
+        },
+        {
+          "w": "Escucha",
+          "start": 38.481,
+          "end": 38.946
+        },
+        {
+          "w": "cómo",
+          "start": 38.992,
+          "end": 39.178
+        },
+        {
+          "w": "se",
+          "start": 39.236,
+          "end": 39.305
+        },
+        {
+          "w": "quiebra",
+          "start": 39.364,
+          "end": 39.677
+        },
+        {
+          "w": "en",
+          "start": 39.723,
+          "end": 39.781
+        },
+        {
+          "w": "el",
+          "start": 39.84,
+          "end": 39.921
+        },
+        {
+          "w": "coro.",
+          "start": 39.99,
+          "end": 40.85
+        }
+      ]
+    },
+    {
+      "beat": "closing",
+      "text": "Una demo olvidada, un amor sin tocar y la voz robótica más humana del pop.",
+      "start": 45.95,
+      "end": 50.72,
+      "words": [
+        {
+          "w": "Una",
+          "start": 45.95,
+          "end": 46.159
+        },
+        {
+          "w": "demo",
+          "start": 46.205,
+          "end": 46.403
+        },
+        {
+          "w": "olvidada,",
+          "start": 46.438,
+          "end": 47.181
+        },
+        {
+          "w": "un",
+          "start": 47.332,
+          "end": 47.448
+        },
+        {
+          "w": "amor",
+          "start": 47.494,
+          "end": 47.703
+        },
+        {
+          "w": "sin",
+          "start": 47.761,
+          "end": 47.889
+        },
+        {
+          "w": "tocar",
+          "start": 47.935,
+          "end": 48.318
+        },
+        {
+          "w": "y",
+          "start": 48.388,
+          "end": 48.423
+        },
+        {
+          "w": "la",
+          "start": 48.504,
+          "end": 48.574
+        },
+        {
+          "w": "voz",
+          "start": 48.62,
+          "end": 48.771
+        },
+        {
+          "w": "robótica",
+          "start": 48.841,
+          "end": 49.329
+        },
+        {
+          "w": "más",
+          "start": 49.387,
+          "end": 49.549
+        },
+        {
+          "w": "humana",
+          "start": 49.607,
+          "end": 49.897
+        },
+        {
+          "w": "del",
+          "start": 49.944,
+          "end": 50.06
+        },
+        {
+          "w": "pop.",
+          "start": 50.13,
+          "end": 50.733
+        }
+      ]
+    }
+  ],
+  "voiceStatus": "elevenlabs:hpp4J3VqNfWAUOO0d1Us"
+}

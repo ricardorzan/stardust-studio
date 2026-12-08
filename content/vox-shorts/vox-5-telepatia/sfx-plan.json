@@ -1,0 +1,24 @@
+{
+  "master": "remotion/out/Vox5Telepatia-voiced.mp4",
+  "master_fps": 30,
+  "catalog": "media/library/sfx/catalog.json",
+  "render": {
+    "preview": "remotion/out/Vox5Telepatia-voiced.mp4",
+    "out": "vox-shorts/vox-5-telepatia/output/vox-5-sfx.mp4",
+    "end_s": 56.0,
+    "duck": true
+  },
+  "note": "Subtle nocturnal editorial SFX (-11 to -14 dB, zero SFX during Swell #1 4.70-7.36s or Swell #2 34.05-37.85s).",
+  "events": [
+    { "at_s": 7.35, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "sin-miedo", "cue": "Transition into Sin Miedo nocturnal window scene (f221)" },
+    { "at_s": 9.50, "sfx_id": "pop-reveal", "gain_db": -12, "optional": true, "shot": "sin-miedo", "cue": "Dual language badge enters on 'telepatía' (f285)" },
+    { "at_s": 15.86, "sfx_id": "pencil-scribble", "gain_db": -12, "shot": "sin-miedo", "cue": "SketchArrow draws on 'mezcle inglés y español' (f476)" },
+    { "at_s": 20.12, "sfx_id": "whoosh-wind", "gain_db": -14, "shot": "lyric-anatomy", "cue": "Transition into AnnotatedLyricNotebook (f603)" },
+    { "at_s": 26.46, "sfx_id": "impact-soft", "gain_db": -11, "shot": "lyric-anatomy", "cue": "Amber underline lands on 'flight away' (f794)" },
+    { "at_s": 29.14, "sfx_id": "pop-reveal", "gain_db": -12, "optional": true, "shot": "lyric-anatomy", "cue": "Spanish marginalia card lands on 'cruza al español' (f874)" },
+    { "at_s": 37.90, "sfx_id": "whoosh-wind", "gain_db": -14, "shot": "intimacy-84bpm", "cue": "Transition into 84 BPM moon bedroom scene (f1137)" },
+    { "at_s": 39.95, "sfx_id": "ui-click-soft", "gain_db": -11, "shot": "intimacy-84bpm", "cue": "Contrast bar enters on 'contraste' (f1199)" },
+    { "at_s": 50.08, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "closing", "cue": "Transition back to HeroCoverCard closing loop (f1502)" },
+    { "at_s": 52.55, "sfx_id": "chime-reward", "gain_db": -13, "optional": true, "shot": "closing", "cue": "Warm chime on 'distancia mental'" }
+  ]
+}

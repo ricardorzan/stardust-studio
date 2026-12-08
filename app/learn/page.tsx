@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, Suspense } from 'react';
-import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowLeft, Loader2, Sparkles, Disc3 } from 'lucide-react';
+import { ArrowLeft, Loader2 } from 'lucide-react';
+import { AppTopBar } from '@/components/AppTopBar';
+import { notify } from '@/lib/toaster';
 import { GrammarCategory, SongLearnAnalysis, TokenAnnotation } from '@/types/learn';
 import { GeniusTrackItem } from '@/lib/geniusClient';
 import { LearnPromptBar } from '@/components/learn/LearnPromptBar';
@@ -84,7 +85,7 @@ function LearnContent() {
       } catch (err: unknown) {
         console.error('Error al analizar canción:', err);
         const e = err as Error;
-        alert(e.message || 'Error al conectar con el servicio lingüístico.');
+        notify.error(e.message || 'Error al conectar con el servicio lingüístico.');
         // Revert URL to clean prompt on error
         router.push('/learn');
       } finally {
@@ -192,53 +193,29 @@ function LearnContent() {
         </div>
       )}
 
-      {/* 2. Top Header Navigation (No Studio button, clean Landing link and back button) */}
-      <header className="sticky top-0 z-40 bg-ground/90 backdrop-blur-md hairline-b h-16 px-4 sm:px-10 flex items-center justify-between transition-colors">
-        <div className="flex items-center gap-4 sm:gap-6">
-          <Link
-            href="/"
-            className="font-display text-[16px] font-extrabold tracking-[-0.04em] text-ink flex items-baseline hover:opacity-80 transition-opacity"
-            title="Volver a la página principal"
-          >
-            <span>STARDUST</span>
-            <span className="text-signal text-[18px] leading-none ml-[1px]">.</span>
-          </Link>
-
-          <div className="hidden sm:flex items-center gap-2 border-l border-hairline pl-4 text-xs">
-            <span className="pill-button px-2.5 py-0.5 bg-ground-dimmer text-ink border border-hairline flex items-center gap-1.5 font-mono text-[10px] tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 bg-signal" />
-              <span>STARDUST.LEARN</span>
-            </span>
-            <span className="font-mono-meta text-ink-muted text-[10px]">
-              [ESTUDIO LINGÜÍSTICO]
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2.5 text-xs font-mono">
-          {analysis && (
+      {/* 2. Top Header Navigation */}
+      <AppTopBar
+        surface="LEARN"
+        leftSlot={
+          <span className="hidden md:inline-flex font-mono-meta text-ink-muted text-[10px] border-l border-hairline pl-3">
+            [ESTUDIO LINGÜÍSTICO]
+          </span>
+        }
+        rightSlot={
+          analysis ? (
             <button
               type="button"
               onClick={handleResetToSearch}
               className="pill-button px-3 py-1.5 bg-ground hover:bg-ground-dimmer border border-hairline text-ink flex items-center gap-1.5 transition-colors font-mono text-[11px] cursor-pointer"
               title="Buscar otra canción para estudiar"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">BUSCAR OTRA CANCIÓN</span>
               <span className="sm:hidden">BUSCAR</span>
             </button>
-          )}
-
-          <Link
-            href="/"
-            className="pill-button px-3.5 py-1.5 bg-ground hover:bg-ground-dimmer border border-hairline text-ink flex items-center gap-1.5 transition-colors font-mono text-[11px]"
-            title="Regresar a la página de inicio"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>INICIO</span>
-          </Link>
-        </div>
-      </header>
+          ) : null
+        }
+      />
 
       {/* 3. Main Experience: Prompt State or Lyric Study Canvas */}
       <div className="flex-1 flex flex-col relative">

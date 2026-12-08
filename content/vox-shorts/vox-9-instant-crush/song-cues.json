@@ -1,0 +1,23 @@
+{
+  "audio": "media/projects/vox-9-instant-crush/song.mp3",
+  "duration_s": 339.77,
+  "model": "elevenlabs:scribe_v1",
+  "cues": {
+    "intro_synth_pulse": {
+      "start": 3.23,
+      "end": 5.83,
+      "note": "Clean nostalgic opening synth/guitar chord pulse right after 3.0s video intro silence"
+    },
+    "chorus_alone_again": {
+      "start": 90.8,
+      "end": 95.7,
+      "second_line_ts": 93.3,
+      "note": "Verified Chorus 1A ('And we will never be alone again / Cause it doesnt happen every day') aligned via Scribe v1 (91.060..95.220s + 0.26s lead-in)"
+    },
+    "instrumental_bed": {
+      "start": 62.0,
+      "end": 121.0,
+      "note": "Dreamy instrumental verse and buildup section ideal for background bed"
+    }
+  }
+}

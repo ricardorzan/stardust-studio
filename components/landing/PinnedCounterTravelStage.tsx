@@ -82,29 +82,29 @@ export const PinnedCounterTravelStage: React.FC = () => {
           >
             <defs>
               <radialGradient id="rotorRadial" cx="48%" cy="46%" r="52%">
-                <stop offset="0%" stopColor="var(--ground)" />
-                <stop offset="35%" stopColor="var(--ground-dimmer)" />
-                <stop offset="68%" stopColor="var(--ink-muted)" />
-                <stop offset="92%" stopColor="var(--ink-secondary)" />
-                <stop offset="100%" stopColor="var(--ink)" />
+                <stop offset="0%" stopColor="var(--ground-deep)" />
+                <stop offset="40%" stopColor="var(--ground)" />
+                <stop offset="72%" stopColor="var(--ground-dimmer)" />
+                <stop offset="94%" stopColor="var(--hairline)" />
+                <stop offset="100%" stopColor="var(--ink-muted)" />
               </radialGradient>
 
               <linearGradient id="rotorSheen" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="var(--ground)" stopOpacity="0.8" />
-                <stop offset="50%" stopColor="var(--ink-secondary)" stopOpacity="0.3" />
-                <stop offset="100%" stopColor="var(--ground)" stopOpacity="0.8" />
+                <stop offset="0%" stopColor="var(--signal-accent)" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="var(--signal-accent-lift)" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="var(--signal-accent)" stopOpacity="0.9" />
               </linearGradient>
             </defs>
 
-            <circle cx="300" cy="300" r="280" fill="url(#rotorRadial)" stroke="var(--ink)" strokeWidth="2" />
+            <circle cx="300" cy="300" r="280" fill="url(#rotorRadial)" stroke="var(--hairline)" strokeWidth="2" />
             
             {Array.from({ length: 72 }).map((_, i) => {
               const angle = (i * 360) / 72;
               const rad = (angle * Math.PI) / 180;
-              const x1 = 300 + 265 * Math.cos(rad);
-              const y1 = 300 + 265 * Math.sin(rad);
-              const x2 = 300 + 276 * Math.cos(rad);
-              const y2 = 300 + 276 * Math.sin(rad);
+              const x1 = Number((300 + 265 * Math.cos(rad)).toFixed(2));
+              const y1 = Number((300 + 265 * Math.sin(rad)).toFixed(2));
+              const x2 = Number((300 + 276 * Math.cos(rad)).toFixed(2));
+              const y2 = Number((300 + 276 * Math.sin(rad)).toFixed(2));
               return (
                 <line
                   key={i}
@@ -112,24 +112,24 @@ export const PinnedCounterTravelStage: React.FC = () => {
                   y1={y1}
                   x2={x2}
                   y2={y2}
-                  stroke="var(--ink)"
+                  stroke="var(--ink-secondary)"
                   strokeWidth={i % 4 === 0 ? '3' : '1.5'}
                 />
               );
             })}
 
-            <circle cx="300" cy="300" r="240" fill="none" stroke="var(--ink-secondary)" strokeWidth="1" />
-            <circle cx="300" cy="300" r="220" fill="none" stroke="var(--ink-muted)" strokeWidth="1.5" />
-            <circle cx="300" cy="300" r="190" fill="none" stroke="var(--ink-secondary)" strokeWidth="0.75" />
-            <circle cx="300" cy="300" r="150" fill="none" stroke="var(--ink-muted)" strokeWidth="1" />
-            <circle cx="300" cy="300" r="110" fill="none" stroke="var(--ink-secondary)" strokeWidth="2" />
+            <circle cx="300" cy="300" r="240" fill="none" stroke="var(--hairline)" strokeWidth="1" />
+            <circle cx="300" cy="300" r="220" fill="none" stroke="var(--ink-muted)" strokeOpacity="0.35" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="190" fill="none" stroke="var(--hairline)" strokeWidth="0.75" />
+            <circle cx="300" cy="300" r="150" fill="none" stroke="var(--ink-muted)" strokeOpacity="0.35" strokeWidth="1" />
+            <circle cx="300" cy="300" r="110" fill="none" stroke="var(--hairline)" strokeWidth="2" />
 
-            <circle cx="300" cy="300" r="85" fill="var(--ink)" stroke="var(--hairline-dark)" strokeWidth="1" />
-            <circle cx="300" cy="300" r="60" fill="url(#rotorSheen)" stroke="var(--ink)" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="85" fill="var(--signal-accent)" stroke="var(--hairline)" strokeWidth="2" />
+            <circle cx="300" cy="300" r="60" fill="url(#rotorSheen)" stroke="var(--ground)" strokeWidth="1.5" />
 
-            <circle cx="300" cy="300" r="26" fill="var(--ink)" />
-            <circle cx="300" cy="300" r="14" fill="var(--ground-dimmer)" stroke="var(--ink)" strokeWidth="1" />
-            <circle cx="300" cy="300" r="4" fill="var(--ink)" />
+            <circle cx="300" cy="300" r="26" fill="var(--ground)" />
+            <circle cx="300" cy="300" r="14" fill="var(--ground-dimmer)" stroke="var(--signal-accent)" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="4" fill="var(--signal-accent)" />
 
             <line x1="300" y1="300" x2="300" y2="40" stroke="var(--signal-accent)" strokeWidth="3" strokeLinecap="square" />
             <circle cx="300" cy="40" r="4" fill="var(--signal-accent)" />

@@ -1,0 +1,26 @@
+{
+  "audio": "media/projects/vox-11-creep/song.mp3",
+  "duration_s": 237.0,
+  "model": "elevenlabs:scribe_v1",
+  "cues": {
+    "chorus_chug_swell": {
+      "start": 58.4,
+      "chug1_ts": 58.95,
+      "chug2_ts": 59.25,
+      "end": 63.6,
+      "lines": [
+        {
+          "text": "But I'm a creep.",
+          "start": 60.12,
+          "end": 61.72
+        }
+      ],
+      "note": "5.20s swell: quiet verse tail (0.55s) -> CHUG #1 (58.95s) -> CHUG #2 (59.25s) -> 'But I'm a creep.' chorus explosion (60.12..61.72s) + guitar ring-out"
+    },
+    "instrumental_bed": {
+      "start": 0.5,
+      "end": 56.5,
+      "note": "56s clean iconic G-B-C-Cm verse arpeggio suited for ducked -15 dB background"
+    }
+  }
+}

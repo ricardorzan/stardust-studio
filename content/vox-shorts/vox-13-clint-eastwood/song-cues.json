@@ -1,0 +1,30 @@
+{
+  "audio": "media/projects/vox-13-clint-eastwood/song.mp3",
+  "model": "elevenlabs:scribe_v1",
+  "cues": {
+    "chorus_swell": {
+      "start": 29.5,
+      "end": 35.95,
+      "lines": [
+        {
+          "text": "I ain't happy, I'm feeling glad.",
+          "es": "No estoy feliz, me siento bien.",
+          "start": 30.14,
+          "end": 32.86
+        },
+        {
+          "text": "I got sunshine in a bag.",
+          "es": "Traigo luz de sol en una bolsa.",
+          "start": 32.92,
+          "end": 35.88
+        }
+      ],
+      "note": "6.45s chorus swell (0.64s lead-in -> 'I ain't happy, I'm feeling glad. I got sunshine in a bag.')"
+    },
+    "instrumental_bed": {
+      "start": 10.0,
+      "end": 29.2,
+      "note": "Iconic Omnichord Rock 1 beat + melodica intro groove suited for ducked background bed"
+    }
+  }
+}

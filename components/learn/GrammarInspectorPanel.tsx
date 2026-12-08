@@ -1,6 +1,14 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import {
+  Drawer,
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+} from '@ui-sdk/react/drawer';
 import { Volume2, X, BookOpen, Sparkles, ArrowRight, CornerDownLeft } from 'lucide-react';
 import { GrammarCategory, TokenAnnotation } from '@/types/learn';
 
@@ -50,8 +58,9 @@ export const GrammarInspectorPanel: React.FC<GrammarInspectorPanelProps> = ({
   onClose,
   isMobileDrawer = false,
 }) => {
-  // Global Escape key listener to dismiss inspector
+  // Desktop Escape key listener for non-modal docked panel (Drawer handles Escape natively on mobile)
   useEffect(() => {
+    if (isMobileDrawer || !token) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -59,7 +68,7 @@ export const GrammarInspectorPanel: React.FC<GrammarInspectorPanelProps> = ({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [isMobileDrawer, token, onClose]);
 
   const handleSpeak = (text: string) => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -70,16 +79,6 @@ export const GrammarInspectorPanel: React.FC<GrammarInspectorPanelProps> = ({
       window.speechSynthesis.speak(utterance);
     }
   };
-
-  const handleClose = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    onClose();
-  };
-
-  // If on mobile and no token selected, do not render drawer
-  if (isMobileDrawer && !token) {
-    return null;
-  }
 
   // Standby State on Desktop when no token is clicked
   if (!token && !isMobileDrawer) {
@@ -109,12 +108,12 @@ export const GrammarInspectorPanel: React.FC<GrammarInspectorPanelProps> = ({
               <span className="text-ink-muted text-[10px]">Pasado irregular</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-ink">[V.PHR] Línea discontinua</span>
-              <span className="text-ink-muted text-[10px]">Phrasal verbs</span>
+              <span className="font-semibold text-signal-lift">[V.PHR] Trazo teal señal</span>
+              <span className="text-ink-muted text-[10px]">Phrasal verbs / Idioms</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-signal">[MOD.CND] Trazo azul señal</span>
-              <span className="text-ink-muted text-[10px]">Condicionales</span>
+              <span className="font-semibold text-signal">[MOD.CND] Trazo dorado estelar</span>
+              <span className="text-ink-muted text-[10px]">Condicionales / Modals</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="font-semibold text-ink">[SLG.CTR] Línea punteada</span>
@@ -131,20 +130,10 @@ export const GrammarInspectorPanel: React.FC<GrammarInspectorPanelProps> = ({
     );
   }
 
-  if (!token) return null;
+  const categoryMeta = token?.category ? CATEGORY_LABELS[token.category] : null;
 
-  const categoryMeta = token.category ? CATEGORY_LABELS[token.category] : null;
-
-  return (
-    <div
-      role="region"
-      aria-label="Inspector Lingüístico"
-      className={`bg-ground text-ink font-mono flex flex-col justify-between transition-all ${
-        isMobileDrawer
-          ? 'fixed inset-x-0 bottom-16 z-50 hairline-t border-t-2 border-ink p-5 max-h-[75vh] overflow-y-auto shadow-none'
-          : 'p-5 sm:p-6 h-full min-h-[500px]'
-      }`}
-    >
+  const renderInspectorBody = (activeToken: TokenAnnotation, closeTrigger: React.ReactNode) => (
+    <>
       <div>
         {/* Header: Compact Category Badge & Fixed Shrink-0 Close Button */}
         <div className="flex items-center justify-between gap-2 pb-3.5 hairline-b mb-5 min-w-0">
@@ -161,36 +150,27 @@ export const GrammarInspectorPanel: React.FC<GrammarInspectorPanelProps> = ({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={handleClose}
-            className="shrink-0 pill-button px-2.5 py-1 bg-ground hover:bg-ground-dimmer border border-hairline text-ink font-mono text-[10px] uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors"
-            title="Cerrar anotación (Esc)"
-          >
-            <span>CERRAR</span>
-            <span className="text-ink-muted hidden sm:inline">[ESC]</span>
-            <X className="w-3.5 h-3.5" />
-          </button>
+          {closeTrigger}
         </div>
 
         {/* Poster Word & Phonetics */}
         <div className="mb-6">
           <div className="flex items-center gap-3">
             <h2 className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.045em] text-ink leading-[0.88]">
-              {token.text.trim()}
+              {activeToken.text.trim()}
             </h2>
             <button
               type="button"
-              onClick={() => handleSpeak(token.lemma || token.text)}
+              onClick={() => handleSpeak(activeToken.lemma || activeToken.text)}
               title="Escuchar pronunciación nativa"
               className="p-2 hover:bg-ground-dimmer text-ink hover:text-signal transition-colors border border-hairline cursor-pointer"
             >
               <Volume2 className="w-4 h-4 text-signal" />
             </button>
           </div>
-          {token.phonetic && (
+          {activeToken.phonetic && (
             <p className="font-mono text-xs text-ink-muted tracking-wider mt-2">
-              FONÉTICA: <span className="text-ink font-mono-data font-semibold">{token.phonetic}</span>
+              FONÉTICA: <span className="text-ink font-mono-data font-semibold">{activeToken.phonetic}</span>
             </p>
           )}
         </div>
@@ -198,40 +178,40 @@ export const GrammarInspectorPanel: React.FC<GrammarInspectorPanelProps> = ({
         {/* Detailed Linguistic Metadata */}
         <div className="space-y-4">
           {/* Base Lemma Form */}
-          {token.lemma && (
+          {activeToken.lemma && (
             <div className="flex items-baseline justify-between py-2 hairline-b text-xs">
               <span className="font-mono-meta text-ink-muted text-[10px]">
                 FORMA BASE (INFINITIVO):
               </span>
               <span className="text-ink font-bold font-mono text-sm">
                 <span className="text-signal mr-1">to</span>
-                {token.lemma}
+                {activeToken.lemma}
               </span>
             </div>
           )}
 
           {/* Contextual Meaning */}
-          {token.meaningEs && (
+          {activeToken.meaningEs && (
             <div className="p-4 bg-ground-dimmer border border-hairline">
               <div className="font-mono-meta text-ink-muted text-[10px] mb-1.5 flex items-center gap-1.5">
                 <CornerDownLeft className="w-3 h-3 text-signal" />
                 <span>SIGNIFICADO EN ESTA CANCIÓN</span>
               </div>
               <div className="text-ink font-mono text-sm font-bold leading-snug">
-                &ldquo;{token.meaningEs}&rdquo;
+                &ldquo;{activeToken.meaningEs}&rdquo;
               </div>
             </div>
           )}
 
           {/* Didactic Grammatical Explanation */}
-          {token.explanation && (
+          {activeToken.explanation && (
             <div className="p-4 bg-ground border border-hairline space-y-1.5">
               <div className="font-mono-meta text-signal text-[10px] flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>[REGLA & NOTA DIDÁCTICA]</span>
               </div>
               <p className="font-mono text-xs text-ink-secondary leading-relaxed">
-                {token.explanation}
+                {activeToken.explanation}
               </p>
             </div>
           )}
@@ -247,13 +227,74 @@ export const GrammarInspectorPanel: React.FC<GrammarInspectorPanelProps> = ({
 
         <button
           type="button"
-          onClick={() => handleSpeak(`${token.text}. ${token.lemma || ''}`)}
-          className="pill-button px-3.5 py-1.5 bg-ink text-ground hover:bg-[#222329] border border-ink font-mono text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+          onClick={() => handleSpeak(`${activeToken.text}. ${activeToken.lemma || ''}`)}
+          className="pill-button px-3.5 py-1.5 bg-signal text-ground hover:bg-signal-hover border border-signal font-mono font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
         >
           <span>PRACTICAR AUDIO</span>
           <ArrowRight className="w-3 h-3" />
         </button>
       </div>
+    </>
+  );
+
+  if (isMobileDrawer) {
+    return (
+      <Drawer
+        side="bottom"
+        open={Boolean(token)}
+        onOpenChange={(open) => {
+          if (!open) onClose();
+        }}
+      >
+        <DrawerBackdrop className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs transition-opacity data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
+        <DrawerContent className="relative w-full max-w-2xl mx-auto max-h-[80dvh] overflow-y-auto bg-ground text-ink hairline-t border-t-2 border-ink p-5 font-mono flex flex-col justify-between shadow-2xl outline-none">
+          <div className="mx-auto w-10 h-1 bg-hairline mb-3 shrink-0" aria-hidden="true" />
+          <DrawerTitle className="sr-only">
+            {token ? `Anotación lingüística: ${token.text.trim()}` : 'Inspector Lingüístico'}
+          </DrawerTitle>
+          <DrawerDescription className="sr-only">
+            Análisis gramatical, significado contextual y pronunciación de la palabra seleccionada.
+          </DrawerDescription>
+          {token &&
+            renderInspectorBody(
+              token,
+              <DrawerClose
+                className="shrink-0 pill-button px-2.5 py-1 bg-ground hover:bg-ground-dimmer border border-hairline text-ink font-mono text-[10px] uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors"
+                title="Cerrar anotación (Esc)"
+              >
+                <span>CERRAR</span>
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </DrawerClose>
+            )}
+        </DrawerContent>
+      </Drawer>
+    );
+  }
+
+  if (!token) return null;
+
+  return (
+    <div
+      role="region"
+      aria-label="Inspector Lingüístico"
+      className="bg-ground text-ink font-mono flex flex-col justify-between transition-all p-5 sm:p-6 h-full min-h-[500px]"
+    >
+      {renderInspectorBody(
+        token,
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onClose();
+          }}
+          className="shrink-0 pill-button px-2.5 py-1 bg-ground hover:bg-ground-dimmer border border-hairline text-ink font-mono text-[10px] uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors"
+          title="Cerrar anotación (Esc)"
+        >
+          <span>CERRAR</span>
+          <span className="text-ink-muted hidden sm:inline">[ESC]</span>
+          <X className="w-3.5 h-3.5" />
+        </button>
+      )}
     </div>
   );
 };

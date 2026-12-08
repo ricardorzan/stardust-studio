@@ -1,0 +1,30 @@
+{
+  "audio": "media/projects/vox-10-sweater-weather/song.mp3",
+  "duration_s": 240.04,
+  "model": "elevenlabs:scribe_v1",
+  "cues": {
+    "intro_guitar_riff": {
+      "start": 0.05,
+      "end": 2.85,
+      "note": "Clean opening electric guitar riff & groove from frame 0 of studio audio"
+    },
+    "tempo_drop_outro": {
+      "start": 186.9,
+      "drop_ts": 188.25,
+      "end": 191.7,
+      "lines": [
+        {
+          "text": "'Cause it's too cold",
+          "start": 188.58,
+          "end": 190.72
+        }
+      ],
+      "note": "Opción A (4.80s): fast bridge -> abrupt tempo brake at 188.25s -> half-time 'Cause it's too cold (188.58..190.72s) aligned via Scribe v1"
+    },
+    "instrumental_bed": {
+      "start": 105.0,
+      "end": 163.0,
+      "note": "Continuous 58s atmospheric guitar/groove bed suited for ducked -14.5 dB background"
+    }
+  }
+}

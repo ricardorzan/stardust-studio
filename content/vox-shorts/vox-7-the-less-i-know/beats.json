@@ -1,0 +1,690 @@
+{
+  "id": "vox-7-the-less-i-know",
+  "title": "Tame Impala — The Less I Know the Better",
+  "composition": "Vox7TheLessIKnow",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 53.0
+  },
+  "voicePlan": "elevenlabs:hpp4J3VqNfWAUOO0d1Us",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "El riff de bajo más famoso del indie moderno estuvo a punto de quedar fuera del disco porque a su creador le daba vergüenza.",
+      "start": 0.25,
+      "end": 7.63,
+      "words": [
+        {
+          "w": "El",
+          "start": 0.25,
+          "end": 0.401
+        },
+        {
+          "w": "riff",
+          "start": 0.482,
+          "end": 0.68
+        },
+        {
+          "w": "de",
+          "start": 0.749,
+          "end": 0.819
+        },
+        {
+          "w": "bajo",
+          "start": 0.865,
+          "end": 1.167
+        },
+        {
+          "w": "más",
+          "start": 1.237,
+          "end": 1.423
+        },
+        {
+          "w": "famoso",
+          "start": 1.492,
+          "end": 1.887
+        },
+        {
+          "w": "del",
+          "start": 1.945,
+          "end": 2.061
+        },
+        {
+          "w": "indie",
+          "start": 2.131,
+          "end": 2.305
+        },
+        {
+          "w": "moderno",
+          "start": 2.34,
+          "end": 2.874
+        },
+        {
+          "w": "estuvo",
+          "start": 3.048,
+          "end": 3.443
+        },
+        {
+          "w": "a",
+          "start": 3.478,
+          "end": 3.512
+        },
+        {
+          "w": "punto",
+          "start": 3.536,
+          "end": 3.826
+        },
+        {
+          "w": "de",
+          "start": 3.872,
+          "end": 3.93
+        },
+        {
+          "w": "quedar",
+          "start": 3.977,
+          "end": 4.209
+        },
+        {
+          "w": "fuera",
+          "start": 4.29,
+          "end": 4.557
+        },
+        {
+          "w": "del",
+          "start": 4.604,
+          "end": 4.72
+        },
+        {
+          "w": "disco",
+          "start": 4.778,
+          "end": 5.138
+        },
+        {
+          "w": "porque",
+          "start": 5.184,
+          "end": 5.451
+        },
+        {
+          "w": "a",
+          "start": 5.486,
+          "end": 5.509
+        },
+        {
+          "w": "su",
+          "start": 5.544,
+          "end": 5.66
+        },
+        {
+          "w": "creador",
+          "start": 5.695,
+          "end": 6.136
+        },
+        {
+          "w": "le",
+          "start": 6.206,
+          "end": 6.276
+        },
+        {
+          "w": "daba",
+          "start": 6.322,
+          "end": 6.508
+        },
+        {
+          "w": "vergüenza.",
+          "start": 6.543,
+          "end": 7.634
+        }
+      ]
+    },
+    {
+      "beat": "octave-riff",
+      "text": "Cuando Kevin Parker grabó The Less I Know the Better para Currents en 2015, pensó que sonaba demasiado disco y comercial. Ni siquiera era un bajo real: lo tocó con guitarra y un pedal de octava, y casi lo descarta del álbum.",
+      "start": 10.4,
+      "end": 23.63,
+      "words": [
+        {
+          "w": "Cuando",
+          "start": 10.4,
+          "end": 10.713
+        },
+        {
+          "w": "Kevin",
+          "start": 10.76,
+          "end": 10.98
+        },
+        {
+          "w": "Parker",
+          "start": 11.039,
+          "end": 11.352
+        },
+        {
+          "w": "grabó",
+          "start": 11.398,
+          "end": 11.677
+        },
+        {
+          "w": "The",
+          "start": 11.747,
+          "end": 11.816
+        },
+        {
+          "w": "Less",
+          "start": 11.886,
+          "end": 12.118
+        },
+        {
+          "w": "I",
+          "start": 12.188,
+          "end": 12.234
+        },
+        {
+          "w": "Know",
+          "start": 12.35,
+          "end": 12.49
+        },
+        {
+          "w": "the",
+          "start": 12.548,
+          "end": 12.618
+        },
+        {
+          "w": "Better",
+          "start": 12.676,
+          "end": 12.931
+        },
+        {
+          "w": "para",
+          "start": 12.989,
+          "end": 13.163
+        },
+        {
+          "w": "Currents",
+          "start": 13.233,
+          "end": 13.616
+        },
+        {
+          "w": "en",
+          "start": 13.662,
+          "end": 13.72
+        },
+        {
+          "w": "2015,",
+          "start": 13.79,
+          "end": 14.789
+        },
+        {
+          "w": "pensó",
+          "start": 14.916,
+          "end": 15.183
+        },
+        {
+          "w": "que",
+          "start": 15.23,
+          "end": 15.299
+        },
+        {
+          "w": "sonaba",
+          "start": 15.346,
+          "end": 15.659
+        },
+        {
+          "w": "demasiado",
+          "start": 15.694,
+          "end": 16.217
+        },
+        {
+          "w": "disco",
+          "start": 16.275,
+          "end": 16.565
+        },
+        {
+          "w": "y",
+          "start": 16.6,
+          "end": 16.623
+        },
+        {
+          "w": "comercial.",
+          "start": 16.658,
+          "end": 17.424
+        },
+        {
+          "w": "Ni",
+          "start": 17.703,
+          "end": 17.83
+        },
+        {
+          "w": "siquiera",
+          "start": 17.865,
+          "end": 18.214
+        },
+        {
+          "w": "era",
+          "start": 18.248,
+          "end": 18.376
+        },
+        {
+          "w": "un",
+          "start": 18.399,
+          "end": 18.446
+        },
+        {
+          "w": "bajo",
+          "start": 18.492,
+          "end": 18.713
+        },
+        {
+          "w": "real:",
+          "start": 18.771,
+          "end": 19.247
+        },
+        {
+          "w": "lo",
+          "start": 19.491,
+          "end": 19.583
+        },
+        {
+          "w": "tocó",
+          "start": 19.63,
+          "end": 19.804
+        },
+        {
+          "w": "con",
+          "start": 19.862,
+          "end": 19.978
+        },
+        {
+          "w": "guitarra",
+          "start": 20.036,
+          "end": 20.477
+        },
+        {
+          "w": "y",
+          "start": 20.547,
+          "end": 20.57
+        },
+        {
+          "w": "un",
+          "start": 20.628,
+          "end": 20.675
+        },
+        {
+          "w": "pedal",
+          "start": 20.71,
+          "end": 20.954
+        },
+        {
+          "w": "de",
+          "start": 21.0,
+          "end": 21.047
+        },
+        {
+          "w": "octava,",
+          "start": 21.082,
+          "end": 21.65
+        },
+        {
+          "w": "y",
+          "start": 21.767,
+          "end": 21.836
+        },
+        {
+          "w": "casi",
+          "start": 21.917,
+          "end": 22.126
+        },
+        {
+          "w": "lo",
+          "start": 22.173,
+          "end": 22.254
+        },
+        {
+          "w": "descarta",
+          "start": 22.301,
+          "end": 22.73
+        },
+        {
+          "w": "del",
+          "start": 22.777,
+          "end": 22.881
+        },
+        {
+          "w": "álbum.",
+          "start": 22.951,
+          "end": 23.636
+        }
+      ]
+    },
+    {
+      "beat": "trevor-dossier",
+      "text": "Sobre ese groove bailable escondió celos reales en tono casi sarcástico, convirtiendo a Trevor en el villano más odiado del indie. Así suena esa mezcla de despecho y pista de baile.",
+      "start": 23.9,
+      "end": 35.5,
+      "words": [
+        {
+          "w": "Sobre",
+          "start": 23.9,
+          "end": 24.202
+        },
+        {
+          "w": "ese",
+          "start": 24.248,
+          "end": 24.422
+        },
+        {
+          "w": "groove",
+          "start": 24.469,
+          "end": 24.759
+        },
+        {
+          "w": "bailable",
+          "start": 24.794,
+          "end": 25.305
+        },
+        {
+          "w": "escondió",
+          "start": 25.351,
+          "end": 25.816
+        },
+        {
+          "w": "celos",
+          "start": 25.885,
+          "end": 26.21
+        },
+        {
+          "w": "reales",
+          "start": 26.303,
+          "end": 26.721
+        },
+        {
+          "w": "en",
+          "start": 26.791,
+          "end": 26.861
+        },
+        {
+          "w": "tono",
+          "start": 26.93,
+          "end": 27.197
+        },
+        {
+          "w": "casi",
+          "start": 27.255,
+          "end": 27.546
+        },
+        {
+          "w": "sarcástico,",
+          "start": 27.592,
+          "end": 28.532
+        },
+        {
+          "w": "convirtiendo",
+          "start": 28.66,
+          "end": 29.252
+        },
+        {
+          "w": "a",
+          "start": 29.287,
+          "end": 29.31
+        },
+        {
+          "w": "Trevor",
+          "start": 29.357,
+          "end": 29.682
+        },
+        {
+          "w": "en",
+          "start": 29.728,
+          "end": 29.775
+        },
+        {
+          "w": "el",
+          "start": 29.821,
+          "end": 29.879
+        },
+        {
+          "w": "villano",
+          "start": 29.937,
+          "end": 30.32
+        },
+        {
+          "w": "más",
+          "start": 30.402,
+          "end": 30.634
+        },
+        {
+          "w": "odiado",
+          "start": 30.703,
+          "end": 31.052
+        },
+        {
+          "w": "del",
+          "start": 31.098,
+          "end": 31.214
+        },
+        {
+          "w": "indie.",
+          "start": 31.307,
+          "end": 31.783
+        },
+        {
+          "w": "Así",
+          "start": 32.108,
+          "end": 32.364
+        },
+        {
+          "w": "suena",
+          "start": 32.41,
+          "end": 32.666
+        },
+        {
+          "w": "esa",
+          "start": 32.712,
+          "end": 32.875
+        },
+        {
+          "w": "mezcla",
+          "start": 32.933,
+          "end": 33.281
+        },
+        {
+          "w": "de",
+          "start": 33.327,
+          "end": 33.385
+        },
+        {
+          "w": "despecho",
+          "start": 33.432,
+          "end": 33.989
+        },
+        {
+          "w": "y",
+          "start": 34.036,
+          "end": 34.07
+        },
+        {
+          "w": "pista",
+          "start": 34.14,
+          "end": 34.465
+        },
+        {
+          "w": "de",
+          "start": 34.512,
+          "end": 34.57
+        },
+        {
+          "w": "baile.",
+          "start": 34.616,
+          "end": 35.51
+        }
+      ]
+    },
+    {
+      "beat": "accidental-anthem",
+      "text": "La canción que le daba pena por sonar demasiado pop terminó convirtiéndose en el mayor éxito de toda su carrera.",
+      "start": 39.7,
+      "end": 46.8,
+      "words": [
+        {
+          "w": "La",
+          "start": 39.7,
+          "end": 39.863
+        },
+        {
+          "w": "canción",
+          "start": 39.897,
+          "end": 40.222
+        },
+        {
+          "w": "que",
+          "start": 40.257,
+          "end": 40.327
+        },
+        {
+          "w": "le",
+          "start": 40.362,
+          "end": 40.431
+        },
+        {
+          "w": "daba",
+          "start": 40.466,
+          "end": 40.652
+        },
+        {
+          "w": "pena",
+          "start": 40.698,
+          "end": 40.931
+        },
+        {
+          "w": "por",
+          "start": 40.977,
+          "end": 41.105
+        },
+        {
+          "w": "sonar",
+          "start": 41.163,
+          "end": 41.441
+        },
+        {
+          "w": "demasiado",
+          "start": 41.488,
+          "end": 41.987
+        },
+        {
+          "w": "pop",
+          "start": 42.045,
+          "end": 42.289
+        },
+        {
+          "w": "terminó",
+          "start": 42.568,
+          "end": 42.962
+        },
+        {
+          "w": "convirtiéndose",
+          "start": 43.009,
+          "end": 43.775
+        },
+        {
+          "w": "en",
+          "start": 43.822,
+          "end": 43.891
+        },
+        {
+          "w": "el",
+          "start": 43.949,
+          "end": 44.019
+        },
+        {
+          "w": "mayor",
+          "start": 44.077,
+          "end": 44.379
+        },
+        {
+          "w": "éxito",
+          "start": 44.425,
+          "end": 44.774
+        },
+        {
+          "w": "de",
+          "start": 44.832,
+          "end": 44.901
+        },
+        {
+          "w": "toda",
+          "start": 44.971,
+          "end": 45.261
+        },
+        {
+          "w": "su",
+          "start": 45.308,
+          "end": 45.412
+        },
+        {
+          "w": "carrera.",
+          "start": 45.459,
+          "end": 46.805
+        }
+      ]
+    },
+    {
+      "beat": "closing",
+      "text": "Un riff prohibido, un tal Trevor y un himno accidental.",
+      "start": 47.0,
+      "end": 50.66,
+      "words": [
+        {
+          "w": "Un",
+          "start": 47.0,
+          "end": 47.174
+        },
+        {
+          "w": "riff",
+          "start": 47.244,
+          "end": 47.418
+        },
+        {
+          "w": "prohibido,",
+          "start": 47.488,
+          "end": 48.207
+        },
+        {
+          "w": "un",
+          "start": 48.358,
+          "end": 48.463
+        },
+        {
+          "w": "tal",
+          "start": 48.509,
+          "end": 48.66
+        },
+        {
+          "w": "Trevor",
+          "start": 48.73,
+          "end": 49.125
+        },
+        {
+          "w": "y",
+          "start": 49.241,
+          "end": 49.299
+        },
+        {
+          "w": "un",
+          "start": 49.368,
+          "end": 49.461
+        },
+        {
+          "w": "himno",
+          "start": 49.485,
+          "end": 49.694
+        },
+        {
+          "w": "accidental.",
+          "start": 49.728,
+          "end": 50.669
+        }
+      ]
+    }
+  ],
+  "voiceStatus": "elevenlabs:hpp4J3VqNfWAUOO0d1Us"
+}

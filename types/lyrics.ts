@@ -16,6 +16,8 @@ export type TextWeight = 'normal' | 'medium' | 'semibold' | 'bold' | 'extrabold'
 export type TextShadowStyle = 'none' | 'subtle' | 'glow' | 'strong' | 'backdrop';
 
 export type FontPreset =
+  | 'stardust-editorial'
+  | 'instrument-serif'
   | 'spotify-sans'
   | 'modern-inter'
   | 'poppins'
@@ -29,6 +31,7 @@ export type TransitionCurve = 'smooth' | 'cinematic' | 'snappy';
 
 export interface VideoTheme {
   aspectRatio: AspectRatio;
+  fps?: 30 | 60;
   backgroundType: BackgroundType;
   backgroundUrl?: string;
   gradientPreset: string;

@@ -1,0 +1,25 @@
+{
+  "master": "remotion/out/Vox11Creep-voiced.mp4",
+  "master_fps": 30,
+  "catalog": "media/library/sfx/catalog.json",
+  "render": {
+    "preview": "remotion/out/Vox11Creep-voiced.mp4",
+    "out": "vox-shorts/vox-11-creep/output/vox-11-sfx.mp4",
+    "end_s": 52.0,
+    "duck": false
+  },
+  "note": "Sparse nocturnal editorial SFX (-10 to -14 dB). Zero SFX during the original Creep swell (41.55-46.75s).",
+  "events": [
+    { "at_s": 3.72, "sfx_id": "impact-soft", "gain_db": -13, "shot": "hook", "cue": "Strings vibrate on 'sabotearla' (f112)" },
+    { "at_s": 7.90, "sfx_id": "page-flip", "gain_db": -13, "shot": "studio", "cue": "Archival studio photo slides in (f237)" },
+    { "at_s": 15.37, "sfx_id": "pencil-scribble", "gain_db": -12, "shot": "studio", "cue": "Red marker crosses out 'demasiado suave' (f461)" },
+    { "at_s": 16.40, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "chug", "cue": "Transition into amp-grille CHUG scene (f492)" },
+    { "at_s": 20.62, "sfx_id": "stamp-hit", "gain_db": -10, "shot": "chug", "cue": "CHUG #1 stamp slams down + VU peak (f619)" },
+    { "at_s": 21.62, "sfx_id": "stamp-hit", "gain_db": -10, "shot": "chug", "cue": "CHUG #2 stamp slams down + VU peak (f648)" },
+    { "at_s": 27.05, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "producers", "cue": "Transition into analog console control room (f812)" },
+    { "at_s": 29.88, "sfx_id": "ui-toggle-on", "gain_db": -12, "shot": "producers", "cue": "Producers checkmark / keep take (f896)" },
+    { "at_s": 37.93, "sfx_id": "riser-soft", "gain_db": -13, "optional": true, "shot": "producers", "cue": "Build-up on 'estallido' before swell (f1138)" },
+    { "at_s": 46.85, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "closing", "cue": "Exit swell into closing loop return (f1406)" },
+    { "at_s": 49.12, "sfx_id": "chime-reward", "gain_db": -14, "optional": true, "shot": "closing", "cue": "Editorial chime on 'inmortal' (f1474)" }
+  ]
+}

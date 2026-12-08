@@ -1,0 +1,700 @@
+{
+  "id": "vox-8-chamber-of-reflection",
+  "title": "Mac DeMarco — Chamber of Reflection",
+  "composition": "Vox8ChamberOfReflection",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 64.0
+  },
+  "voicePlan": "elevenlabs:hpp4J3VqNfWAUOO0d1Us",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "El título de la canción más famosa de Mac DeMarco es en realidad un cuarto oscuro de la masonería.",
+      "start": 0.2,
+      "end": 6.28,
+      "words": [
+        {
+          "w": "El",
+          "start": 0.2,
+          "end": 0.351
+        },
+        {
+          "w": "título",
+          "start": 0.409,
+          "end": 0.734
+        },
+        {
+          "w": "de",
+          "start": 0.78,
+          "end": 0.827
+        },
+        {
+          "w": "la",
+          "start": 0.873,
+          "end": 0.943
+        },
+        {
+          "w": "canción",
+          "start": 0.989,
+          "end": 1.396
+        },
+        {
+          "w": "más",
+          "start": 1.454,
+          "end": 1.616
+        },
+        {
+          "w": "famosa",
+          "start": 1.674,
+          "end": 2.069
+        },
+        {
+          "w": "de",
+          "start": 2.127,
+          "end": 2.185
+        },
+        {
+          "w": "Mac",
+          "start": 2.243,
+          "end": 2.394
+        },
+        {
+          "w": "DeMarco",
+          "start": 2.452,
+          "end": 2.928
+        },
+        {
+          "w": "es",
+          "start": 2.998,
+          "end": 3.102
+        },
+        {
+          "w": "en",
+          "start": 3.172,
+          "end": 3.23
+        },
+        {
+          "w": "realidad",
+          "start": 3.3,
+          "end": 3.799
+        },
+        {
+          "w": "un",
+          "start": 3.88,
+          "end": 3.973
+        },
+        {
+          "w": "cuarto",
+          "start": 4.043,
+          "end": 4.368
+        },
+        {
+          "w": "oscuro",
+          "start": 4.403,
+          "end": 4.844
+        },
+        {
+          "w": "de",
+          "start": 4.902,
+          "end": 4.96
+        },
+        {
+          "w": "la",
+          "start": 5.007,
+          "end": 5.065
+        },
+        {
+          "w": "masonería.",
+          "start": 5.123,
+          "end": 6.284
+        }
+      ]
+    },
+    {
+      "beat": "dark-chamber",
+      "text": "En la masonería existe la Cámara de Reflexión: una habitación pequeña y sin luz donde el iniciado se encierra a solas para meditar sobre su propia vida antes de renacer en otra etapa.",
+      "start": 9.0,
+      "end": 21.26,
+      "words": [
+        {
+          "w": "En",
+          "start": 9.0,
+          "end": 9.163
+        },
+        {
+          "w": "la",
+          "start": 9.197,
+          "end": 9.255
+        },
+        {
+          "w": "masonería",
+          "start": 9.302,
+          "end": 9.824
+        },
+        {
+          "w": "existe",
+          "start": 9.848,
+          "end": 10.265
+        },
+        {
+          "w": "la",
+          "start": 10.324,
+          "end": 10.393
+        },
+        {
+          "w": "Cámara",
+          "start": 10.463,
+          "end": 10.765
+        },
+        {
+          "w": "de",
+          "start": 10.811,
+          "end": 10.869
+        },
+        {
+          "w": "Reflexión:",
+          "start": 10.927,
+          "end": 11.74
+        },
+        {
+          "w": "una",
+          "start": 12.123,
+          "end": 12.297
+        },
+        {
+          "w": "habitación",
+          "start": 12.32,
+          "end": 12.855
+        },
+        {
+          "w": "pequeña",
+          "start": 12.901,
+          "end": 13.377
+        },
+        {
+          "w": "y",
+          "start": 13.423,
+          "end": 13.458
+        },
+        {
+          "w": "sin",
+          "start": 13.516,
+          "end": 13.714
+        },
+        {
+          "w": "luz",
+          "start": 13.772,
+          "end": 14.085
+        },
+        {
+          "w": "donde",
+          "start": 14.329,
+          "end": 14.619
+        },
+        {
+          "w": "el",
+          "start": 14.666,
+          "end": 14.735
+        },
+        {
+          "w": "iniciado",
+          "start": 14.805,
+          "end": 15.327
+        },
+        {
+          "w": "se",
+          "start": 15.385,
+          "end": 15.467
+        },
+        {
+          "w": "encierra",
+          "start": 15.502,
+          "end": 15.989
+        },
+        {
+          "w": "a",
+          "start": 16.024,
+          "end": 16.047
+        },
+        {
+          "w": "solas",
+          "start": 16.117,
+          "end": 16.512
+        },
+        {
+          "w": "para",
+          "start": 16.57,
+          "end": 16.732
+        },
+        {
+          "w": "meditar",
+          "start": 16.779,
+          "end": 17.197
+        },
+        {
+          "w": "sobre",
+          "start": 17.255,
+          "end": 17.475
+        },
+        {
+          "w": "su",
+          "start": 17.51,
+          "end": 17.615
+        },
+        {
+          "w": "propia",
+          "start": 17.661,
+          "end": 17.986
+        },
+        {
+          "w": "vida",
+          "start": 18.021,
+          "end": 18.392
+        },
+        {
+          "w": "antes",
+          "start": 18.636,
+          "end": 18.985
+        },
+        {
+          "w": "de",
+          "start": 19.008,
+          "end": 19.054
+        },
+        {
+          "w": "renacer",
+          "start": 19.124,
+          "end": 19.612
+        },
+        {
+          "w": "en",
+          "start": 19.658,
+          "end": 19.716
+        },
+        {
+          "w": "otra",
+          "start": 19.786,
+          "end": 19.983
+        },
+        {
+          "w": "etapa.",
+          "start": 20.018,
+          "end": 21.26
+        }
+      ]
+    },
+    {
+      "beat": "japan-1975",
+      "text": "Pero el secreto musical viene de otro mundo. Esa melodía hipnótica que hizo famoso a Salad Days en 2014 está tomada casi intacta de The Word II, un tema instrumental japonés grabado en 1975 por el organista Shigeo Sekito.",
+      "start": 21.45,
+      "end": 39.41,
+      "words": [
+        {
+          "w": "Pero",
+          "start": 21.45,
+          "end": 21.659
+        },
+        {
+          "w": "el",
+          "start": 21.682,
+          "end": 21.74
+        },
+        {
+          "w": "secreto",
+          "start": 21.798,
+          "end": 22.158
+        },
+        {
+          "w": "musical",
+          "start": 22.205,
+          "end": 22.739
+        },
+        {
+          "w": "viene",
+          "start": 22.808,
+          "end": 23.064
+        },
+        {
+          "w": "de",
+          "start": 23.11,
+          "end": 23.18
+        },
+        {
+          "w": "otro",
+          "start": 23.25,
+          "end": 23.482
+        },
+        {
+          "w": "mundo.",
+          "start": 23.528,
+          "end": 24.085
+        },
+        {
+          "w": "Esa",
+          "start": 24.469,
+          "end": 24.701
+        },
+        {
+          "w": "melodía",
+          "start": 24.747,
+          "end": 25.142
+        },
+        {
+          "w": "hipnótica",
+          "start": 25.165,
+          "end": 25.815
+        },
+        {
+          "w": "que",
+          "start": 25.873,
+          "end": 25.978
+        },
+        {
+          "w": "hizo",
+          "start": 26.013,
+          "end": 26.233
+        },
+        {
+          "w": "famoso",
+          "start": 26.291,
+          "end": 26.721
+        },
+        {
+          "w": "a",
+          "start": 26.779,
+          "end": 26.814
+        },
+        {
+          "w": "Salad",
+          "start": 26.883,
+          "end": 27.232
+        },
+        {
+          "w": "Days",
+          "start": 27.29,
+          "end": 27.661
+        },
+        {
+          "w": "en",
+          "start": 27.719,
+          "end": 27.789
+        },
+        {
+          "w": "2014",
+          "start": 27.87,
+          "end": 28.637
+        },
+        {
+          "w": "está",
+          "start": 29.078,
+          "end": 29.333
+        },
+        {
+          "w": "tomada",
+          "start": 29.38,
+          "end": 29.716
+        },
+        {
+          "w": "casi",
+          "start": 29.774,
+          "end": 30.076
+        },
+        {
+          "w": "intacta",
+          "start": 30.134,
+          "end": 30.622
+        },
+        {
+          "w": "de",
+          "start": 30.68,
+          "end": 30.901
+        },
+        {
+          "w": "The",
+          "start": 31.226,
+          "end": 31.377
+        },
+        {
+          "w": "Word",
+          "start": 31.458,
+          "end": 31.794
+        },
+        {
+          "w": "II,",
+          "start": 31.818,
+          "end": 32.491
+        },
+        {
+          "w": "un",
+          "start": 32.7,
+          "end": 32.793
+        },
+        {
+          "w": "tema",
+          "start": 32.839,
+          "end": 33.025
+        },
+        {
+          "w": "instrumental",
+          "start": 33.06,
+          "end": 33.64
+        },
+        {
+          "w": "japonés",
+          "start": 33.687,
+          "end": 34.163
+        },
+        {
+          "w": "grabado",
+          "start": 34.221,
+          "end": 34.592
+        },
+        {
+          "w": "en",
+          "start": 34.639,
+          "end": 34.685
+        },
+        {
+          "w": "1975",
+          "start": 34.755,
+          "end": 36.241
+        },
+        {
+          "w": "por",
+          "start": 36.566,
+          "end": 36.728
+        },
+        {
+          "w": "el",
+          "start": 36.775,
+          "end": 36.833
+        },
+        {
+          "w": "organista",
+          "start": 36.879,
+          "end": 37.46
+        },
+        {
+          "w": "Shigeo",
+          "start": 37.541,
+          "end": 38.04
+        },
+        {
+          "w": "Sekito.",
+          "start": 38.122,
+          "end": 39.422
+        }
+      ]
+    },
+    {
+      "beat": "tape-trance",
+      "text": "Mac la ralentizó con sintetizador desafinado en cinta hasta volverla un trance solitario, y sobre ella escribió exactamente ese encierro. Escucha el verso.",
+      "start": 39.65,
+      "end": 50.75,
+      "words": [
+        {
+          "w": "Mac",
+          "start": 39.65,
+          "end": 39.975
+        },
+        {
+          "w": "la",
+          "start": 40.091,
+          "end": 40.172
+        },
+        {
+          "w": "ralentizó",
+          "start": 40.242,
+          "end": 40.799
+        },
+        {
+          "w": "con",
+          "start": 40.857,
+          "end": 41.008
+        },
+        {
+          "w": "sintetizador",
+          "start": 41.055,
+          "end": 41.775
+        },
+        {
+          "w": "desafinado",
+          "start": 41.833,
+          "end": 42.436
+        },
+        {
+          "w": "en",
+          "start": 42.483,
+          "end": 42.552
+        },
+        {
+          "w": "cinta",
+          "start": 42.611,
+          "end": 43.063
+        },
+        {
+          "w": "hasta",
+          "start": 43.237,
+          "end": 43.516
+        },
+        {
+          "w": "volverla",
+          "start": 43.563,
+          "end": 43.981
+        },
+        {
+          "w": "un",
+          "start": 44.015,
+          "end": 44.073
+        },
+        {
+          "w": "trance",
+          "start": 44.131,
+          "end": 44.445
+        },
+        {
+          "w": "solitario,",
+          "start": 44.491,
+          "end": 45.35
+        },
+        {
+          "w": "y",
+          "start": 45.559,
+          "end": 45.641
+        },
+        {
+          "w": "sobre",
+          "start": 45.71,
+          "end": 45.977
+        },
+        {
+          "w": "ella",
+          "start": 46.012,
+          "end": 46.233
+        },
+        {
+          "w": "escribió",
+          "start": 46.314,
+          "end": 46.802
+        },
+        {
+          "w": "exactamente",
+          "start": 46.86,
+          "end": 47.707
+        },
+        {
+          "w": "ese",
+          "start": 47.777,
+          "end": 47.986
+        },
+        {
+          "w": "encierro.",
+          "start": 48.009,
+          "end": 48.775
+        },
+        {
+          "w": "Escucha",
+          "start": 49.217,
+          "end": 49.681
+        },
+        {
+          "w": "el",
+          "start": 49.704,
+          "end": 49.774
+        },
+        {
+          "w": "verso.",
+          "start": 49.832,
+          "end": 50.749
+        }
+      ]
+    },
+    {
+      "beat": "closing",
+      "text": "Un cuarto masónico, un órgano japonés de 1975 y el himno definitivo de la soledad.",
+      "start": 55.75,
+      "end": 62.15,
+      "words": [
+        {
+          "w": "Un",
+          "start": 55.75,
+          "end": 55.913
+        },
+        {
+          "w": "cuarto",
+          "start": 55.959,
+          "end": 56.226
+        },
+        {
+          "w": "masónico,",
+          "start": 56.272,
+          "end": 56.934
+        },
+        {
+          "w": "un",
+          "start": 57.108,
+          "end": 57.224
+        },
+        {
+          "w": "órgano",
+          "start": 57.283,
+          "end": 57.538
+        },
+        {
+          "w": "japonés",
+          "start": 57.584,
+          "end": 58.002
+        },
+        {
+          "w": "de",
+          "start": 58.049,
+          "end": 58.107
+        },
+        {
+          "w": "1975",
+          "start": 58.165,
+          "end": 59.593
+        },
+        {
+          "w": "y",
+          "start": 59.918,
+          "end": 59.999
+        },
+        {
+          "w": "el",
+          "start": 60.057,
+          "end": 60.15
+        },
+        {
+          "w": "himno",
+          "start": 60.197,
+          "end": 60.417
+        },
+        {
+          "w": "definitivo",
+          "start": 60.464,
+          "end": 61.056
+        },
+        {
+          "w": "de",
+          "start": 61.102,
+          "end": 61.16
+        },
+        {
+          "w": "la",
+          "start": 61.207,
+          "end": 61.276
+        },
+        {
+          "w": "soledad.",
+          "start": 61.323,
+          "end": 62.159
+        }
+      ]
+    }
+  ],
+  "voiceStatus": "elevenlabs:hpp4J3VqNfWAUOO0d1Us"
+}

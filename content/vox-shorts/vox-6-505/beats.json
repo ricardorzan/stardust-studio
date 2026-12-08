@@ -1,0 +1,675 @@
+{
+  "id": "vox-6-505",
+  "title": "Arctic Monkeys — 505",
+  "composition": "Vox6FiveOhFive",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 57.5
+  },
+  "voicePlan": "elevenlabs:hpp4J3VqNfWAUOO0d1Us",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Uno de los estallidos más famosos del rock moderno solo usa dos acordes y un órgano de 1966.",
+      "start": 0.25,
+      "end": 7.58,
+      "words": [
+        {
+          "w": "Uno",
+          "start": 0.25,
+          "end": 0.447
+        },
+        {
+          "w": "de",
+          "start": 0.494,
+          "end": 0.54
+        },
+        {
+          "w": "los",
+          "start": 0.575,
+          "end": 0.691
+        },
+        {
+          "w": "estallidos",
+          "start": 0.749,
+          "end": 1.225
+        },
+        {
+          "w": "más",
+          "start": 1.318,
+          "end": 1.515
+        },
+        {
+          "w": "famosos",
+          "start": 1.574,
+          "end": 2.038
+        },
+        {
+          "w": "del",
+          "start": 2.084,
+          "end": 2.2
+        },
+        {
+          "w": "rock",
+          "start": 2.27,
+          "end": 2.433
+        },
+        {
+          "w": "moderno",
+          "start": 2.491,
+          "end": 2.944
+        },
+        {
+          "w": "solo",
+          "start": 3.025,
+          "end": 3.35
+        },
+        {
+          "w": "usa",
+          "start": 3.408,
+          "end": 3.629
+        },
+        {
+          "w": "dos",
+          "start": 3.698,
+          "end": 3.896
+        },
+        {
+          "w": "acordes",
+          "start": 3.965,
+          "end": 4.406
+        },
+        {
+          "w": "y",
+          "start": 4.522,
+          "end": 4.546
+        },
+        {
+          "w": "un",
+          "start": 4.662,
+          "end": 4.778
+        },
+        {
+          "w": "órgano",
+          "start": 4.836,
+          "end": 5.149
+        },
+        {
+          "w": "de",
+          "start": 5.207,
+          "end": 5.277
+        },
+        {
+          "w": "1966.",
+          "start": 5.393,
+          "end": 7.588
+        }
+      ]
+    },
+    {
+      "beat": "organ-1966",
+      "text": "En 2007, Arctic Monkeys cerró Favourite Worst Nightmare con 505. Ese órgano oscuro del inicio es un sample de Ennio Morricone sacado de El bueno, el malo y el feo, y toda la canción oscila únicamente entre Re menor y Mi menor.",
+      "start": 10.35,
+      "end": 26.79,
+      "words": [
+        {
+          "w": "En",
+          "start": 10.35,
+          "end": 10.513
+        },
+        {
+          "w": "2007,",
+          "start": 10.571,
+          "end": 11.395
+        },
+        {
+          "w": "Arctic",
+          "start": 11.546,
+          "end": 11.906
+        },
+        {
+          "w": "Monkeys",
+          "start": 11.975,
+          "end": 12.335
+        },
+        {
+          "w": "cerró",
+          "start": 12.37,
+          "end": 12.672
+        },
+        {
+          "w": "Favourite",
+          "start": 12.788,
+          "end": 13.229
+        },
+        {
+          "w": "Worst",
+          "start": 13.276,
+          "end": 13.554
+        },
+        {
+          "w": "Nightmare",
+          "start": 13.624,
+          "end": 14.065
+        },
+        {
+          "w": "con",
+          "start": 14.112,
+          "end": 14.251
+        },
+        {
+          "w": "505.",
+          "start": 14.332,
+          "end": 15.412
+        },
+        {
+          "w": "Ese",
+          "start": 15.737,
+          "end": 15.981
+        },
+        {
+          "w": "órgano",
+          "start": 16.039,
+          "end": 16.341
+        },
+        {
+          "w": "oscuro",
+          "start": 16.376,
+          "end": 16.735
+        },
+        {
+          "w": "del",
+          "start": 16.782,
+          "end": 16.886
+        },
+        {
+          "w": "inicio",
+          "start": 16.944,
+          "end": 17.374
+        },
+        {
+          "w": "es",
+          "start": 17.42,
+          "end": 17.502
+        },
+        {
+          "w": "un",
+          "start": 17.618,
+          "end": 17.688
+        },
+        {
+          "w": "sample",
+          "start": 17.757,
+          "end": 18.129
+        },
+        {
+          "w": "de",
+          "start": 18.175,
+          "end": 18.256
+        },
+        {
+          "w": "Ennio",
+          "start": 18.338,
+          "end": 18.605
+        },
+        {
+          "w": "Morricone",
+          "start": 18.651,
+          "end": 19.22
+        },
+        {
+          "w": "sacado",
+          "start": 19.278,
+          "end": 19.719
+        },
+        {
+          "w": "de",
+          "start": 19.777,
+          "end": 19.859
+        },
+        {
+          "w": "El",
+          "start": 19.917,
+          "end": 20.01
+        },
+        {
+          "w": "bueno,",
+          "start": 20.079,
+          "end": 20.613
+        },
+        {
+          "w": "el",
+          "start": 20.787,
+          "end": 20.95
+        },
+        {
+          "w": "malo",
+          "start": 21.043,
+          "end": 21.426
+        },
+        {
+          "w": "y",
+          "start": 21.542,
+          "end": 21.588
+        },
+        {
+          "w": "el",
+          "start": 21.67,
+          "end": 21.751
+        },
+        {
+          "w": "feo,",
+          "start": 21.844,
+          "end": 22.32
+        },
+        {
+          "w": "y",
+          "start": 22.529,
+          "end": 22.599
+        },
+        {
+          "w": "toda",
+          "start": 22.668,
+          "end": 22.866
+        },
+        {
+          "w": "la",
+          "start": 22.912,
+          "end": 22.97
+        },
+        {
+          "w": "canción",
+          "start": 23.016,
+          "end": 23.377
+        },
+        {
+          "w": "oscila",
+          "start": 23.423,
+          "end": 23.748
+        },
+        {
+          "w": "únicamente",
+          "start": 23.83,
+          "end": 24.491
+        },
+        {
+          "w": "entre",
+          "start": 24.538,
+          "end": 24.805
+        },
+        {
+          "w": "Re",
+          "start": 24.933,
+          "end": 25.072
+        },
+        {
+          "w": "menor",
+          "start": 25.118,
+          "end": 25.49
+        },
+        {
+          "w": "y",
+          "start": 25.571,
+          "end": 25.652
+        },
+        {
+          "w": "Mi",
+          "start": 25.734,
+          "end": 25.815
+        },
+        {
+          "w": "menor.",
+          "start": 25.873,
+          "end": 26.79
+        }
+      ]
+    },
+    {
+      "beat": "room-505",
+      "text": "Sobre ese vaivén hipnótico, Alex Turner escribió sobre la urgencia real de volver a la habitación de hotel 505 donde lo esperaba su pareja. Durante más de dos minutos la tensión se aguanta en silencio, hasta que la desesperación estalla así.",
+      "start": 27.0,
+      "end": 42.96,
+      "words": [
+        {
+          "w": "Sobre",
+          "start": 27.0,
+          "end": 27.325
+        },
+        {
+          "w": "ese",
+          "start": 27.36,
+          "end": 27.511
+        },
+        {
+          "w": "vaivén",
+          "start": 27.557,
+          "end": 27.836
+        },
+        {
+          "w": "hipnótico,",
+          "start": 27.859,
+          "end": 28.625
+        },
+        {
+          "w": "Alex",
+          "start": 28.776,
+          "end": 29.09
+        },
+        {
+          "w": "Turner",
+          "start": 29.159,
+          "end": 29.508
+        },
+        {
+          "w": "escribió",
+          "start": 29.577,
+          "end": 29.995
+        },
+        {
+          "w": "sobre",
+          "start": 30.053,
+          "end": 30.262
+        },
+        {
+          "w": "la",
+          "start": 30.309,
+          "end": 30.367
+        },
+        {
+          "w": "urgencia",
+          "start": 30.402,
+          "end": 30.971
+        },
+        {
+          "w": "real",
+          "start": 31.052,
+          "end": 31.319
+        },
+        {
+          "w": "de",
+          "start": 31.4,
+          "end": 31.458
+        },
+        {
+          "w": "volver",
+          "start": 31.493,
+          "end": 31.795
+        },
+        {
+          "w": "a",
+          "start": 31.841,
+          "end": 31.865
+        },
+        {
+          "w": "la",
+          "start": 31.899,
+          "end": 31.957
+        },
+        {
+          "w": "habitación",
+          "start": 31.981,
+          "end": 32.573
+        },
+        {
+          "w": "de",
+          "start": 32.619,
+          "end": 32.666
+        },
+        {
+          "w": "hotel",
+          "start": 32.689,
+          "end": 32.979
+        },
+        {
+          "w": "505",
+          "start": 33.072,
+          "end": 33.92
+        },
+        {
+          "w": "donde",
+          "start": 34.245,
+          "end": 34.488
+        },
+        {
+          "w": "lo",
+          "start": 34.535,
+          "end": 34.616
+        },
+        {
+          "w": "esperaba",
+          "start": 34.639,
+          "end": 35.034
+        },
+        {
+          "w": "su",
+          "start": 35.081,
+          "end": 35.173
+        },
+        {
+          "w": "pareja.",
+          "start": 35.22,
+          "end": 35.789
+        },
+        {
+          "w": "Durante",
+          "start": 36.392,
+          "end": 36.764
+        },
+        {
+          "w": "más",
+          "start": 36.822,
+          "end": 37.019
+        },
+        {
+          "w": "de",
+          "start": 37.043,
+          "end": 37.089
+        },
+        {
+          "w": "dos",
+          "start": 37.147,
+          "end": 37.298
+        },
+        {
+          "w": "minutos",
+          "start": 37.368,
+          "end": 37.844
+        },
+        {
+          "w": "la",
+          "start": 37.913,
+          "end": 37.983
+        },
+        {
+          "w": "tensión",
+          "start": 38.029,
+          "end": 38.447
+        },
+        {
+          "w": "se",
+          "start": 38.517,
+          "end": 38.587
+        },
+        {
+          "w": "aguanta",
+          "start": 38.622,
+          "end": 39.016
+        },
+        {
+          "w": "en",
+          "start": 39.063,
+          "end": 39.121
+        },
+        {
+          "w": "silencio,",
+          "start": 39.179,
+          "end": 39.968
+        },
+        {
+          "w": "hasta",
+          "start": 40.143,
+          "end": 40.41
+        },
+        {
+          "w": "que",
+          "start": 40.456,
+          "end": 40.526
+        },
+        {
+          "w": "la",
+          "start": 40.561,
+          "end": 40.63
+        },
+        {
+          "w": "desesperación",
+          "start": 40.677,
+          "end": 41.454
+        },
+        {
+          "w": "estalla",
+          "start": 41.513,
+          "end": 41.954
+        },
+        {
+          "w": "así.",
+          "start": 42.012,
+          "end": 42.975
+        }
+      ]
+    },
+    {
+      "beat": "dynamics",
+      "text": "Sin cambiar jamás de acordes, el volumen y la guitarra hacen el resto.",
+      "start": 46.95,
+      "end": 51.68,
+      "words": [
+        {
+          "w": "Sin",
+          "start": 46.95,
+          "end": 47.147
+        },
+        {
+          "w": "cambiar",
+          "start": 47.182,
+          "end": 47.484
+        },
+        {
+          "w": "jamás",
+          "start": 47.554,
+          "end": 47.995
+        },
+        {
+          "w": "de",
+          "start": 48.03,
+          "end": 48.088
+        },
+        {
+          "w": "acordes,",
+          "start": 48.123,
+          "end": 48.819
+        },
+        {
+          "w": "el",
+          "start": 48.912,
+          "end": 49.063
+        },
+        {
+          "w": "volumen",
+          "start": 49.121,
+          "end": 49.504
+        },
+        {
+          "w": "y",
+          "start": 49.551,
+          "end": 49.574
+        },
+        {
+          "w": "la",
+          "start": 49.62,
+          "end": 49.678
+        },
+        {
+          "w": "guitarra",
+          "start": 49.736,
+          "end": 50.224
+        },
+        {
+          "w": "hacen",
+          "start": 50.27,
+          "end": 50.537
+        },
+        {
+          "w": "el",
+          "start": 50.607,
+          "end": 50.677
+        },
+        {
+          "w": "resto.",
+          "start": 50.758,
+          "end": 51.687
+        }
+      ]
+    },
+    {
+      "beat": "closing",
+      "text": "Dos acordes, una puerta de hotel y el clímax perfecto.",
+      "start": 51.8,
+      "end": 55.32,
+      "words": [
+        {
+          "w": "Dos",
+          "start": 51.8,
+          "end": 52.021
+        },
+        {
+          "w": "acordes,",
+          "start": 52.079,
+          "end": 52.648
+        },
+        {
+          "w": "una",
+          "start": 52.822,
+          "end": 52.984
+        },
+        {
+          "w": "puerta",
+          "start": 53.019,
+          "end": 53.298
+        },
+        {
+          "w": "de",
+          "start": 53.333,
+          "end": 53.379
+        },
+        {
+          "w": "hotel",
+          "start": 53.402,
+          "end": 53.75
+        },
+        {
+          "w": "y",
+          "start": 53.832,
+          "end": 53.89
+        },
+        {
+          "w": "el",
+          "start": 53.936,
+          "end": 54.006
+        },
+        {
+          "w": "clímax",
+          "start": 54.064,
+          "end": 54.447
+        },
+        {
+          "w": "perfecto.",
+          "start": 54.505,
+          "end": 55.329
+        }
+      ]
+    }
+  ],
+  "voiceStatus": "elevenlabs:hpp4J3VqNfWAUOO0d1Us"
+}

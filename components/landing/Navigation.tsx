@@ -10,6 +10,7 @@ interface NavigationProps {
 export const Navigation: React.FC<NavigationProps> = ({ onOpenStudio }) => {
   const links = [
     { label: 'STUDIO', href: '/studio' },
+    { label: 'SHORTS', href: '/shorts' },
     { label: 'LEARN', href: '/learn' },
     { label: 'ACOUSTICS', href: '#telemetry' },
     { label: 'ARCHITECTURE', href: '#specs' },

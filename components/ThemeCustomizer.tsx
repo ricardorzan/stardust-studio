@@ -1,6 +1,24 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import { Radio, RadioGroup } from '@ui-sdk/react/radio';
+import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/react/segmented-control';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@ui-sdk/react/select';
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderThumb,
+  SliderTrack,
+} from '@ui-sdk/react/slider';
+import { Switch, SwitchThumb } from '@ui-sdk/react/switch';
+import { Toggle } from '@ui-sdk/react/toggle';
 import { VideoTheme, TextWeight, TextShadowStyle, FontPreset } from '@/types/lyrics';
 import {
   Palette,
@@ -10,17 +28,15 @@ import {
   AlignCenter,
   Upload,
   Loader2,
-  Sparkles,
   Sliders,
   Layers,
-  Activity,
-  Maximize2,
   Link2,
   X,
   FlipHorizontal,
   ZoomIn,
   Move,
   RotateCcw,
+  ChevronDown,
 } from 'lucide-react';
 
 interface ThemeCustomizerProps {
@@ -30,6 +46,7 @@ interface ThemeCustomizerProps {
 }
 
 const GRADIENT_PRESETS = [
+  { id: 'stardust-nocturnal', name: 'Stardust Nocturno', hex: '#09191E' },
   { id: 'spotify-moss', name: 'Spotify Oliva', hex: '#3a4736' },
   { id: 'spotify', name: 'Spotify Verde', hex: '#065f46' },
   { id: 'midnight', name: 'Midnight Dark', hex: '#0f172a' },
@@ -39,6 +56,8 @@ const GRADIENT_PRESETS = [
 ];
 
 const FONT_PRESETS: { id: FontPreset; name: string }[] = [
+  { id: 'stardust-editorial', name: 'Stardust Sans' },
+  { id: 'instrument-serif', name: 'Instrument Serif' },
   { id: 'spotify-sans', name: 'Spotify Sans' },
   { id: 'modern-inter', name: 'Inter' },
   { id: 'poppins', name: 'Poppins' },
@@ -48,6 +67,9 @@ const FONT_PRESETS: { id: FontPreset; name: string }[] = [
 ];
 
 const HIGHLIGHT_COLORS = [
+  { name: 'Oro Estelar', hex: '#F3D37A' },
+  { name: 'Teal Señal', hex: '#5AC2B0' },
+  { name: 'Tiza Nocturna', hex: '#F2F6F7' },
   { name: 'Blanco Puro', hex: '#ffffff' },
   { name: 'Amarillo Spotify', hex: '#facc15' },
   { name: 'Cian Neón', hex: '#38bdf8' },
@@ -63,13 +85,97 @@ const FONT_WEIGHTS: { id: TextWeight; label: string }[] = [
   { id: 'extrabold', label: 'Extra (800)' },
 ];
 
-const SHADOW_STYLES: { id: TextShadowStyle; name: string }[] = [
-  { id: 'subtle', name: 'Sombra Sutil' },
-  { id: 'glow', name: 'Aura Difusa' },
-  { id: 'strong', name: 'Contorno Alto' },
-  { id: 'backdrop', name: 'Cápsula Glass' },
-  { id: 'none', name: 'Plano' },
+const SHADOW_STYLES: { value: TextShadowStyle; label: string }[] = [
+  { value: 'subtle', label: 'Sombra Sutil' },
+  { value: 'glow', label: 'Aura Difusa' },
+  { value: 'strong', label: 'Contorno Alto' },
+  { value: 'backdrop', label: 'Cápsula Glass' },
+  { value: 'none', label: 'Plano' },
 ];
+
+interface CustomizerSliderProps {
+  label: React.ReactNode;
+  ariaLabel: string;
+  valueText: string;
+  min: number;
+  max: number;
+  step?: number;
+  value: number;
+  onChange: (val: number) => void;
+  valueClassName?: string;
+}
+
+function CustomizerSlider({
+  label,
+  ariaLabel,
+  valueText,
+  min,
+  max,
+  step = 1,
+  value,
+  onChange,
+  valueClassName = '',
+}: CustomizerSliderProps) {
+  return (
+    <div>
+      <div className="flex justify-between font-mono-data text-[9px] text-ink-secondary mb-1">
+        <span>{label}</span>
+        <span className={valueClassName}>{valueText}</span>
+      </div>
+      <Slider
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onValueChange={(next) => onChange(typeof next === 'number' ? next : next[0])}
+        className="w-full"
+      >
+        <SliderControl className="relative flex items-center h-4 w-full cursor-pointer">
+          <SliderTrack className="relative w-full h-1 bg-ground-dimmer border border-hairline">
+            <SliderIndicator className="h-full bg-signal" />
+            <SliderThumb
+              aria-label={ariaLabel}
+              className="w-3 h-3 bg-signal border border-ground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal"
+            />
+          </SliderTrack>
+        </SliderControl>
+      </Slider>
+    </div>
+  );
+}
+
+interface CustomizerSwitchProps {
+  label: string;
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+  compact?: boolean;
+}
+
+function CustomizerSwitch({
+  label,
+  checked,
+  onCheckedChange,
+  compact = false,
+}: CustomizerSwitchProps) {
+  return (
+    <label
+      className={
+        compact
+          ? 'flex items-center justify-between text-[10px] cursor-pointer py-0.5'
+          : 'flex items-center justify-between text-xs cursor-pointer bg-ground-dimmer p-2 border border-hairline'
+      }
+    >
+      <span className={compact ? 'text-ink' : 'font-bold text-ink text-[11px]'}>{label}</span>
+      <Switch
+        checked={checked}
+        onCheckedChange={onCheckedChange}
+        className="w-7 h-4 p-0.5 bg-ground border border-hairline flex items-center transition-colors cursor-pointer data-[checked]:bg-signal data-[checked]:border-signal"
+      >
+        <SwitchThumb className="w-2.5 h-2.5 bg-ink-muted transition-transform data-[checked]:translate-x-3 data-[checked]:bg-ground" />
+      </Switch>
+    </label>
+  );
+}
 
 export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
   theme,
@@ -79,7 +185,6 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const imageFileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const isImageBg = theme.backgroundType === 'image';
   const bgDim = theme.backgroundDim ?? 50;
 
   const handleImageFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -155,51 +260,56 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
 
             <div className="space-y-2">
               <label className="text-[10px] text-ink-secondary block font-semibold">TIPO DE FONDO</label>
-              <div className="grid grid-cols-2 gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => onChangeTheme({ backgroundType: 'gradient' })}
-                  className={`pill-button h-7 text-[10px] ${
-                    theme.backgroundType === 'gradient' ? 'pill-primary' : 'pill-secondary'
-                  }`}
+              <SegmentedControl
+                aria-label="Tipo de fondo"
+                value={theme.backgroundType === 'image' ? 'image' : 'gradient'}
+                onValueChange={(next) => {
+                  if (next === 'gradient' || next === 'image') {
+                    onChangeTheme({ backgroundType: next });
+                  }
+                }}
+                className="grid grid-cols-2 gap-1.5"
+              >
+                <SegmentedControlItem
+                  value="gradient"
+                  className="pill-button h-7 text-[10px] bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:border-signal data-[checked]:font-semibold"
                 >
                   Degradado
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onChangeTheme({ backgroundType: 'image' })}
-                  className={`pill-button h-7 text-[10px] ${
-                    theme.backgroundType === 'image' ? 'pill-primary' : 'pill-secondary'
-                  }`}
+                </SegmentedControlItem>
+                <SegmentedControlItem
+                  value="image"
+                  className="pill-button h-7 text-[10px] bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:border-signal data-[checked]:font-semibold"
                 >
                   Carátula
-                </button>
-              </div>
+                </SegmentedControlItem>
+              </SegmentedControl>
             </div>
 
             {theme.backgroundType === 'gradient' && (
               <div className="space-y-2">
                 <label className="text-[10px] text-ink-secondary block font-semibold">PRESET DE COLOR</label>
-                <div className="grid grid-cols-2 gap-1.5">
+                <RadioGroup
+                  aria-label="Preset de color de fondo"
+                  value={theme.gradientPreset || 'stardust-nocturnal'}
+                  onValueChange={(next) => {
+                    if (next) onChangeTheme({ gradientPreset: next as VideoTheme['gradientPreset'] });
+                  }}
+                  className="grid grid-cols-2 gap-1.5"
+                >
                   {GRADIENT_PRESETS.map((preset) => (
-                    <button
+                    <Radio
                       key={preset.id}
-                      type="button"
-                      onClick={() => onChangeTheme({ gradientPreset: preset.id as any })}
-                      className={`p-1.5 text-left border flex items-center gap-1.5 transition-colors ${
-                        theme.gradientPreset === preset.id
-                          ? 'border-signal bg-signal/10 text-signal font-bold'
-                          : 'border-hairline text-ink hover:bg-ground-dimmer'
-                      }`}
+                      value={preset.id}
+                      className="p-1.5 text-left border border-hairline text-ink hover:bg-ground-dimmer flex items-center gap-1.5 transition-colors cursor-pointer data-[checked]:border-signal data-[checked]:bg-signal/10 data-[checked]:text-signal data-[checked]:font-bold"
                     >
                       <span
                         className="w-3 h-3 border border-black/20 shrink-0"
                         style={{ backgroundColor: preset.hex }}
                       />
                       <span className="text-[10px] truncate">{preset.name}</span>
-                    </button>
+                    </Radio>
                   ))}
-                </div>
+                </RadioGroup>
               </div>
             )}
 
@@ -266,35 +376,25 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
 
                 {/* Controles de Dim y Blur */}
                 <div className="space-y-2 text-[10px] pt-1 border-t border-hairline">
-                  <div>
-                    <div className="flex justify-between font-mono-data text-[9px] mb-1">
-                      <span>Oscurecimiento (Dim)</span>
-                      <span>{bgDim}%</span>
-                    </div>
-                    <input
-                      type="range"
-                      min="10"
-                      max="90"
-                      value={bgDim}
-                      onChange={(e) => onChangeTheme({ backgroundDim: parseInt(e.target.value) })}
-                      className="w-full accent-signal h-1 bg-ground"
-                    />
-                  </div>
+                  <CustomizerSlider
+                    label="Oscurecimiento (Dim)"
+                    ariaLabel="Oscurecimiento de fondo"
+                    valueText={`${bgDim}%`}
+                    min={10}
+                    max={90}
+                    value={bgDim}
+                    onChange={(val) => onChangeTheme({ backgroundDim: val })}
+                  />
 
-                  <div>
-                    <div className="flex justify-between font-mono-data text-[9px] mb-1">
-                      <span>Desenfoque (Blur)</span>
-                      <span>{theme.backgroundBlur || 0}px</span>
-                    </div>
-                    <input
-                      type="range"
-                      min="0"
-                      max="20"
-                      value={theme.backgroundBlur || 0}
-                      onChange={(e) => onChangeTheme({ backgroundBlur: parseInt(e.target.value) })}
-                      className="w-full accent-signal h-1 bg-ground"
-                    />
-                  </div>
+                  <CustomizerSlider
+                    label="Desenfoque (Blur)"
+                    ariaLabel="Desenfoque de fondo"
+                    valueText={`${theme.backgroundBlur || 0}px`}
+                    min={0}
+                    max={20}
+                    value={theme.backgroundBlur || 0}
+                    onChange={(val) => onChangeTheme({ backgroundBlur: val })}
+                  />
                 </div>
 
                 {/* Controles de Encuadre, Zoom, Desplazamiento y Espejo */}
@@ -322,85 +422,66 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
                     </button>
                   </div>
 
-                  {/* 1. Zoom (Escala) */}
-                  <div>
-                    <div className="flex justify-between font-mono-data text-[9px] mb-1">
+                  <CustomizerSlider
+                    label={
                       <span className="flex items-center gap-1">
                         <ZoomIn className="w-2.5 h-2.5 text-signal" />
                         <span>Zoom / Escala</span>
                       </span>
-                      <span className="text-signal font-bold">{theme.imageScale || 100}%</span>
-                    </div>
-                    <input
-                      type="range"
-                      min="100"
-                      max="250"
-                      step="5"
-                      value={theme.imageScale || 100}
-                      onChange={(e) => onChangeTheme({ imageScale: parseInt(e.target.value) })}
-                      className="w-full accent-signal h-1 bg-ground cursor-pointer"
-                    />
-                  </div>
+                    }
+                    ariaLabel="Zoom o escala de imagen"
+                    valueText={`${theme.imageScale || 100}%`}
+                    valueClassName="text-signal font-bold"
+                    min={100}
+                    max={250}
+                    step={5}
+                    value={theme.imageScale || 100}
+                    onChange={(val) => onChangeTheme({ imageScale: val })}
+                  />
 
-                  {/* 2. Desplazamiento Horizontal (X) */}
-                  <div>
-                    <div className="flex justify-between font-mono-data text-[9px] mb-1">
-                      <span>Posición Horizontal (X)</span>
-                      <span>
-                        {(theme.imagePositionX ?? 50) === 50
-                          ? 'Centro (50%)'
-                          : `${theme.imagePositionX ?? 50}%`}
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min="0"
-                      max="100"
-                      step="1"
-                      value={theme.imagePositionX ?? 50}
-                      onChange={(e) => onChangeTheme({ imagePositionX: parseInt(e.target.value) })}
-                      className="w-full accent-signal h-1 bg-ground cursor-pointer"
-                    />
-                  </div>
+                  <CustomizerSlider
+                    label="Posición Horizontal (X)"
+                    ariaLabel="Posición horizontal de imagen"
+                    valueText={
+                      (theme.imagePositionX ?? 50) === 50
+                        ? 'Centro (50%)'
+                        : `${theme.imagePositionX ?? 50}%`
+                    }
+                    min={0}
+                    max={100}
+                    value={theme.imagePositionX ?? 50}
+                    onChange={(val) => onChangeTheme({ imagePositionX: val })}
+                  />
 
-                  {/* 3. Desplazamiento Vertical (Y) */}
-                  <div>
-                    <div className="flex justify-between font-mono-data text-[9px] mb-1">
-                      <span>Posición Vertical (Y)</span>
-                      <span>
-                        {(theme.imagePositionY ?? 50) === 50
-                          ? 'Centro (50%)'
-                          : `${theme.imagePositionY ?? 50}%`}
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min="0"
-                      max="100"
-                      step="1"
-                      value={theme.imagePositionY ?? 50}
-                      onChange={(e) => onChangeTheme({ imagePositionY: parseInt(e.target.value) })}
-                      className="w-full accent-signal h-1 bg-ground cursor-pointer"
-                    />
-                  </div>
+                  <CustomizerSlider
+                    label="Posición Vertical (Y)"
+                    ariaLabel="Posición vertical de imagen"
+                    valueText={
+                      (theme.imagePositionY ?? 50) === 50
+                        ? 'Centro (50%)'
+                        : `${theme.imagePositionY ?? 50}%`
+                    }
+                    min={0}
+                    max={100}
+                    value={theme.imagePositionY ?? 50}
+                    onChange={(val) => onChangeTheme({ imagePositionY: val })}
+                  />
 
                   {/* 4. Modo Espejo (Reflejo Horizontal) */}
                   <div className="pt-1">
-                    <button
-                      type="button"
-                      onClick={() => onChangeTheme({ imageMirror: !theme.imageMirror })}
-                      className={`pill-button w-full h-7 text-[10px] flex items-center justify-between px-2.5 transition-all cursor-pointer ${
-                        theme.imageMirror ? 'pill-primary font-bold' : 'pill-secondary'
-                      }`}
+                    <Toggle
+                      pressed={Boolean(theme.imageMirror)}
+                      onPressedChange={(pressed) => onChangeTheme({ imageMirror: pressed })}
+                      className="pill-button w-full h-7 text-[10px] flex items-center justify-between px-2.5 transition-all cursor-pointer bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[pressed]:bg-signal data-[pressed]:text-ground data-[pressed]:border-signal data-[pressed]:font-bold"
                     >
                       <span className="flex items-center gap-1.5">
-                        <FlipHorizontal className="w-3 h-3" />
+                        <FlipHorizontal className="w-3 h-3" aria-hidden="true" />
                         <span>Modo Espejo (Reflejar)</span>
                       </span>
                       <span className="text-[9px] font-mono-meta px-1.5 py-0.5 border border-current">
                         {theme.imageMirror ? 'ACTIVO' : 'NORMAL'}
                       </span>
-                    </button>
+                    </Toggle>
                   </div>
                 </div>
               </div>
@@ -422,94 +503,104 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
 
             <div className="space-y-1.5">
               <label className="text-[10px] text-ink-secondary block font-semibold">FAMILIA</label>
-              <div className="grid grid-cols-2 gap-1">
+              <RadioGroup
+                aria-label="Familia tipográfica"
+                value={theme.fontPreset || 'stardust-editorial'}
+                onValueChange={(next) => {
+                  if (next) onChangeTheme({ fontPreset: next as FontPreset });
+                }}
+                className="grid grid-cols-2 gap-1"
+              >
                 {FONT_PRESETS.map((f) => (
-                  <button
+                  <Radio
                     key={f.id}
-                    type="button"
-                    onClick={() => onChangeTheme({ fontPreset: f.id })}
-                    className={`px-2 py-1 text-left border text-[10px] truncate ${
-                      theme.fontPreset === f.id
-                        ? 'border-signal bg-signal/10 text-signal font-bold'
-                        : 'border-hairline text-ink hover:bg-ground-dimmer'
-                    }`}
+                    value={f.id}
+                    className="px-2 py-1 text-left border border-hairline text-ink hover:bg-ground-dimmer text-[10px] truncate cursor-pointer data-[checked]:border-signal data-[checked]:bg-signal/10 data-[checked]:text-signal data-[checked]:font-bold"
                   >
                     {f.name}
-                  </button>
+                  </Radio>
                 ))}
-              </div>
+              </RadioGroup>
             </div>
 
             <div className="space-y-1.5">
               <label className="text-[10px] text-ink-secondary block font-semibold">PESO PRINCIPAL</label>
-              <div className="grid grid-cols-3 gap-1">
+              <SegmentedControl
+                aria-label="Peso tipográfico principal"
+                value={theme.primaryFontWeight || 'bold'}
+                onValueChange={(next) => {
+                  if (next) onChangeTheme({ primaryFontWeight: next as TextWeight });
+                }}
+                className="grid grid-cols-3 gap-1"
+              >
                 {FONT_WEIGHTS.slice(1, 4).map((w) => (
-                  <button
+                  <SegmentedControlItem
                     key={w.id}
-                    type="button"
-                    onClick={() => onChangeTheme({ primaryFontWeight: w.id })}
-                    className={`px-1.5 py-1 text-center border text-[9px] truncate ${
-                      theme.primaryFontWeight === w.id
-                        ? 'border-signal bg-signal/10 text-signal font-bold'
-                        : 'border-hairline text-ink hover:bg-ground-dimmer'
-                    }`}
+                    value={w.id}
+                    className="px-1.5 py-1 text-center border border-hairline text-ink hover:bg-ground-dimmer text-[9px] truncate cursor-pointer data-[checked]:border-signal data-[checked]:bg-signal/10 data-[checked]:text-signal data-[checked]:font-bold"
                   >
                     {w.label.split(' ')[0]}
-                  </button>
+                  </SegmentedControlItem>
                 ))}
-              </div>
+              </SegmentedControl>
             </div>
 
             <div className="space-y-2 pt-1 border-t border-hairline">
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="text-[9px] text-ink-secondary block font-semibold mb-1">ALINEACIÓN</label>
-                  <div className="flex gap-1">
-                    <button
-                      type="button"
-                      onClick={() => onChangeTheme({ textAlign: 'left' })}
-                      className={`pill-button h-6 px-2 text-[9px] flex items-center gap-1 ${
-                        theme.textAlign === 'left' ? 'pill-primary' : 'pill-secondary'
-                      }`}
+                  <SegmentedControl
+                    aria-label="Alineación del texto"
+                    value={theme.textAlign === 'center' ? 'center' : 'left'}
+                    onValueChange={(next) => {
+                      if (next === 'left' || next === 'center') {
+                        onChangeTheme({ textAlign: next });
+                      }
+                    }}
+                    className="flex gap-1"
+                  >
+                    <SegmentedControlItem
+                      value="left"
+                      className="pill-button h-6 px-2 text-[9px] flex items-center gap-1 bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:border-signal data-[checked]:font-semibold"
                     >
-                      <AlignLeft className="w-2.5 h-2.5" />
+                      <AlignLeft className="w-2.5 h-2.5" aria-hidden="true" />
                       <span>Izq</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onChangeTheme({ textAlign: 'center' })}
-                      className={`pill-button h-6 px-2 text-[9px] flex items-center gap-1 ${
-                        theme.textAlign === 'center' ? 'pill-primary' : 'pill-secondary'
-                      }`}
+                    </SegmentedControlItem>
+                    <SegmentedControlItem
+                      value="center"
+                      className="pill-button h-6 px-2 text-[9px] flex items-center gap-1 bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:border-signal data-[checked]:font-semibold"
                     >
-                      <AlignCenter className="w-2.5 h-2.5" />
+                      <AlignCenter className="w-2.5 h-2.5" aria-hidden="true" />
                       <span>Cen</span>
-                    </button>
-                  </div>
+                    </SegmentedControlItem>
+                  </SegmentedControl>
                 </div>
 
                 <div>
                   <label className="text-[9px] text-ink-secondary block font-semibold mb-1">ORDEN IDIOMA</label>
-                  <div className="flex gap-1">
-                    <button
-                      type="button"
-                      onClick={() => onChangeTheme({ languageOrder: 'spanish-top' })}
-                      className={`pill-button h-6 px-2 text-[9px] ${
-                        theme.languageOrder === 'spanish-top' ? 'pill-primary' : 'pill-secondary'
-                      }`}
+                  <SegmentedControl
+                    aria-label="Orden de idioma en pantalla"
+                    value={theme.languageOrder === 'english-top' ? 'english-top' : 'spanish-top'}
+                    onValueChange={(next) => {
+                      if (next === 'spanish-top' || next === 'english-top') {
+                        onChangeTheme({ languageOrder: next });
+                      }
+                    }}
+                    className="flex gap-1"
+                  >
+                    <SegmentedControlItem
+                      value="spanish-top"
+                      className="pill-button h-6 px-2 text-[9px] bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:border-signal data-[checked]:font-semibold"
                     >
                       ES Arriba
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onChangeTheme({ languageOrder: 'english-top' })}
-                      className={`pill-button h-6 px-2 text-[9px] ${
-                        theme.languageOrder === 'english-top' ? 'pill-primary' : 'pill-secondary'
-                      }`}
+                    </SegmentedControlItem>
+                    <SegmentedControlItem
+                      value="english-top"
+                      className="pill-button h-6 px-2 text-[9px] bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:border-signal data-[checked]:font-semibold"
                     >
                       EN Arriba
-                    </button>
-                  </div>
+                    </SegmentedControlItem>
+                  </SegmentedControl>
                 </div>
               </div>
 
@@ -518,48 +609,52 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
                 <label className="text-[9px] text-ink-secondary block font-semibold mb-1">
                   IDIOMA DESTACADO (LETRA GRANDE)
                 </label>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => onChangeTheme({ primaryText: 'translated' })}
-                    className={`pill-button h-6 text-[9px] font-mono ${
-                      theme.primaryText !== 'original' ? 'pill-primary font-bold' : 'pill-secondary'
-                    }`}
+                <SegmentedControl
+                  aria-label="Idioma destacado"
+                  value={theme.primaryText === 'original' ? 'original' : 'translated'}
+                  onValueChange={(next) => {
+                    if (next === 'translated' || next === 'original') {
+                      onChangeTheme({ primaryText: next });
+                    }
+                  }}
+                  className="grid grid-cols-2 gap-1.5"
+                >
+                  <SegmentedControlItem
+                    value="translated"
+                    className="pill-button h-6 text-[9px] font-mono bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:border-signal data-[checked]:font-bold"
                   >
                     Español (Grande)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onChangeTheme({ primaryText: 'original' })}
-                    className={`pill-button h-6 text-[9px] font-mono ${
-                      theme.primaryText === 'original' ? 'pill-primary font-bold' : 'pill-secondary'
-                    }`}
+                  </SegmentedControlItem>
+                  <SegmentedControlItem
+                    value="original"
+                    className="pill-button h-6 text-[9px] font-mono bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:border-signal data-[checked]:font-bold"
                   >
                     Original / EN (Grande)
-                  </button>
-                </div>
+                  </SegmentedControlItem>
+                </SegmentedControl>
               </div>
 
               <div className="pt-2 border-t border-hairline">
                 <label className="text-[9px] text-ink-secondary block font-semibold mb-1.5">COLOR TEXTO ACTIVO</label>
-                <div className="flex items-center gap-1.5">
-                  {HIGHLIGHT_COLORS.map((c) => {
-                    const current = theme.highlightColor || '#ffffff';
-                    const isSelected = current.toLowerCase() === c.hex.toLowerCase();
-                    return (
-                      <button
-                        key={c.hex}
-                        type="button"
-                        onClick={() => onChangeTheme({ highlightColor: c.hex, textColor: c.hex })}
-                        className={`w-5 h-5 border transition-all ${
-                          isSelected ? 'border-signal ring-1 ring-signal scale-110' : 'border-black/30 hover:scale-105'
-                        }`}
-                        style={{ backgroundColor: c.hex }}
-                        title={c.name}
-                      />
-                    );
-                  })}
-                </div>
+                <RadioGroup
+                  aria-label="Color de texto activo"
+                  value={(theme.highlightColor || '#ffffff').toLowerCase()}
+                  onValueChange={(next) => {
+                    if (next) onChangeTheme({ highlightColor: next, textColor: next });
+                  }}
+                  className="flex items-center gap-1.5"
+                >
+                  {HIGHLIGHT_COLORS.map((c) => (
+                    <Radio
+                      key={c.hex}
+                      value={c.hex.toLowerCase()}
+                      aria-label={c.name}
+                      title={c.name}
+                      className="w-5 h-5 border border-black/30 hover:scale-105 transition-all cursor-pointer data-[checked]:border-signal data-[checked]:ring-1 data-[checked]:ring-signal data-[checked]:scale-110"
+                      style={{ backgroundColor: c.hex }}
+                    />
+                  ))}
+                </RadioGroup>
               </div>
             </div>
           </div>
@@ -577,70 +672,50 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
               </span>
             </div>
 
-            <label className="flex items-center justify-between text-xs cursor-pointer bg-ground-dimmer p-2 border border-hairline">
-              <span className="font-bold text-ink text-[11px]">Pulsación de Graves</span>
-              <input
-                type="checkbox"
-                checked={theme.enableBeatEffect ?? true}
-                onChange={(e) => onChangeTheme({ enableBeatEffect: e.target.checked })}
-                className="accent-signal w-3.5 h-3.5"
-              />
-            </label>
+            <CustomizerSwitch
+              label="Pulsación de Graves"
+              checked={theme.enableBeatEffect ?? true}
+              onCheckedChange={(checked) => onChangeTheme({ enableBeatEffect: checked })}
+            />
 
             <div className="space-y-2">
-              <div>
-                <div className="flex justify-between font-mono-data text-[9px] text-ink-secondary mb-1">
-                  <span>Sensibilidad a Transientes</span>
-                  <span>{((theme.beatSensitivity ?? 0.5) * 100).toFixed(0)}%</span>
-                </div>
-                <input
-                  type="range"
-                  min="0.1"
-                  max="1"
-                  step="0.05"
-                  value={theme.beatSensitivity ?? 0.5}
-                  onChange={(e) => onChangeTheme({ beatSensitivity: parseFloat(e.target.value) })}
-                  className="w-full accent-signal h-1 bg-ground-dimmer"
-                />
-              </div>
+              <CustomizerSlider
+                label="Sensibilidad a Transientes"
+                ariaLabel="Sensibilidad a transientes"
+                valueText={`${((theme.beatSensitivity ?? 0.5) * 100).toFixed(0)}%`}
+                min={0.1}
+                max={1}
+                step={0.05}
+                value={theme.beatSensitivity ?? 0.5}
+                onChange={(val) => onChangeTheme({ beatSensitivity: val })}
+              />
 
-              <div>
-                <div className="flex justify-between font-mono-data text-[9px] text-ink-secondary mb-1">
-                  <span>Escala de Graves (Bass)</span>
-                  <span>{(theme.bassScaleIntensity ?? 1).toFixed(1)}x</span>
-                </div>
-                <input
-                  type="range"
-                  min="0"
-                  max="2"
-                  step="0.1"
-                  value={theme.bassScaleIntensity ?? 1}
-                  onChange={(e) => onChangeTheme({ bassScaleIntensity: parseFloat(e.target.value) })}
-                  className="w-full accent-signal h-1 bg-ground-dimmer"
-                />
-              </div>
+              <CustomizerSlider
+                label="Escala de Graves (Bass)"
+                ariaLabel="Escala de graves"
+                valueText={`${(theme.bassScaleIntensity ?? 1).toFixed(1)}x`}
+                min={0}
+                max={2}
+                step={0.1}
+                value={theme.bassScaleIntensity ?? 1}
+                onChange={(val) => onChangeTheme({ bassScaleIntensity: val })}
+              />
             </div>
 
             <div className="pt-2 border-t border-hairline space-y-1.5">
-              <label className="flex items-center justify-between text-[10px] cursor-pointer">
-                <span className="text-ink">Pulso en Bordes (Edge Pulse)</span>
-                <input
-                  type="checkbox"
-                  checked={theme.enableEdgePulse ?? true}
-                  onChange={(e) => onChangeTheme({ enableEdgePulse: e.target.checked })}
-                  className="accent-signal w-3 h-3"
-                />
-              </label>
+              <CustomizerSwitch
+                label="Pulso en Bordes (Edge Pulse)"
+                checked={theme.enableEdgePulse ?? true}
+                onCheckedChange={(checked) => onChangeTheme({ enableEdgePulse: checked })}
+                compact
+              />
 
-              <label className="flex items-center justify-between text-[10px] cursor-pointer">
-                <span className="text-ink">Destellos de Platillos</span>
-                <input
-                  type="checkbox"
-                  checked={theme.enableCymbalShimmer ?? true}
-                  onChange={(e) => onChangeTheme({ enableCymbalShimmer: e.target.checked })}
-                  className="accent-signal w-3 h-3"
-                />
-              </label>
+              <CustomizerSwitch
+                label="Destellos de Platillos"
+                checked={theme.enableCymbalShimmer ?? true}
+                onCheckedChange={(checked) => onChangeTheme({ enableCymbalShimmer: checked })}
+                compact
+              />
             </div>
           </div>
         </div>
@@ -658,63 +733,66 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
             </div>
 
             <div className="space-y-2">
-              <label className="flex items-center justify-between text-xs cursor-pointer bg-ground-dimmer p-2 border border-hairline">
-                <span className="font-bold text-ink text-[11px]">Partículas Ambientales</span>
-                <input
-                  type="checkbox"
-                  checked={theme.enableParticles ?? true}
-                  onChange={(e) => onChangeTheme({ enableParticles: e.target.checked })}
-                  className="accent-signal w-3.5 h-3.5"
-                />
-              </label>
+              <CustomizerSwitch
+                label="Partículas Ambientales"
+                checked={theme.enableParticles ?? true}
+                onCheckedChange={(checked) => onChangeTheme({ enableParticles: checked })}
+              />
 
-              <label className="flex items-center justify-between text-xs cursor-pointer bg-ground-dimmer p-2 border border-hairline">
-                <span className="font-bold text-ink text-[11px]">Brillo / Aura Vocal</span>
-                <input
-                  type="checkbox"
-                  checked={theme.enableVocalGlow ?? true}
-                  onChange={(e) => onChangeTheme({ enableVocalGlow: e.target.checked })}
-                  className="accent-signal w-3.5 h-3.5"
-                />
-              </label>
+              <CustomizerSwitch
+                label="Brillo / Aura Vocal"
+                checked={theme.enableVocalGlow ?? true}
+                onCheckedChange={(checked) => onChangeTheme({ enableVocalGlow: checked })}
+              />
             </div>
 
             <div className="space-y-2 pt-2 border-t border-hairline">
               <label className="text-[10px] text-ink-secondary block font-semibold">VISIBILIDAD DE VERSOS</label>
               <div className="grid grid-cols-2 gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => onChangeTheme({ showOriginal: !theme.showOriginal })}
-                  className={`pill-button h-6 text-[9px] ${
-                    theme.showOriginal ? 'pill-primary' : 'pill-secondary'
-                  }`}
+                <Toggle
+                  pressed={Boolean(theme.showOriginal)}
+                  onPressedChange={(pressed) => onChangeTheme({ showOriginal: pressed })}
+                  className="pill-button h-6 text-[9px] bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[pressed]:bg-signal data-[pressed]:text-ground data-[pressed]:border-signal data-[pressed]:font-semibold"
                 >
                   Original: {theme.showOriginal ? 'ON' : 'OFF'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onChangeTheme({ showTranslation: !theme.showTranslation })}
-                  className={`pill-button h-6 text-[9px] ${
-                    theme.showTranslation ? 'pill-primary' : 'pill-secondary'
-                  }`}
+                </Toggle>
+                <Toggle
+                  pressed={Boolean(theme.showTranslation)}
+                  onPressedChange={(pressed) => onChangeTheme({ showTranslation: pressed })}
+                  className="pill-button h-6 text-[9px] bg-transparent text-ink border border-hairline hover:border-signal hover:text-signal data-[pressed]:bg-signal data-[pressed]:text-ground data-[pressed]:border-signal data-[pressed]:font-semibold"
                 >
                   Traducción: {theme.showTranslation ? 'ON' : 'OFF'}
-                </button>
+                </Toggle>
               </div>
 
               <div>
                 <label className="text-[9px] text-ink-secondary block font-semibold mb-1">SOMBRA DE TEXTO</label>
-                <select
+                <Select
+                  items={SHADOW_STYLES}
                   value={theme.textShadowStyle || 'subtle'}
-                  onChange={(e) => onChangeTheme({ textShadowStyle: e.target.value as any })}
-                  className="w-full bg-ground-dimmer border border-hairline px-2 py-1 text-[10px] text-ink focus:outline-none"
+                  onValueChange={(next) => {
+                    if (next) onChangeTheme({ textShadowStyle: next as TextShadowStyle });
+                  }}
                 >
-                  {SHADOW_STYLES.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.name}
-                    </option>
-                  ))}
-                </select>
+                  <SelectTrigger
+                    aria-label="Sombra de texto"
+                    className="w-full bg-ground-dimmer border border-hairline px-2 py-1 text-[10px] text-ink flex items-center justify-between cursor-pointer focus:outline-none focus:border-signal"
+                  >
+                    <SelectValue />
+                    <ChevronDown className="w-3 h-3 text-ink-muted" aria-hidden="true" />
+                  </SelectTrigger>
+                  <SelectContent className="min-w-(--anchor-width) z-50 bg-ground border border-hairline shadow-xl p-1 font-mono text-[10px]">
+                    {SHADOW_STYLES.map((s) => (
+                      <SelectItem
+                        key={s.value}
+                        value={s.value}
+                        className="px-2 py-1.5 cursor-pointer text-ink data-[highlighted]:bg-ground-dimmer data-[selected]:text-signal"
+                      >
+                        {s.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
             </div>
           </div>

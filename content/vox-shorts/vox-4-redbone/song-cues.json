@@ -1,0 +1,22 @@
+{
+  "audio": "media/projects/vox-4-redbone/song.mp3",
+  "duration_s": 326.93,
+  "model": "gemini-3.5-flash-lite",
+  "cues": {
+    "intro_groove_hook": {
+      "start": 7.0,
+      "end": 9.65,
+      "note": "Clean iconic Redbone bassline + synth opening groove"
+    },
+    "stay_woke_falsetto": {
+      "start": 94.5,
+      "end": 98.25,
+      "note": "Donald Glover high falsetto chorus 'But stay woke...' recorded via tape speed-up"
+    },
+    "instrumental_bed": {
+      "start": 220.0,
+      "end": 285.0,
+      "note": "Lush instrumental outro stretch for narration underlay"
+    }
+  }
+}

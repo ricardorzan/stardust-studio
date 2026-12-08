@@ -32,10 +32,10 @@ const PRESETS: FieldPreset[] = [
     cell3: { label: 'PHONETIC ENGINE', value: 'Native Audio', desc: 'Web Speech API synthesis rate 0.85x' },
   },
   {
-    id: 'achromatic-dark',
-    name: 'CORE // ACHROMATIC',
-    ground: 'var(--color-ink)',
-    ink: 'var(--color-ground)',
+    id: 'nocturnal-deep',
+    name: 'CORE // NOCTURNAL',
+    ground: 'var(--color-ground-deep)',
+    ink: 'var(--color-ink)',
     cell1: { label: 'INGESTION PROTOCOL', value: 'Genius + LRC', desc: '1-Click automatic lyrics & audio retrieval' },
     cell2: { label: 'SAMPLING RATE', value: '96kHz / 24-Bit', desc: 'Uncompressed master PCM audio stream' },
     cell3: { label: 'PIPELINE DRIFT', value: 'Zero-Interpolation', desc: 'Direct-drive phase lock on master clock' },
@@ -57,7 +57,7 @@ export const FieldSwapAndSpecSection: React.FC = () => {
 
   const specListCol2 = [
     { label: 'Video Render Compositor', value: 'Remotion 60FPS Engine' },
-    { label: 'Typography Rasterizer', value: 'Vector DirectPath Archivo' },
+    { label: 'Typography Rasterizer', value: 'Instrument Serif + Plus Jakarta Sans' },
     { label: 'Slang & Informal Lexicon', value: 'Real Lyric Corpus (ain\'t, gonna)' },
     { label: 'Speech Synthesis Voice', value: 'US/UK English Phonetics' },
     { label: 'Database Ingestion', value: 'Genius API + LRCLIB Hybrid' },

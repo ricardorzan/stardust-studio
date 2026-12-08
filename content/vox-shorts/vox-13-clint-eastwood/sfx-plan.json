@@ -1,0 +1,24 @@
+{
+  "master": "remotion/out/Vox13ClintEastwood-voiced.mp4",
+  "master_fps": 30,
+  "catalog": "media/library/sfx/catalog.json",
+  "render": {
+    "preview": "remotion/out/Vox13ClintEastwood-voiced.mp4",
+    "out": "vox-shorts/vox-13-clint-eastwood/output/vox-13-sfx.mp4",
+    "end_s": 50.0,
+    "duck": false
+  },
+  "note": "Sparse nocturnal editorial SFX (-11 to -14 dB). Zero SFX during the original Clint Eastwood chorus swell (36.50-42.95s).",
+  "events": [
+    { "at_s": 3.15, "sfx_id": "page-flip", "gain_db": -13, "shot": "omnichord", "cue": "Suzuki Omnichord cutout slides in" },
+    { "at_s": 9.10, "sfx_id": "pencil-scribble", "gain_db": -13, "shot": "omnichord", "cue": "Hand-drawn arrow points to Omnichord strumplate" },
+    { "at_s": 11.65, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "rock1", "cue": "Transition into drum machine desk" },
+    { "at_s": 15.88, "sfx_id": "ui-toggle-on", "gain_db": -10, "shot": "rock1", "cue": "Physical ROCK 1 preset button pressed" },
+    { "at_s": 23.00, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "layers", "cue": "Transition into 4-track melodica studio" },
+    { "at_s": 25.69, "sfx_id": "ui-toggle-on", "gain_db": -13, "shot": "layers", "cue": "Track 02 Melodica ON" },
+    { "at_s": 27.07, "sfx_id": "ui-toggle-on", "gain_db": -13, "shot": "layers", "cue": "Track 03 Dark Chords ON" },
+    { "at_s": 29.01, "sfx_id": "stamp-hit", "gain_db": -12, "shot": "layers", "cue": "Track 04 Del the Funky Homosapien ON" },
+    { "at_s": 42.98, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "closing", "cue": "Exit chorus swell into closing loop" },
+    { "at_s": 47.08, "sfx_id": "chime-reward", "gain_db": -14, "optional": true, "shot": "closing", "cue": "Editorial chime on 'botón de fábrica'" }
+  ]
+}

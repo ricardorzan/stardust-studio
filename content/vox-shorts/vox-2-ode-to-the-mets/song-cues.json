@@ -1,0 +1,27 @@
+{
+  "audio": "media/projects/vox-2-ode-to-the-mets/song.mp3",
+  "duration_s": 353.3,
+  "model": "gemini-3.5-flash-lite",
+  "cues": {
+    "drums_please_fab": {
+      "start": 101.6,
+      "end": 105.0,
+      "note": "Exact spoken 'Drums please, Fab' (101.8-103.2s) through drum drop (103.9-105.0s)"
+    },
+    "intro_drums_hook": {
+      "start": 103.9,
+      "end": 106.5,
+      "note": "Clean recognizable drum + synth groove immediately after 'Drums please, Fab'"
+    },
+    "gone_now_old_times": {
+      "start": 258.9,
+      "end": 262.9,
+      "note": "Outro vocal snippet: 'Gone now are the old times'"
+    },
+    "instrumental_bed": {
+      "start": 155.0,
+      "end": 220.0,
+      "note": "Mellow rhythmic/atmospheric stretch well suited for narration underlay"
+    }
+  }
+}

@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from 'react';
 import { Player, PlayerRef } from '@remotion/player';
+import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/react/segmented-control';
 import { SpotifyLyricsComposition } from '@/remotion/SpotifyLyricsComposition';
 import { LyricLine, VideoTheme } from '@/types/lyrics';
 import { Monitor, Smartphone, Play } from 'lucide-react';
@@ -47,8 +48,8 @@ export const VideoPreviewPlayer: React.FC<VideoPreviewPlayerProps> = ({
   const isVertical = theme.aspectRatio === '9:16';
   const compositionWidth = isVertical ? 1080 : 1920;
   const compositionHeight = isVertical ? 1920 : 1080;
-  const fps = 30;
-  const durationInFrames = Math.max(30, Math.ceil((audioDuration || 30) * fps));
+  const fps = theme.fps === 60 ? 60 : 30;
+  const durationInFrames = Math.max(fps, Math.ceil((audioDuration || 30) * fps));
 
   // Mantener referencias estables de callbacks para evitar recrear event listeners en cada tick
   const onTimeUpdateRef = useRef(onTimeUpdate);
@@ -147,47 +148,38 @@ export const VideoPreviewPlayer: React.FC<VideoPreviewPlayerProps> = ({
             MONITOR DE VIDEO
           </h2>
           <span className="text-[11px] text-ink-muted font-mono hidden sm:inline">
-            · Remotion 60 FPS
+            · Remotion {fps} FPS
           </span>
         </div>
 
         {/* Selector de Aspect Ratio Moderno (Pill Segmentado) */}
-        <div
-          className="flex items-center gap-1 bg-ground-dimmer/70 p-1 rounded-full border border-hairline/60"
-          role="tablist"
+        <SegmentedControl
           aria-label="Relación de aspecto"
+          value={theme.aspectRatio}
+          onValueChange={(val) => {
+            if (val === '16:9' || val === '9:16') {
+              onChangeAspectRatio(val);
+            }
+          }}
+          className="flex items-center gap-1 bg-ground-dimmer/70 p-1 rounded-full border border-hairline/60"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={!isVertical}
-            onClick={() => onChangeAspectRatio('16:9')}
-            className={`h-7 px-3 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
-              !isVertical
-                ? 'bg-ink text-ground shadow-sm'
-                : 'text-ink-secondary hover:text-ink hover:bg-ground/50'
-            }`}
+          <SegmentedControlItem
+            value="16:9"
+            className="h-7 px-3 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer text-ink-secondary hover:text-ink hover:bg-ground/50 data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:shadow-sm"
             title="Formato Horizontal (16:9 para YouTube / TV)"
           >
-            <Monitor className="w-3.5 h-3.5" />
+            <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
             <span>16:9</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={isVertical}
-            onClick={() => onChangeAspectRatio('9:16')}
-            className={`h-7 px-3 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
-              isVertical
-                ? 'bg-ink text-ground shadow-sm'
-                : 'text-ink-secondary hover:text-ink hover:bg-ground/50'
-            }`}
+          </SegmentedControlItem>
+          <SegmentedControlItem
+            value="9:16"
+            className="h-7 px-3 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer text-ink-secondary hover:text-ink hover:bg-ground/50 data-[checked]:bg-signal data-[checked]:text-ground data-[checked]:shadow-sm"
             title="Formato Vertical (9:16 para TikTok / Shorts / Reels)"
           >
-            <Smartphone className="w-3.5 h-3.5" />
+            <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
             <span>9:16</span>
-          </button>
-        </div>
+          </SegmentedControlItem>
+        </SegmentedControl>
       </div>
 
       {/* Visor de Video: Escenario Limpio y Des-encapsulado */}

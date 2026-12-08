@@ -19,6 +19,8 @@ export interface SpotifyLyricsCompositionProps {
 }
 
 const FONT_PRESET_MAP: Record<string, string> = {
+  'stardust-editorial': '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+  'instrument-serif': '"Instrument Serif", Georgia, serif',
   'spotify-sans': '-apple-system, BlinkMacSystemFont, "Circular", "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
   'modern-inter': '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
   'poppins': '"Poppins", sans-serif',
@@ -549,8 +551,9 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
 
   const currentScrollY = anchorY - targetTop;
 
-  // Paleta de gradientes Spotify
+  // Paleta de gradientes (Nocturnal Archive oficial + presets Spotify)
   const gradientStyles: Record<string, string> = {
+    'stardust-nocturnal': 'linear-gradient(155deg, #09191E 0%, #112830 58%, #1A484E 100%)',
     'spotify-moss': 'linear-gradient(175deg, #374233 0%, #262e23 45%, #181d16 100%)',
     spotify: 'radial-gradient(circle at 50% 25%, #1e4d2b 0%, #112618 55%, #0b130e 100%)',
     midnight: 'linear-gradient(180deg, #1f2228 0%, #121417 60%, #0a0a0c 100%)',
@@ -561,8 +564,8 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
 
   const currentGradient =
     gradientStyles[theme.gradientPreset] ||
-    gradientStyles['spotify-moss'] ||
-    gradientStyles.midnight;
+    gradientStyles['stardust-nocturnal'] ||
+    gradientStyles['spotify-moss'];
 
   // Estilos de sombra y contraste tipográfico nítido y legible (sin distorsión de ritmo en la letra)
   const getShadowStyle = (activation: number, isPrimary: boolean): string => {
@@ -623,7 +626,7 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
           style={{
             position: 'absolute',
             inset: 0,
-            backgroundColor: '#0a0d0a',
+            backgroundColor: '#09191E',
             backgroundImage: currentGradient,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
@@ -749,7 +752,7 @@ export const SpotifyLyricsComposition: React.FC<SpotifyLyricsCompositionProps> =
           zIndex: 3,
           pointerEvents: 'none',
           background:
-            'linear-gradient(180deg, rgba(10,13,10,0.92) 0%, rgba(10,13,10,0) 18%, rgba(10,13,10,0) 80%, rgba(8,10,8,0.96) 100%)',
+            'linear-gradient(180deg, rgba(9,25,30,0.92) 0%, rgba(9,25,30,0) 18%, rgba(9,25,30,0) 80%, rgba(9,25,30,0.96) 100%)',
         }}
       />
 

@@ -4,7 +4,12 @@ import { startRenderJob } from '@/lib/renderManager';
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const jobId = await startRenderJob(body);
+    const origin = new URL(req.url).origin;
+    const jobId = await startRenderJob({
+      ...body,
+      title: body.title || body.songTitle || 'Lyric Video',
+      origin,
+    });
 
     return NextResponse.json({
       success: true,

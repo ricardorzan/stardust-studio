@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Toggle } from '@ui-sdk/react/toggle';
 import { GrammarCategory } from '@/types/learn';
 import { Eye, EyeOff, Layers } from 'lucide-react';
 
@@ -78,17 +79,13 @@ export const GrammarFilterBar: React.FC<GrammarFilterBarProps> = ({
           );
 
           return (
-            <button
+            <Toggle
               key={group.id}
-              type="button"
-              onClick={() => {
+              pressed={isActive}
+              onPressedChange={() => {
                 group.countKey.forEach((cat) => onToggleCategory(cat));
               }}
-              className={`pill-button shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono tracking-wide transition-all select-none cursor-pointer ${
-                isActive
-                  ? 'bg-signal/10 text-ink border border-signal font-semibold shadow-xs'
-                  : 'bg-ground text-ink-muted border border-hairline hover:text-ink hover:border-hairline-bright'
-              }`}
+              className="pill-button shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono tracking-wide transition-all select-none cursor-pointer bg-ground text-ink-muted border border-hairline hover:text-ink data-[pressed]:bg-signal/10 data-[pressed]:text-ink data-[pressed]:border-signal data-[pressed]:font-semibold data-[pressed]:shadow-xs"
             >
               {/* Technical Signal Accent Dot */}
               <span
@@ -107,7 +104,7 @@ export const GrammarFilterBar: React.FC<GrammarFilterBarProps> = ({
               >
                 {totalCount}
               </span>
-            </button>
+            </Toggle>
           );
         })}
       </div>
@@ -121,20 +118,16 @@ export const GrammarFilterBar: React.FC<GrammarFilterBarProps> = ({
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={onToggleTranslation}
-          className={`pill-button shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 border text-[10px] font-mono tracking-wide transition-colors cursor-pointer ${
-            showTranslation
-              ? 'bg-signal/10 text-ink border-signal font-semibold'
-              : 'bg-ground text-ink-muted border border-hairline hover:text-ink'
-          }`}
+        <Toggle
+          pressed={showTranslation}
+          onPressedChange={onToggleTranslation}
+          className="pill-button shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 border text-[10px] font-mono tracking-wide transition-colors cursor-pointer bg-ground text-ink-muted border-hairline hover:text-ink data-[pressed]:bg-signal/10 data-[pressed]:text-ink data-[pressed]:border-signal data-[pressed]:font-semibold"
           title="Alternar subtítulos en español"
         >
           {showTranslation ? (
-            <Eye className="w-3 h-3 text-signal shrink-0" />
+            <Eye className="w-3 h-3 text-signal shrink-0" aria-hidden="true" />
           ) : (
-            <EyeOff className="w-3 h-3 text-ink-muted shrink-0" />
+            <EyeOff className="w-3 h-3 text-ink-muted shrink-0" aria-hidden="true" />
           )}
           <span className="whitespace-nowrap">
             TRADUCCIÓN:{' '}
@@ -142,7 +135,7 @@ export const GrammarFilterBar: React.FC<GrammarFilterBarProps> = ({
               {showTranslation ? 'ON' : 'OFF'}
             </span>
           </span>
-        </button>
+        </Toggle>
       </div>
     </div>
   );

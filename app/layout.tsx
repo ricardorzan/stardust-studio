@@ -1,25 +1,46 @@
 import type { Metadata } from 'next';
-import { Archivo, IBM_Plex_Mono } from 'next/font/google';
+import {
+  Instrument_Serif,
+  Plus_Jakarta_Sans,
+  Inter,
+  JetBrains_Mono,
+} from 'next/font/google';
+import { StardustToaster } from '@/components/StardustToaster';
 import './globals.css';
 
-const archivo = Archivo({
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['700', '800', '900'],
+  weight: ['400'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
   variable: '--font-display',
   display: 'swap',
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
+  variable: '--font-body',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-mono',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'STARDUST. // Achromatic Technical Audio & Lyric Synchronization Engine',
+  title: 'STARDUST. // Nocturnal Audio & Lyric Synchronization Studio',
   description:
-    'A poster-scale wordmark interlocked with a photographic product subject on a two-colour achromatic ground, with monospaced technical metadata pinned to every edge.',
+    'Ecosistema bilingüe @stardustletras: editor de lyric videos con Remotion, fábrica de FaceLess Shorts con IA y estudio interactivo de inglés en Learn.',
 };
 
 export default function RootLayout({
@@ -28,7 +49,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${ibmPlexMono.variable}`} suppressHydrationWarning>
+    <html
+      lang="es"
+      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -42,8 +67,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-ground text-ink antialiased selection:bg-signal selection:text-white">
+      <body className="min-h-screen bg-ground text-ink antialiased selection:bg-signal selection:text-ground">
         {children}
+        <StardustToaster />
       </body>
     </html>
   );

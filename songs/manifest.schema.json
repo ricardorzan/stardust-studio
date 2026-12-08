@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stardustletras.local/schemas/song-bundle.manifest.json",
+  "title": "Stardust Song Bundle Manifest",
+  "description": "Contrato compartido entre Stardust Studio, FaceLess Shorts y Learn para reutilizar audio, portada, letra oficial y traducción artística ES/EN.",
+  "type": "object",
+  "required": ["slug", "title", "artist", "paths"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Identificador URL-safe en kebab-case (ej. clint-eastwood, ode-to-the-mets)."
+    },
+    "title": {
+      "type": "string"
+    },
+    "artist": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1900,
+      "maximum": 2100
+    },
+    "bpm": {
+      "type": "number",
+      "minimum": 30,
+      "maximum": 300
+    },
+    "paths": {
+      "type": "object",
+      "required": ["audio", "cover"],
+      "properties": {
+        "audio": { "type": "string", "description": "Ruta relativa a song.mp3" },
+        "cover": { "type": "string", "description": "Ruta relativa a cover.jpg" },
+        "lyrics": { "type": "string", "description": "Ruta relativa a lyrics.json o LRC" },
+        "translation": { "type": "string", "description": "Ruta relativa a traducción artística ES/EN" },
+        "alignedWords": { "type": "string", "description": "Ruta relativa a lyrics.gen.ts o alineación por palabra" }
+      },
+      "additionalProperties": false
+    },
+    "outputs": {
+      "type": "object",
+      "properties": {
+        "youtubeStudio": { "type": "string", "description": "Proyecto o preset en stardust-studio" },
+        "shortVox": { "type": "string", "description": "Carpeta en faceless-shorts/vox-shorts/ (ej. vox-13-clint-eastwood)" },
+        "learnSlug": { "type": "string", "description": "Query/slug en /learn" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

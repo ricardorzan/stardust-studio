@@ -1,6 +1,15 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from '@ui-sdk/react/autocomplete';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
 import {
   Search,
   Loader2,
@@ -9,7 +18,6 @@ import {
   Upload,
   ArrowRight,
   Sparkles,
-  CheckCircle2,
   AlertCircle,
   FileAudio,
   Radio,
@@ -42,7 +50,6 @@ export const StudioUnifiedIngest: React.FC<StudioUnifiedIngestProps> = ({
   const [results, setResults] = useState<GeniusTrackItem[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [selectedIndex, setSelectedIndex] = useState(0);
 
   // Modo URL
   const [urlInput, setUrlInput] = useState('');
@@ -67,24 +74,12 @@ export const StudioUnifiedIngest: React.FC<StudioUnifiedIngestProps> = ({
   const [fallbackAudioUrl, setFallbackAudioUrl] = useState('');
 
   const searchTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
-        setIsDropdownOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
   // Búsqueda en catálogo con debounce
   const handleQueryChange = (val: string) => {
     setQuery(val);
     setErrorMsg(null);
-    setSelectedIndex(0);
 
     if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current);
 
@@ -115,25 +110,6 @@ export const StudioUnifiedIngest: React.FC<StudioUnifiedIngestProps> = ({
         setIsSearching(false);
       }
     }, 320);
-  };
-
-  const handleCatalogKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (!isDropdownOpen || results.length === 0) return;
-
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      setSelectedIndex((prev) => (prev + 1) % results.length);
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      setSelectedIndex((prev) => (prev - 1 + results.length) % results.length);
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      if (results[selectedIndex]) {
-        handleSelectCatalogTrack(results[selectedIndex]);
-      }
-    } else if (e.key === 'Escape') {
-      setIsDropdownOpen(false);
-    }
   };
 
   // 1. Ingesta desde Catálogo
@@ -361,58 +337,46 @@ export const StudioUnifiedIngest: React.FC<StudioUnifiedIngestProps> = ({
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto space-y-6" ref={wrapperRef}>
-      {/* Selector de Modo de Ingesta (Segmented Control Técnico) */}
+    <Tabs
+      value={activeMode}
+      onValueChange={(next) => {
+        if (next === 'catalog' || next === 'url' || next === 'file') {
+          setActiveMode(next);
+          setErrorMsg(null);
+        }
+      }}
+      className="w-full max-w-3xl mx-auto space-y-6"
+    >
+      {/* Selector de Modo de Ingesta (Tabs UI SDK) */}
       <div className="flex items-center justify-between border-b border-hairline pb-3">
-        <div className="flex items-center gap-1 bg-ground-dimmer p-1 border border-hairline">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveMode('catalog');
-              setErrorMsg(null);
-            }}
-            className={`pill-button h-8 px-4 text-xs font-mono transition-all flex items-center gap-2 ${
-              activeMode === 'catalog'
-                ? 'pill-primary'
-                : 'text-ink-secondary hover:text-ink'
-            }`}
+        <TabsList
+          aria-label="Modo de ingesta"
+          className="flex items-center gap-1 bg-ground-dimmer p-1 border border-hairline"
+        >
+          <TabsTab
+            value="catalog"
+            className="pill-button h-8 px-4 text-xs font-mono transition-all flex items-center gap-2 text-ink-secondary hover:text-ink border border-transparent data-[selected]:bg-signal data-[selected]:text-ground data-[selected]:border-signal data-[selected]:font-semibold"
           >
-            <Radio className="w-3.5 h-3.5" />
+            <Radio className="w-3.5 h-3.5" aria-hidden="true" />
             <span>CATÁLOGO GLOBAL</span>
-          </button>
+          </TabsTab>
 
-          <button
-            type="button"
-            onClick={() => {
-              setActiveMode('url');
-              setErrorMsg(null);
-            }}
-            className={`pill-button h-8 px-4 text-xs font-mono transition-all flex items-center gap-2 ${
-              activeMode === 'url'
-                ? 'pill-primary'
-                : 'text-ink-secondary hover:text-ink'
-            }`}
+          <TabsTab
+            value="url"
+            className="pill-button h-8 px-4 text-xs font-mono transition-all flex items-center gap-2 text-ink-secondary hover:text-ink border border-transparent data-[selected]:bg-signal data-[selected]:text-ground data-[selected]:border-signal data-[selected]:font-semibold"
           >
-            <Link2 className="w-3.5 h-3.5" />
+            <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>ENLACE DIRECTO</span>
-          </button>
+          </TabsTab>
 
-          <button
-            type="button"
-            onClick={() => {
-              setActiveMode('file');
-              setErrorMsg(null);
-            }}
-            className={`pill-button h-8 px-4 text-xs font-mono transition-all flex items-center gap-2 ${
-              activeMode === 'file'
-                ? 'pill-primary'
-                : 'text-ink-secondary hover:text-ink'
-            }`}
+          <TabsTab
+            value="file"
+            className="pill-button h-8 px-4 text-xs font-mono transition-all flex items-center gap-2 text-ink-secondary hover:text-ink border border-transparent data-[selected]:bg-signal data-[selected]:text-ground data-[selected]:border-signal data-[selected]:font-semibold"
           >
-            <Upload className="w-3.5 h-3.5" />
+            <Upload className="w-3.5 h-3.5" aria-hidden="true" />
             <span>MASTER LOCAL</span>
-          </button>
-        </div>
+          </TabsTab>
+        </TabsList>
 
         <span className="font-mono-meta text-ink-muted text-[10px] hidden sm:inline">
           INGEST_DECK // V2.0
@@ -489,88 +453,117 @@ export const StudioUnifiedIngest: React.FC<StudioUnifiedIngestProps> = ({
       )}
 
       {/* MODO 1: BÚSQUEDA EN CATÁLOGO */}
-      {activeMode === 'catalog' && !missingAudioTrack && (
-        <div className="relative space-y-4">
-          <div className="flex items-center bg-ground-dimmer border border-hairline focus-within:border-ink focus-within:bg-ground transition-colors px-4 py-3.5">
-            <span className="font-mono text-signal text-sm mr-3 font-bold select-none">&gt;</span>
-            <input
-              type="text"
+      <TabsPanel value="catalog">
+        {!missingAudioTrack && (
+          <div className="relative space-y-4">
+            <Autocomplete
+              filter={false}
+              autoHighlight
               value={query}
-              onChange={(e) => handleQueryChange(e.target.value)}
-              onKeyDown={handleCatalogKeyDown}
+              open={isDropdownOpen && results.length > 0 && !isProcessing}
+              status={isSearching ? 'loading' : 'idle'}
               disabled={isProcessing}
-              placeholder="Escribe el nombre de la canción o artista (ej: Bohemian Rhapsody, Billie Eilish)..."
-              className="w-full bg-transparent text-ink placeholder:text-ink-muted text-sm font-mono focus:outline-none"
-            />
-            {isSearching ? (
-              <Loader2 className="w-4 h-4 text-signal animate-spin shrink-0" />
-            ) : (
-              <Search className="w-4 h-4 text-ink-muted shrink-0" />
-            )}
-          </div>
-
-          {/* DROPDOWN DE RESULTADOS LIMPIO Y TÉCNICO */}
-          {isDropdownOpen && results.length > 0 && (
-            <div className="absolute top-full left-0 right-0 z-40 mt-1 bg-ground border border-hairline shadow-2xl max-h-96 overflow-y-auto divide-y divide-hairline">
-              <div className="px-3 py-1.5 bg-ground-dimmer font-mono-meta text-[10px] text-ink-muted flex items-center justify-between">
-                <span>RESULTADOS LRCLIB // GENIUS ({results.length})</span>
-                <span>[ENTER PARA SELECCIONAR]</span>
+              onOpenChange={(next) => {
+                if (!next) setIsDropdownOpen(false);
+                else if (results.length > 0) setIsDropdownOpen(true);
+              }}
+              onValueChange={(next, details) => {
+                if (details.reason === 'item-press' && details.item) {
+                  const chosen = results.find(
+                    (t, idx) => String(t.id ?? idx) === details.item?.value
+                  );
+                  if (chosen) {
+                    handleSelectCatalogTrack(chosen);
+                    return;
+                  }
+                }
+                handleQueryChange(next);
+              }}
+            >
+              <div className="flex items-center bg-ground-dimmer border border-hairline focus-within:border-ink focus-within:bg-ground transition-colors px-4 py-3.5">
+                <span className="font-mono text-signal text-sm mr-3 font-bold select-none">&gt;</span>
+                <AutocompleteInput
+                  aria-label="Buscar canción o artista en catálogo"
+                  placeholder="Escribe el nombre de la canción o artista (ej: Bohemian Rhapsody, Billie Eilish)..."
+                  className="w-full bg-transparent text-ink placeholder:text-ink-muted text-sm font-mono focus:outline-none"
+                />
+                {isSearching ? (
+                  <Loader2 className="w-4 h-4 text-signal animate-spin shrink-0" />
+                ) : (
+                  <Search className="w-4 h-4 text-ink-muted shrink-0" />
+                )}
               </div>
-              {results.map((track, idx) => (
-                <button
-                  key={`${track.id}-${idx}`}
-                  type="button"
-                  onClick={() => handleSelectCatalogTrack(track)}
-                  className={`w-full text-left px-4 py-3 flex items-center justify-between gap-4 transition-colors font-mono ${
-                    selectedIndex === idx ? 'bg-ground-dimmer' : 'hover:bg-ground-dimmer/60'
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    {track.thumbnailUrl ? (
-                      <img
-                        src={track.thumbnailUrl}
-                        alt="cover"
-                        className="w-9 h-9 object-cover border border-hairline shrink-0"
-                      />
-                    ) : (
-                      <div className="w-9 h-9 bg-ground-dimmer border border-hairline flex items-center justify-center shrink-0">
-                        <Music className="w-4 h-4 text-ink-muted" />
+
+              <AutocompleteContent
+                side="bottom"
+                align="start"
+                sideOffset={4}
+                className="w-(--anchor-width) z-50 bg-ground border border-hairline shadow-2xl max-h-96 overflow-y-auto outline-none"
+              >
+                <div className="px-3 py-1.5 bg-ground-dimmer font-mono-meta text-[10px] text-ink-muted flex items-center justify-between border-b border-hairline">
+                  <span>RESULTADOS LRCLIB // GENIUS ({results.length})</span>
+                  <span>[ENTER PARA SELECCIONAR]</span>
+                </div>
+                <AutocompleteEmpty className="px-4 py-3 text-xs font-mono text-ink-muted">
+                  Sin coincidencias en catálogo.
+                </AutocompleteEmpty>
+                <AutocompleteList className="divide-y divide-hairline">
+                  {results.map((track, idx) => (
+                    <AutocompleteItem
+                      key={`${track.id}-${idx}`}
+                      value={String(track.id ?? idx)}
+                      label={`${track.title} — ${track.artist}`}
+                      className="w-full text-left px-4 py-3 flex items-center justify-between gap-4 transition-colors font-mono cursor-pointer hover:bg-ground-dimmer/60 data-[highlighted]:bg-ground-dimmer outline-none"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        {track.thumbnailUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={track.thumbnailUrl}
+                            alt="cover"
+                            className="w-9 h-9 object-cover border border-hairline shrink-0"
+                          />
+                        ) : (
+                          <div className="w-9 h-9 bg-ground-dimmer border border-hairline flex items-center justify-center shrink-0">
+                            <Music className="w-4 h-4 text-ink-muted" />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-ink truncate">{track.title}</div>
+                          <div className="text-[11px] text-ink-secondary truncate">{track.artist}</div>
+                        </div>
                       </div>
-                    )}
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold text-ink truncate">{track.title}</div>
-                      <div className="text-[11px] text-ink-secondary truncate">{track.artist}</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-mono-meta text-[9px] text-signal bg-signal/10 px-2 py-0.5 border border-signal/20">
-                      AUTO-SYNC
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-ink-muted" />
-                  </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="font-mono-meta text-[9px] text-signal bg-signal/10 px-2 py-0.5 border border-signal/20">
+                          AUTO-SYNC
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-ink-muted" />
+                      </div>
+                    </AutocompleteItem>
+                  ))}
+                </AutocompleteList>
+              </AutocompleteContent>
+            </Autocomplete>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1 font-mono-meta text-[10px] text-ink-muted">
+              <span>SUGERENCIAS:</span>
+              {['Starboy', 'Blinding Lights', 'Coldplay Fix You', 'Adele Hello'].map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => handleQueryChange(s)}
+                  className="underline hover:text-signal cursor-pointer"
+                >
+                  {s}
                 </button>
               ))}
             </div>
-          )}
-
-          <div className="flex flex-wrap items-center gap-2 pt-1 font-mono-meta text-[10px] text-ink-muted">
-            <span>SUGERENCIAS:</span>
-            {['Starboy', 'Blinding Lights', 'Coldplay Fix You', 'Adele Hello'].map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => handleQueryChange(s)}
-                className="underline hover:text-signal cursor-pointer"
-              >
-                {s}
-              </button>
-            ))}
           </div>
-        </div>
-      )}
+        )}
+      </TabsPanel>
 
       {/* MODO 2: ENLACE DIRECTO */}
-      {activeMode === 'url' && (
+      <TabsPanel value="url">
         <form onSubmit={handleImportByUrl} className="space-y-4">
           <div className="space-y-2">
             <label className="font-mono-meta text-[11px] text-ink-secondary block">
@@ -600,10 +593,10 @@ export const StudioUnifiedIngest: React.FC<StudioUnifiedIngestProps> = ({
             </button>
           </div>
         </form>
-      )}
+      </TabsPanel>
 
       {/* MODO 3: MASTER LOCAL */}
-      {activeMode === 'file' && (
+      <TabsPanel value="file">
         <form onSubmit={handleProcessLocalMaster} className="space-y-4 font-mono">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -679,7 +672,7 @@ export const StudioUnifiedIngest: React.FC<StudioUnifiedIngestProps> = ({
             </button>
           </div>
         </form>
-      )}
-    </div>
+      </TabsPanel>
+    </Tabs>
   );
 };

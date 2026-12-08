@@ -17,7 +17,8 @@ export const ProductSubject: React.FC<ProductSubjectProps> = ({
     <div
       className={`pointer-events-none select-none relative ${className}`}
       style={{
-        filter: 'drop-shadow(0 26px 34px rgba(13, 13, 15, 0.20))',
+        filter:
+          'drop-shadow(0 28px 42px rgba(4, 14, 18, 0.78)) drop-shadow(0 0 24px rgba(90, 194, 176, 0.14))',
         ...style,
       }}
     >

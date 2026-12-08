@@ -1,0 +1,753 @@
+{
+  "id": "vox-3-nights",
+  "title": "Frank Ocean — Nights",
+  "composition": "Vox3Nights",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 59.0
+  },
+  "voicePlan": "elevenlabs:hpp4J3VqNfWAUOO0d1Us",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Hay un segundo exacto en esta canción que parte un álbum entero por la mitad.",
+      "start": 0.25,
+      "end": 4.8,
+      "words": [
+        {
+          "w": "Hay",
+          "start": 0.25,
+          "end": 0.436
+        },
+        {
+          "w": "un",
+          "start": 0.494,
+          "end": 0.563
+        },
+        {
+          "w": "segundo",
+          "start": 0.61,
+          "end": 0.981
+        },
+        {
+          "w": "exacto",
+          "start": 1.028,
+          "end": 1.469
+        },
+        {
+          "w": "en",
+          "start": 1.515,
+          "end": 1.574
+        },
+        {
+          "w": "esta",
+          "start": 1.643,
+          "end": 1.806
+        },
+        {
+          "w": "canción",
+          "start": 1.852,
+          "end": 2.27
+        },
+        {
+          "w": "que",
+          "start": 2.328,
+          "end": 2.398
+        },
+        {
+          "w": "parte",
+          "start": 2.456,
+          "end": 2.723
+        },
+        {
+          "w": "un",
+          "start": 2.781,
+          "end": 2.874
+        },
+        {
+          "w": "álbum",
+          "start": 2.932,
+          "end": 3.176
+        },
+        {
+          "w": "entero",
+          "start": 3.234,
+          "end": 3.57
+        },
+        {
+          "w": "por",
+          "start": 3.617,
+          "end": 3.745
+        },
+        {
+          "w": "la",
+          "start": 3.791,
+          "end": 3.849
+        },
+        {
+          "w": "mitad.",
+          "start": 3.896,
+          "end": 4.801
+        }
+      ]
+    },
+    {
+      "beat": "blonde-60min",
+      "text": "En 2016, Frank Ocean lanzó Blonde, un disco de sesenta minutos con un secreto escondido en su estructura. Si avanzas hasta la pista nueve, llamada Nights, la música empieza acelerada, tensa y llena de estrés cotidiano.",
+      "start": 7.35,
+      "end": 21.88,
+      "words": [
+        {
+          "w": "En",
+          "start": 7.35,
+          "end": 7.481
+        },
+        {
+          "w": "2016,",
+          "start": 7.525,
+          "end": 8.497
+        },
+        {
+          "w": "Frank",
+          "start": 8.606,
+          "end": 8.857
+        },
+        {
+          "w": "Ocean",
+          "start": 8.933,
+          "end": 9.207
+        },
+        {
+          "w": "lanzó",
+          "start": 9.272,
+          "end": 9.556
+        },
+        {
+          "w": "Blonde,",
+          "start": 9.611,
+          "end": 10.179
+        },
+        {
+          "w": "un",
+          "start": 10.321,
+          "end": 10.409
+        },
+        {
+          "w": "disco",
+          "start": 10.452,
+          "end": 10.67
+        },
+        {
+          "w": "de",
+          "start": 10.725,
+          "end": 10.78
+        },
+        {
+          "w": "sesenta",
+          "start": 10.824,
+          "end": 11.195
+        },
+        {
+          "w": "minutos",
+          "start": 11.239,
+          "end": 11.676
+        },
+        {
+          "w": "con",
+          "start": 11.741,
+          "end": 11.84
+        },
+        {
+          "w": "un",
+          "start": 11.916,
+          "end": 11.971
+        },
+        {
+          "w": "secreto",
+          "start": 12.014,
+          "end": 12.375
+        },
+        {
+          "w": "escondido",
+          "start": 12.407,
+          "end": 12.878
+        },
+        {
+          "w": "en",
+          "start": 12.91,
+          "end": 12.954
+        },
+        {
+          "w": "su",
+          "start": 12.987,
+          "end": 13.041
+        },
+        {
+          "w": "estructura.",
+          "start": 13.074,
+          "end": 13.805
+        },
+        {
+          "w": "Si",
+          "start": 14.167,
+          "end": 14.286
+        },
+        {
+          "w": "avanzas",
+          "start": 14.33,
+          "end": 14.658
+        },
+        {
+          "w": "hasta",
+          "start": 14.702,
+          "end": 14.866
+        },
+        {
+          "w": "la",
+          "start": 14.909,
+          "end": 14.975
+        },
+        {
+          "w": "pista",
+          "start": 15.018,
+          "end": 15.281
+        },
+        {
+          "w": "nueve,",
+          "start": 15.324,
+          "end": 15.838
+        },
+        {
+          "w": "llamada",
+          "start": 15.87,
+          "end": 16.274
+        },
+        {
+          "w": "Nights,",
+          "start": 16.383,
+          "end": 16.952
+        },
+        {
+          "w": "la",
+          "start": 17.094,
+          "end": 17.17
+        },
+        {
+          "w": "música",
+          "start": 17.214,
+          "end": 17.53
+        },
+        {
+          "w": "empieza",
+          "start": 17.553,
+          "end": 17.968
+        },
+        {
+          "w": "acelerada,",
+          "start": 18.001,
+          "end": 18.809
+        },
+        {
+          "w": "tensa",
+          "start": 18.951,
+          "end": 19.486
+        },
+        {
+          "w": "y",
+          "start": 19.65,
+          "end": 19.759
+        },
+        {
+          "w": "llena",
+          "start": 19.825,
+          "end": 20.065
+        },
+        {
+          "w": "de",
+          "start": 20.109,
+          "end": 20.164
+        },
+        {
+          "w": "estrés",
+          "start": 20.185,
+          "end": 20.501
+        },
+        {
+          "w": "cotidiano.",
+          "start": 20.557,
+          "end": 21.9
+        }
+      ]
+    },
+    {
+      "beat": "lyric-day",
+      "text": "La letra habla de trabajar sin parar y de vivir atrapado en la rutina: Every day patches the night up.",
+      "start": 21.95,
+      "end": 28.44,
+      "words": [
+        {
+          "w": "La",
+          "start": 21.95,
+          "end": 22.101
+        },
+        {
+          "w": "letra",
+          "start": 22.159,
+          "end": 22.461
+        },
+        {
+          "w": "habla",
+          "start": 22.496,
+          "end": 22.716
+        },
+        {
+          "w": "de",
+          "start": 22.774,
+          "end": 22.832
+        },
+        {
+          "w": "trabajar",
+          "start": 22.867,
+          "end": 23.308
+        },
+        {
+          "w": "sin",
+          "start": 23.366,
+          "end": 23.506
+        },
+        {
+          "w": "parar",
+          "start": 23.541,
+          "end": 23.889
+        },
+        {
+          "w": "y",
+          "start": 23.959,
+          "end": 24.017
+        },
+        {
+          "w": "de",
+          "start": 24.086,
+          "end": 24.144
+        },
+        {
+          "w": "vivir",
+          "start": 24.179,
+          "end": 24.435
+        },
+        {
+          "w": "atrapado",
+          "start": 24.469,
+          "end": 24.957
+        },
+        {
+          "w": "en",
+          "start": 24.992,
+          "end": 25.038
+        },
+        {
+          "w": "la",
+          "start": 25.085,
+          "end": 25.143
+        },
+        {
+          "w": "rutina:",
+          "start": 25.201,
+          "end": 25.816
+        },
+        {
+          "w": "Every",
+          "start": 26.257,
+          "end": 26.548
+        },
+        {
+          "w": "day",
+          "start": 26.606,
+          "end": 26.826
+        },
+        {
+          "w": "patches",
+          "start": 26.907,
+          "end": 27.314
+        },
+        {
+          "w": "the",
+          "start": 27.36,
+          "end": 27.43
+        },
+        {
+          "w": "night",
+          "start": 27.5,
+          "end": 27.743
+        },
+        {
+          "w": "up.",
+          "start": 27.79,
+          "end": 28.452
+        }
+      ]
+    },
+    {
+      "beat": "switch-setup",
+      "text": "Pero exactamente en el minuto treinta del álbum, en el segundo tres treinta de la canción, ocurre esto.",
+      "start": 28.6,
+      "end": 34.68,
+      "words": [
+        {
+          "w": "Pero",
+          "start": 28.6,
+          "end": 28.821
+        },
+        {
+          "w": "exactamente",
+          "start": 28.844,
+          "end": 29.459
+        },
+        {
+          "w": "en",
+          "start": 29.494,
+          "end": 29.552
+        },
+        {
+          "w": "el",
+          "start": 29.61,
+          "end": 29.668
+        },
+        {
+          "w": "minuto",
+          "start": 29.715,
+          "end": 30.04
+        },
+        {
+          "w": "treinta",
+          "start": 30.086,
+          "end": 30.4
+        },
+        {
+          "w": "del",
+          "start": 30.446,
+          "end": 30.562
+        },
+        {
+          "w": "álbum,",
+          "start": 30.632,
+          "end": 31.038
+        },
+        {
+          "w": "en",
+          "start": 31.154,
+          "end": 31.259
+        },
+        {
+          "w": "el",
+          "start": 31.328,
+          "end": 31.398
+        },
+        {
+          "w": "segundo",
+          "start": 31.456,
+          "end": 31.828
+        },
+        {
+          "w": "tres",
+          "start": 31.897,
+          "end": 32.141
+        },
+        {
+          "w": "treinta",
+          "start": 32.199,
+          "end": 32.524
+        },
+        {
+          "w": "de",
+          "start": 32.571,
+          "end": 32.617
+        },
+        {
+          "w": "la",
+          "start": 32.663,
+          "end": 32.733
+        },
+        {
+          "w": "canción,",
+          "start": 32.78,
+          "end": 33.348
+        },
+        {
+          "w": "ocurre",
+          "start": 33.43,
+          "end": 33.848
+        },
+        {
+          "w": "esto.",
+          "start": 33.883,
+          "end": 34.684
+        }
+      ]
+    },
+    {
+      "beat": "midnight-shift",
+      "text": "El ritmo se rompe y cambia por completo a una atmósfera lenta, oscura y solitaria. Desde ese instante, la segunda mitad del disco abandona el caos del día para sumergirse en la nostalgia de la madrugada.",
+      "start": 38.65,
+      "end": 52.63,
+      "words": [
+        {
+          "w": "El",
+          "start": 38.65,
+          "end": 38.824
+        },
+        {
+          "w": "ritmo",
+          "start": 38.894,
+          "end": 39.161
+        },
+        {
+          "w": "se",
+          "start": 39.207,
+          "end": 39.289
+        },
+        {
+          "w": "rompe",
+          "start": 39.347,
+          "end": 39.788
+        },
+        {
+          "w": "y",
+          "start": 39.997,
+          "end": 40.09
+        },
+        {
+          "w": "cambia",
+          "start": 40.183,
+          "end": 40.496
+        },
+        {
+          "w": "por",
+          "start": 40.531,
+          "end": 40.659
+        },
+        {
+          "w": "completo",
+          "start": 40.717,
+          "end": 41.227
+        },
+        {
+          "w": "a",
+          "start": 41.285,
+          "end": 41.309
+        },
+        {
+          "w": "una",
+          "start": 41.39,
+          "end": 41.541
+        },
+        {
+          "w": "atmósfera",
+          "start": 41.564,
+          "end": 42.121
+        },
+        {
+          "w": "lenta,",
+          "start": 42.214,
+          "end": 42.795
+        },
+        {
+          "w": "oscura",
+          "start": 42.969,
+          "end": 43.561
+        },
+        {
+          "w": "y",
+          "start": 43.619,
+          "end": 43.654
+        },
+        {
+          "w": "solitaria.",
+          "start": 43.712,
+          "end": 44.548
+        },
+        {
+          "w": "Desde",
+          "start": 44.989,
+          "end": 45.279
+        },
+        {
+          "w": "ese",
+          "start": 45.337,
+          "end": 45.511
+        },
+        {
+          "w": "instante,",
+          "start": 45.57,
+          "end": 46.324
+        },
+        {
+          "w": "la",
+          "start": 46.44,
+          "end": 46.522
+        },
+        {
+          "w": "segunda",
+          "start": 46.568,
+          "end": 46.928
+        },
+        {
+          "w": "mitad",
+          "start": 46.974,
+          "end": 47.265
+        },
+        {
+          "w": "del",
+          "start": 47.299,
+          "end": 47.427
+        },
+        {
+          "w": "disco",
+          "start": 47.485,
+          "end": 47.799
+        },
+        {
+          "w": "abandona",
+          "start": 47.833,
+          "end": 48.275
+        },
+        {
+          "w": "el",
+          "start": 48.31,
+          "end": 48.391
+        },
+        {
+          "w": "caos",
+          "start": 48.472,
+          "end": 48.751
+        },
+        {
+          "w": "del",
+          "start": 48.809,
+          "end": 48.936
+        },
+        {
+          "w": "día",
+          "start": 48.983,
+          "end": 49.343
+        },
+        {
+          "w": "para",
+          "start": 49.552,
+          "end": 49.749
+        },
+        {
+          "w": "sumergirse",
+          "start": 49.796,
+          "end": 50.423
+        },
+        {
+          "w": "en",
+          "start": 50.457,
+          "end": 50.504
+        },
+        {
+          "w": "la",
+          "start": 50.562,
+          "end": 50.62
+        },
+        {
+          "w": "nostalgia",
+          "start": 50.666,
+          "end": 51.189
+        },
+        {
+          "w": "de",
+          "start": 51.235,
+          "end": 51.293
+        },
+        {
+          "w": "la",
+          "start": 51.328,
+          "end": 51.386
+        },
+        {
+          "w": "madrugada.",
+          "start": 51.433,
+          "end": 52.628
+        }
+      ]
+    },
+    {
+      "beat": "closing",
+      "text": "No fue casualidad: fue el punto exacto donde el día se vuelve noche.",
+      "start": 52.85,
+      "end": 57.54,
+      "words": [
+        {
+          "w": "No",
+          "start": 52.85,
+          "end": 53.024
+        },
+        {
+          "w": "fue",
+          "start": 53.082,
+          "end": 53.198
+        },
+        {
+          "w": "casualidad:",
+          "start": 53.245,
+          "end": 54.023
+        },
+        {
+          "w": "fue",
+          "start": 54.406,
+          "end": 54.568
+        },
+        {
+          "w": "el",
+          "start": 54.591,
+          "end": 54.673
+        },
+        {
+          "w": "punto",
+          "start": 54.742,
+          "end": 55.033
+        },
+        {
+          "w": "exacto",
+          "start": 55.079,
+          "end": 55.567
+        },
+        {
+          "w": "donde",
+          "start": 55.613,
+          "end": 55.834
+        },
+        {
+          "w": "el",
+          "start": 55.857,
+          "end": 55.927
+        },
+        {
+          "w": "día",
+          "start": 56.008,
+          "end": 56.24
+        },
+        {
+          "w": "se",
+          "start": 56.298,
+          "end": 56.403
+        },
+        {
+          "w": "vuelve",
+          "start": 56.449,
+          "end": 56.786
+        },
+        {
+          "w": "noche.",
+          "start": 56.844,
+          "end": 57.54
+        }
+      ]
+    }
+  ],
+  "voiceStatus": "elevenlabs:hpp4J3VqNfWAUOO0d1Us"
+}

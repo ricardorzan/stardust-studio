@@ -1,0 +1,23 @@
+{
+  "audio": "media/projects/vox-7-the-less-i-know/song.mp3",
+  "duration_s": 217.35,
+  "model": "gemini-3.5-flash-lite",
+  "cues": {
+    "intro_bass_riff": {
+      "start": 0.68,
+      "end": 3.38,
+      "note": "Iconic opening octave-guitar/bass riff starting right after 0.68s silence onset"
+    },
+    "trevor_verse": {
+      "start": 34.1,
+      "end": 41.0,
+      "trevor_ts": 36.15,
+      "note": "She was holding hands with Trevor (34.15-36.9) / Not the greatest feeling ever (38.1-40.9)"
+    },
+    "instrumental_bed": {
+      "start": 65.5,
+      "end": 130.5,
+      "note": "Groovy, lower-vocal/instrumental section ideal for narration bed"
+    }
+  }
+}

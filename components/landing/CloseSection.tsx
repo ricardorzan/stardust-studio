@@ -9,7 +9,7 @@ interface CloseSectionProps {
 
 export const CloseSection: React.FC<CloseSectionProps> = ({ onOpenStudio }) => {
   return (
-    <section className="relative w-full bg-ground-dimmer text-ink pt-24 sm:pt-32 overflow-hidden isolate hairline-t">
+    <section className="relative w-full bg-ground-dimmer stardust-sky text-ink pt-24 sm:pt-32 overflow-hidden isolate hairline-t">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-12 flex flex-col gap-16">
         {/* TOP: HEADLINE, FINE-PRINT & BUTTONS PUSHED TO OPPOSITE EDGE */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16">
@@ -64,7 +64,7 @@ export const CloseSection: React.FC<CloseSectionProps> = ({ onOpenStudio }) => {
           <span>(C) 2026 STARDUST AUDIO-LINGUISTIC SYSTEMS</span>
           <span>SYNC SPEC: &lt; 16.6MS (1 FRAME @ 60FPS)</span>
           <span>POWERED BY GOOGLE GEMINI AI & REMOTION</span>
-          <span className="sm:ml-auto text-ink">STUDIO // LEARN</span>
+          <span className="sm:ml-auto text-signal">@STARDUSTLETRAS // STUDIO · LEARN · SHORTS</span>
         </div>
       </div>
 

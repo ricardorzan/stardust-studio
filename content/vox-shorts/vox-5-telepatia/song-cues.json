@@ -1,0 +1,23 @@
+{
+  "audio": "media/projects/vox-5-telepatia/song.mp3",
+  "duration_s": 160.22,
+  "model": "gemini-3.5-flash-lite",
+  "cues": {
+    "intro_chorus_hook": {
+      "start": 11.8,
+      "end": 14.4,
+      "note": "Clean opening Spanish chorus"
+    },
+    "bilingual_switch": {
+      "start": 38.2,
+      "end": 42.0,
+      "switch_ts": 40.0,
+      "note": "Mid-verse language switch from English to Spanish"
+    },
+    "instrumental_bed": {
+      "start": 81.0,
+      "end": 142.0,
+      "note": "Continuous dreamy beat for background narration"
+    }
+  }
+}

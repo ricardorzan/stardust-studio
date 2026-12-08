@@ -1,0 +1,781 @@
+{
+  "id": "vox-2-ode-to-the-mets",
+  "title": "The Strokes — Ode to the Mets",
+  "composition": "Vox2OdeToTheMets",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 58.5
+  },
+  "voicePlan": "elevenlabs:hpp4J3VqNfWAUOO0d1Us",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Esta canción de nostalgia nació viendo perder a un equipo de béisbol.",
+      "start": 0.25,
+      "end": 4.33,
+      "words": [
+        {
+          "w": "Esta",
+          "start": 0.25,
+          "end": 0.494
+        },
+        {
+          "w": "canción",
+          "start": 0.54,
+          "end": 0.865
+        },
+        {
+          "w": "de",
+          "start": 0.889,
+          "end": 0.935
+        },
+        {
+          "w": "nostalgia",
+          "start": 0.981,
+          "end": 1.515
+        },
+        {
+          "w": "nació",
+          "start": 1.562,
+          "end": 1.841
+        },
+        {
+          "w": "viendo",
+          "start": 1.899,
+          "end": 2.2
+        },
+        {
+          "w": "perder",
+          "start": 2.259,
+          "end": 2.572
+        },
+        {
+          "w": "a",
+          "start": 2.618,
+          "end": 2.642
+        },
+        {
+          "w": "un",
+          "start": 2.711,
+          "end": 2.804
+        },
+        {
+          "w": "equipo",
+          "start": 2.839,
+          "end": 3.176
+        },
+        {
+          "w": "de",
+          "start": 3.222,
+          "end": 3.28
+        },
+        {
+          "w": "béisbol.",
+          "start": 3.327,
+          "end": 4.337
+        }
+      ]
+    },
+    {
+      "beat": "mets-2016",
+      "text": "En octubre de 2016, los Mets de Nueva York quedaron eliminados en los playoffs. Entre el público estaba Julian Casablancas, el vocalista de The Strokes.",
+      "start": 6.95,
+      "end": 16.86,
+      "words": [
+        {
+          "w": "En",
+          "start": 6.95,
+          "end": 7.085
+        },
+        {
+          "w": "octubre",
+          "start": 7.131,
+          "end": 7.47
+        },
+        {
+          "w": "de",
+          "start": 7.515,
+          "end": 7.56
+        },
+        {
+          "w": "2016,",
+          "start": 7.639,
+          "end": 8.735
+        },
+        {
+          "w": "los",
+          "start": 8.848,
+          "end": 8.995
+        },
+        {
+          "w": "Mets",
+          "start": 9.063,
+          "end": 9.267
+        },
+        {
+          "w": "de",
+          "start": 9.301,
+          "end": 9.357
+        },
+        {
+          "w": "Nueva",
+          "start": 9.402,
+          "end": 9.617
+        },
+        {
+          "w": "York",
+          "start": 9.674,
+          "end": 9.911
+        },
+        {
+          "w": "quedaron",
+          "start": 10.002,
+          "end": 10.34
+        },
+        {
+          "w": "eliminados",
+          "start": 10.397,
+          "end": 10.951
+        },
+        {
+          "w": "en",
+          "start": 11.007,
+          "end": 11.052
+        },
+        {
+          "w": "los",
+          "start": 11.086,
+          "end": 11.199
+        },
+        {
+          "w": "playoffs.",
+          "start": 11.245,
+          "end": 11.946
+        },
+        {
+          "w": "Entre",
+          "start": 12.262,
+          "end": 12.544
+        },
+        {
+          "w": "el",
+          "start": 12.567,
+          "end": 12.623
+        },
+        {
+          "w": "público",
+          "start": 12.68,
+          "end": 13.086
+        },
+        {
+          "w": "estaba",
+          "start": 13.121,
+          "end": 13.414
+        },
+        {
+          "w": "Julian",
+          "start": 13.483,
+          "end": 13.832
+        },
+        {
+          "w": "Casablancas,",
+          "start": 13.89,
+          "end": 14.805
+        },
+        {
+          "w": "el",
+          "start": 14.873,
+          "end": 14.974
+        },
+        {
+          "w": "vocalista",
+          "start": 15.02,
+          "end": 15.528
+        },
+        {
+          "w": "de",
+          "start": 15.573,
+          "end": 15.641
+        },
+        {
+          "w": "The",
+          "start": 15.686,
+          "end": 15.754
+        },
+        {
+          "w": "Strokes.",
+          "start": 15.788,
+          "end": 16.85
+        }
+      ]
+    },
+    {
+      "beat": "night-train",
+      "text": "Mientras esperaba el tren de regreso a casa bajo la noche de la ciudad, escribió los primeros versos. No hablaba de un partido, sino de ver cómo el tiempo se escapa sin pedir permiso.",
+      "start": 16.9,
+      "end": 27.74,
+      "words": [
+        {
+          "w": "Mientras",
+          "start": 16.9,
+          "end": 17.259
+        },
+        {
+          "w": "esperaba",
+          "start": 17.317,
+          "end": 17.677
+        },
+        {
+          "w": "el",
+          "start": 17.7,
+          "end": 17.758
+        },
+        {
+          "w": "tren",
+          "start": 17.816,
+          "end": 18.001
+        },
+        {
+          "w": "de",
+          "start": 18.047,
+          "end": 18.094
+        },
+        {
+          "w": "regreso",
+          "start": 18.163,
+          "end": 18.546
+        },
+        {
+          "w": "a",
+          "start": 18.58,
+          "end": 18.615
+        },
+        {
+          "w": "casa",
+          "start": 18.662,
+          "end": 18.952
+        },
+        {
+          "w": "bajo",
+          "start": 18.998,
+          "end": 19.218
+        },
+        {
+          "w": "la",
+          "start": 19.264,
+          "end": 19.334
+        },
+        {
+          "w": "noche",
+          "start": 19.392,
+          "end": 19.659
+        },
+        {
+          "w": "de",
+          "start": 19.706,
+          "end": 19.764
+        },
+        {
+          "w": "la",
+          "start": 19.809,
+          "end": 19.89
+        },
+        {
+          "w": "ciudad,",
+          "start": 19.925,
+          "end": 20.505
+        },
+        {
+          "w": "escribió",
+          "start": 20.679,
+          "end": 21.165
+        },
+        {
+          "w": "los",
+          "start": 21.224,
+          "end": 21.34
+        },
+        {
+          "w": "primeros",
+          "start": 21.398,
+          "end": 21.78
+        },
+        {
+          "w": "versos.",
+          "start": 21.838,
+          "end": 22.51
+        },
+        {
+          "w": "No",
+          "start": 22.893,
+          "end": 23.008
+        },
+        {
+          "w": "hablaba",
+          "start": 23.043,
+          "end": 23.357
+        },
+        {
+          "w": "de",
+          "start": 23.392,
+          "end": 23.438
+        },
+        {
+          "w": "un",
+          "start": 23.484,
+          "end": 23.543
+        },
+        {
+          "w": "partido,",
+          "start": 23.589,
+          "end": 24.25
+        },
+        {
+          "w": "sino",
+          "start": 24.365,
+          "end": 24.597
+        },
+        {
+          "w": "de",
+          "start": 24.643,
+          "end": 24.702
+        },
+        {
+          "w": "ver",
+          "start": 24.736,
+          "end": 24.852
+        },
+        {
+          "w": "cómo",
+          "start": 24.921,
+          "end": 25.095
+        },
+        {
+          "w": "el",
+          "start": 25.13,
+          "end": 25.188
+        },
+        {
+          "w": "tiempo",
+          "start": 25.258,
+          "end": 25.593
+        },
+        {
+          "w": "se",
+          "start": 25.64,
+          "end": 25.71
+        },
+        {
+          "w": "escapa",
+          "start": 25.744,
+          "end": 26.196
+        },
+        {
+          "w": "sin",
+          "start": 26.254,
+          "end": 26.394
+        },
+        {
+          "w": "pedir",
+          "start": 26.44,
+          "end": 26.707
+        },
+        {
+          "w": "permiso.",
+          "start": 26.765,
+          "end": 27.75
+        }
+      ]
+    },
+    {
+      "beat": "lyric-anatomy",
+      "text": "Por eso la letra repite: Gone now are the old times. El estadio vacío se volvió una metáfora de su propia juventud y de las cosas que ya no vuelven.",
+      "start": 27.8,
+      "end": 38.05,
+      "words": [
+        {
+          "w": "Por",
+          "start": 27.8,
+          "end": 28.027
+        },
+        {
+          "w": "eso",
+          "start": 28.083,
+          "end": 28.231
+        },
+        {
+          "w": "la",
+          "start": 28.287,
+          "end": 28.356
+        },
+        {
+          "w": "letra",
+          "start": 28.412,
+          "end": 28.673
+        },
+        {
+          "w": "repite:",
+          "start": 28.741,
+          "end": 29.41
+        },
+        {
+          "w": "Gone",
+          "start": 29.728,
+          "end": 30.011
+        },
+        {
+          "w": "now",
+          "start": 30.068,
+          "end": 30.373
+        },
+        {
+          "w": "are",
+          "start": 30.488,
+          "end": 30.646
+        },
+        {
+          "w": "the",
+          "start": 30.668,
+          "end": 30.748
+        },
+        {
+          "w": "old",
+          "start": 30.838,
+          "end": 31.088
+        },
+        {
+          "w": "times.",
+          "start": 31.145,
+          "end": 31.768
+        },
+        {
+          "w": "El",
+          "start": 32.086,
+          "end": 32.234
+        },
+        {
+          "w": "estadio",
+          "start": 32.29,
+          "end": 32.63
+        },
+        {
+          "w": "vacío",
+          "start": 32.665,
+          "end": 33.106
+        },
+        {
+          "w": "se",
+          "start": 33.164,
+          "end": 33.243
+        },
+        {
+          "w": "volvió",
+          "start": 33.288,
+          "end": 33.571
+        },
+        {
+          "w": "una",
+          "start": 33.617,
+          "end": 33.742
+        },
+        {
+          "w": "metáfora",
+          "start": 33.787,
+          "end": 34.308
+        },
+        {
+          "w": "de",
+          "start": 34.354,
+          "end": 34.411
+        },
+        {
+          "w": "su",
+          "start": 34.456,
+          "end": 34.558
+        },
+        {
+          "w": "propia",
+          "start": 34.615,
+          "end": 34.921
+        },
+        {
+          "w": "juventud",
+          "start": 34.966,
+          "end": 35.567
+        },
+        {
+          "w": "y",
+          "start": 35.771,
+          "end": 35.862
+        },
+        {
+          "w": "de",
+          "start": 35.929,
+          "end": 35.986
+        },
+        {
+          "w": "las",
+          "start": 36.032,
+          "end": 36.157
+        },
+        {
+          "w": "cosas",
+          "start": 36.236,
+          "end": 36.622
+        },
+        {
+          "w": "que",
+          "start": 36.689,
+          "end": 36.768
+        },
+        {
+          "w": "ya",
+          "start": 36.837,
+          "end": 36.927
+        },
+        {
+          "w": "no",
+          "start": 36.996,
+          "end": 37.087
+        },
+        {
+          "w": "vuelven.",
+          "start": 37.132,
+          "end": 38.05
+        }
+      ]
+    },
+    {
+      "beat": "studio-setup",
+      "text": "Y el detalle más humano ocurre al inicio.",
+      "start": 38.1,
+      "end": 41.07,
+      "words": [
+        {
+          "w": "Y",
+          "start": 38.1,
+          "end": 38.216
+        },
+        {
+          "w": "el",
+          "start": 38.286,
+          "end": 38.344
+        },
+        {
+          "w": "detalle",
+          "start": 38.402,
+          "end": 38.75
+        },
+        {
+          "w": "más",
+          "start": 38.82,
+          "end": 39.006
+        },
+        {
+          "w": "humano",
+          "start": 39.04,
+          "end": 39.424
+        },
+        {
+          "w": "ocurre",
+          "start": 39.447,
+          "end": 39.853
+        },
+        {
+          "w": "al",
+          "start": 39.876,
+          "end": 39.934
+        },
+        {
+          "w": "inicio.",
+          "start": 40.004,
+          "end": 41.072
+        }
+      ]
+    },
+    {
+      "beat": "studio-reveal",
+      "text": "Ese famoso momento no estaba planeado. Fue una indicación real en el estudio al baterista Fabrizio Moretti que decidieron dejar en la mezcla.",
+      "start": 44.6,
+      "end": 53.74,
+      "words": [
+        {
+          "w": "Ese",
+          "start": 44.6,
+          "end": 44.844
+        },
+        {
+          "w": "famoso",
+          "start": 44.89,
+          "end": 45.227
+        },
+        {
+          "w": "momento",
+          "start": 45.273,
+          "end": 45.68
+        },
+        {
+          "w": "no",
+          "start": 45.738,
+          "end": 45.831
+        },
+        {
+          "w": "estaba",
+          "start": 45.877,
+          "end": 46.191
+        },
+        {
+          "w": "planeado.",
+          "start": 46.225,
+          "end": 46.922
+        },
+        {
+          "w": "Fue",
+          "start": 47.247,
+          "end": 47.421
+        },
+        {
+          "w": "una",
+          "start": 47.479,
+          "end": 47.63
+        },
+        {
+          "w": "indicación",
+          "start": 47.665,
+          "end": 48.257
+        },
+        {
+          "w": "real",
+          "start": 48.35,
+          "end": 48.629
+        },
+        {
+          "w": "en",
+          "start": 48.687,
+          "end": 48.733
+        },
+        {
+          "w": "el",
+          "start": 48.78,
+          "end": 48.849
+        },
+        {
+          "w": "estudio",
+          "start": 48.919,
+          "end": 49.407
+        },
+        {
+          "w": "al",
+          "start": 49.441,
+          "end": 49.511
+        },
+        {
+          "w": "baterista",
+          "start": 49.557,
+          "end": 50.08
+        },
+        {
+          "w": "Fabrizio",
+          "start": 50.138,
+          "end": 50.66
+        },
+        {
+          "w": "Moretti",
+          "start": 50.695,
+          "end": 51.183
+        },
+        {
+          "w": "que",
+          "start": 51.392,
+          "end": 51.496
+        },
+        {
+          "w": "decidieron",
+          "start": 51.554,
+          "end": 52.077
+        },
+        {
+          "w": "dejar",
+          "start": 52.123,
+          "end": 52.437
+        },
+        {
+          "w": "en",
+          "start": 52.483,
+          "end": 52.53
+        },
+        {
+          "w": "la",
+          "start": 52.588,
+          "end": 52.657
+        },
+        {
+          "w": "mezcla.",
+          "start": 52.715,
+          "end": 53.749
+        }
+      ]
+    },
+    {
+      "beat": "closing",
+      "text": "A veces, una derrota cualquiera termina siendo la canción perfecta.",
+      "start": 53.8,
+      "end": 57.37,
+      "words": [
+        {
+          "w": "A",
+          "start": 53.8,
+          "end": 53.893
+        },
+        {
+          "w": "veces,",
+          "start": 53.963,
+          "end": 54.253
+        },
+        {
+          "w": "una",
+          "start": 54.299,
+          "end": 54.427
+        },
+        {
+          "w": "derrota",
+          "start": 54.462,
+          "end": 54.775
+        },
+        {
+          "w": "cualquiera",
+          "start": 54.81,
+          "end": 55.228
+        },
+        {
+          "w": "termina",
+          "start": 55.274,
+          "end": 55.634
+        },
+        {
+          "w": "siendo",
+          "start": 55.681,
+          "end": 55.948
+        },
+        {
+          "w": "la",
+          "start": 56.006,
+          "end": 56.076
+        },
+        {
+          "w": "canción",
+          "start": 56.11,
+          "end": 56.47
+        },
+        {
+          "w": "perfecta.",
+          "start": 56.517,
+          "end": 57.376
+        }
+      ]
+    }
+  ],
+  "voiceStatus": "elevenlabs:hpp4J3VqNfWAUOO0d1Us"
+}

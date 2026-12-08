@@ -1,0 +1,24 @@
+{
+  "master": "remotion/out/Vox10SweaterWeather-voiced.mp4",
+  "master_fps": 30,
+  "catalog": "media/library/sfx/catalog.json",
+  "render": {
+    "preview": "remotion/out/Vox10SweaterWeather-voiced.mp4",
+    "out": "vox-shorts/vox-10-sweater-weather/output/vox-10-sfx.mp4",
+    "end_s": 55.0,
+    "duck": true
+  },
+  "note": "Subtle nocturnal editorial SFX (-11 to -14 dB, zero SFX during Swell #1 8.30-11.10s or Swell #2 43.65-48.45s).",
+  "events": [
+    { "at_s": 11.15, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "accidental-jam", "cue": "Transition into Zach Abels & Jesse Rutherford jam canvas (f334)" },
+    { "at_s": 16.08, "sfx_id": "pencil-scribble", "gain_db": -12, "optional": true, "shot": "accidental-jam", "cue": "Freehand guitar riff waveform traces on 'riff' (f482)" },
+    { "at_s": 20.11, "sfx_id": "ui-toggle-on", "gain_db": -11, "shot": "accidental-jam", "cue": "Mechanical REC caliper snaps onto waveform on 'freno / grabarlo al instante' (f603)" },
+    { "at_s": 22.15, "sfx_id": "whoosh-wind", "gain_db": -14, "shot": "cold-warmth", "cue": "Transition into foggy coastal winter refuge (f665)" },
+    { "at_s": 27.14, "sfx_id": "warm-shimmer", "gain_db": -13, "optional": true, "shot": "cold-warmth", "cue": "Two amber thermal cores merge into sweater shelter on 'calor' (f814)" },
+    { "at_s": 31.31, "sfx_id": "impact-soft", "gain_db": -12, "shot": "cold-warmth", "cue": "Foreshadow emotional pulse on 'golpe emocional' (f939)" },
+    { "at_s": 34.00, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "tempo-brake", "cue": "Transition into metronome pendulum & beat-tick canvas (f1020)" },
+    { "at_s": 37.39, "sfx_id": "impact-deep-soft", "gain_db": -12, "shot": "tempo-brake", "cue": "Abrupt tempo slowdown weight lands on 'desacelera de golpe' (f1122)" },
+    { "at_s": 48.55, "sfx_id": "whoosh-soft", "gain_db": -13, "shot": "closing", "cue": "Transition out of Swell #2 into closing loop summary (f1457)" },
+    { "at_s": 51.62, "sfx_id": "chime-reward", "gain_db": -13, "optional": true, "shot": "closing", "cue": "Bittersweet chime on 'el freno mas triste del indie moderno' (f1549)" }
+  ]
+}

@@ -19,7 +19,8 @@ interface LyricStudyCanvasProps {
   onTogglePlay?: () => void;
 }
 
-// Achromatic Technical Underline Styles adhering to 2 Colors + 1 Signal Accent
+// Nocturnal Archive underline styles: Signal Teal (#5AC2B0) for idioms/phrasal verbs,
+// Starlight Gold (#F3D37A) for modals/conditionals, crisp ink for core verbs/slang.
 const CATEGORY_STYLES: Record<
   GrammarCategory,
   { underline: string; hoverBg: string; indicatorSymbol: string }
@@ -40,7 +41,7 @@ const CATEGORY_STYLES: Record<
     indicatorSymbol: '·',
   },
   phrasal_verb: {
-    underline: 'border-b border-dashed border-ink',
+    underline: 'border-b border-dashed border-signal-lift',
     hoverBg: 'hover:bg-ground-dimmer',
     indicatorSymbol: '--',
   },
@@ -60,7 +61,7 @@ const CATEGORY_STYLES: Record<
     indicatorSymbol: '··',
   },
   idiom: {
-    underline: 'border-b border-dashed border-ink',
+    underline: 'border-b border-dashed border-signal-lift',
     hoverBg: 'hover:bg-ground-dimmer',
     indicatorSymbol: '≈',
   },
@@ -133,7 +134,7 @@ export const LyricStudyCanvas: React.FC<LyricStudyCanvasProps> = ({
             <span className="w-1.5 h-1.5 bg-signal" />
             <span>[STARDUST.LEARN // SINCRONIZACIÓN_ACÚSTICA]</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.045em] text-ink truncate leading-[0.92]">
+          <h1 className="font-serif-editorial font-normal text-4xl sm:text-5xl tracking-tight text-ink truncate leading-[0.98]">
             {title}
           </h1>
           <p className="font-mono text-xs sm:text-sm text-ink-secondary tracking-widest mt-2 uppercase font-medium">
